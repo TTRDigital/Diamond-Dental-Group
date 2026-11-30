@@ -29,7 +29,7 @@ export default async function HomePage() {
   const trust = h.trust.filter((t) => !isPlaceholder(t.text));
   const rating = isPlaceholder(h.reviews.rating) ? "" : h.reviews.rating;
   // All photos are the practice's own (lib/data/photos.ts).
-  const trioPhotos = [{ image: images.drNikpour, imageClass: "object-[50%_20%]" }, { image: OFFICE.treatmentRooms }, { image: OFFICE.operatory2, imageClass: "object-[50%_35%]" }];
+  const trioPhotos = [{ image: images.drNikpour, imageClass: "object-[50%_20%]" }, { image: OFFICE.hallway2 }, { image: OFFICE.operatory2, imageClass: "object-[50%_35%]" }];
   const stepPhotos = [OFFICE.frontDeskFlowers, OFFICE.scanReview, OFFICE.treatmentRoom2, OFFICE.waitingRoom2];
 
   const offerCards = h.offers.others.map((o) => {
@@ -146,7 +146,7 @@ export default async function HomePage() {
       {/* 4. The treatments as Valencia's photo cards (the line of text opens on hover; tap opens the page). */}
       <TechCards
         heading={h.featured.heading}
-        items={h.featured.items.map((it) => {
+        items={h.featured.items.slice(0, 3).map((it) => {
           const slug = it.href.split("/").filter(Boolean).pop() ?? "";
           const group = services.find((g) => g.links.some((l) => l.href === it.href));
           return {
@@ -235,7 +235,7 @@ export default async function HomePage() {
           href: "/contact/",
           track: "book_appointment",
         }}
-        items={h.journey.items.map((it, i) => ({
+        items={h.journey.items.slice(0, 3).map((it, i) => ({
           title: it.title,
           text: it.text,
           image: stepPhotos[i],
