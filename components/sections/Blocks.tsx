@@ -29,7 +29,7 @@ export function ActionLink({ a, className, children }: { a: Action; className: s
 }
 
 const FADE = "lg:bg-[linear-gradient(90deg,rgba(47,43,39,0.92)_0%,rgba(47,43,39,0.6)_38%,rgba(47,43,39,0)_62%)]";
-const FADE_HOME = "lg:bg-[linear-gradient(90deg,rgba(47,43,39,0.92)_0%,rgba(47,43,39,0.6)_32%,rgba(47,43,39,0)_52%)]";
+const FADE_HOME = "lg:bg-[linear-gradient(90deg,rgba(47,43,39,0.9)_0%,rgba(47,43,39,0.62)_30%,rgba(47,43,39,0.12)_52%,rgba(47,43,39,0)_62%)]";
 
 /**
  * Page hero (Valencia PageHero): one full-width photo, the title low on the left over a charcoal fade.
@@ -99,7 +99,7 @@ export function PageHero({
     );
   return (
     <section
-      className={`on-dark relative isolate overflow-hidden bg-night-900 text-white ${photoRight && image ? "xl:flex xl:min-h-[clamp(560px,42vw,780px)] xl:items-center" : `lg:flex lg:items-end ${image ? (home ? "lg:min-h-[640px]" : "lg:min-h-[520px]") : ""}`}`}
+      className={`on-dark relative isolate overflow-hidden bg-night-900 text-white ${photoRight && image ? "xl:flex xl:min-h-[clamp(560px,42vw,780px)] xl:items-center" : `lg:flex lg:items-end ${image ? (home ? "lg:min-h-[clamp(640px,46vw,900px)]" : "lg:min-h-[520px]") : ""}`}`}
       aria-labelledby="hero-heading"
     >
       {image && photoRight ? (
@@ -110,7 +110,10 @@ export function PageHero({
           <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-night-900 via-night-900/55 to-transparent xl:block" />
         </div>
       ) : image ? (
-        <div className={`hero-photo relative w-full lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto ${home ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"}`}>
+        <div
+          className={`hero-photo relative w-full lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto ${home ? "aspect-[var(--photo-ar)]" : "aspect-[16/10]"}`}
+          style={home ? ({ "--photo-ar": `${image.width} / ${image.height}` } as CSSProperties) : undefined}
+        >
           <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="100vw" className={`object-cover ${imageClass}`} />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-night-900 lg:hidden" />
         </div>
@@ -475,27 +478,40 @@ export function PhotoCta({ heading, text, image, button, phone, phoneHref }: { h
 }
 
 /** Photo cards that open to a line of text on hover or focus (Valencia's technology cards). */
-export function TechCards({ eyebrow, heading, text, items, link }: { eyebrow?: string; heading: string; text?: string; items: { label: string; title: string; text: string; image: Img }[]; link?: Action }) {
+export function TechCards({ eyebrow, heading, text, items, link }: { eyebrow?: string; heading: string; text?: string; items: { label: string; title: string; text: string; image: Img; href?: string }[]; link?: Action }) {
   return (
     <section className="section bg-cream">
       <div className="container-x">
         <SectionHead eyebrow={eyebrow} heading={heading} text={text} center />
         <ul className="mt-12 grid gap-6 md:grid-cols-3">
-          {items.map((it) => (
-            <li key={it.title} className="tech-card group" tabIndex={0} data-reveal>
-              <span className="relative block aspect-[4/3] overflow-hidden">
-                <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 768px) 400px, 100vw" className="tech-photo object-cover" />
-              </span>
-              <span className="block p-6">
-                <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{it.label}</span>
-                <span className="mt-1 flex items-center justify-between gap-4">
-                  <span className="text-[1.25rem] font-semibold text-ink-900">{it.title}</span>
-                  <span aria-hidden="true" className="tech-plus text-2xl font-light leading-none text-ink-900">+</span>
+          {items.map((it) => {
+            const body = (
+              <>
+                <span className="relative block aspect-[4/3] overflow-hidden">
+                  <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 768px) 400px, 100vw" className="tech-photo object-cover" />
                 </span>
-                <span className="tech-desc block text-grey-700">{it.text}</span>
-              </span>
-            </li>
-          ))}
+                <span className="block p-6">
+                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{it.label}</span>
+                  <span className="mt-1 flex items-center justify-between gap-4">
+                    <span className="text-[1.25rem] font-semibold text-ink-900">{it.title}</span>
+                    <span aria-hidden="true" className="tech-plus text-2xl font-light leading-none text-ink-900">+</span>
+                  </span>
+                  <span className="tech-desc block text-grey-700">{it.text}</span>
+                </span>
+              </>
+            );
+            return it.href ? (
+              <li key={it.title} className="tech-card group" data-reveal>
+                <Link href={it.href} className="block">
+                  {body}
+                </Link>
+              </li>
+            ) : (
+              <li key={it.title} className="tech-card group" tabIndex={0} data-reveal>
+                {body}
+              </li>
+            );
+          })}
         </ul>
         {link ? (
           <p className="mt-8 text-center">

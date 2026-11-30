@@ -8,6 +8,7 @@ import type { Img } from "@/lib/types";
 const img = (file: string, alt: string, width = 2000, height = 1500): Img => ({ src: `/images/office/${file}.jpg`, alt, width, height });
 
 export const OFFICE = {
+  storefrontHd: img("storefront-hd", "Diamond Dental Group storefront in Roseville with the Implant & Cosmetic Dentistry sign above the entrance", 2400, 1659),
   waitingRoom: img("waiting-room", "Waiting room at Diamond Dental Group in Roseville with leather armchairs, a plant and tall windows"),
   waitingRoom2: img("waiting-room-2", "Bright waiting room at Diamond Dental Group with armchairs, a coffee table and a drinks fridge"),
   waitingChairs: img("waiting-chairs", "Armchairs and coffee table in the Diamond Dental Group waiting room", 1500, 2000),
@@ -37,15 +38,15 @@ export const OFFICE = {
 export const SERVICE_PHOTOS: Record<string, { hero: Img; benefit: Img }> = {
   "porcelain-veneers": { hero: OFFICE.treatmentChair, benefit: OFFICE.operatory },
   "teeth-whitening": { hero: OFFICE.treatmentRoomWindow, benefit: OFFICE.chair },
-  invisalign: { hero: OFFICE.intraoralScanner, benefit: OFFICE.operatory2 },
+  invisalign: { hero: OFFICE.treatmentRoom3, benefit: OFFICE.intraoralScanner },
   "dental-implants": { hero: OFFICE.scanPlanning, benefit: OFFICE.panoramicXray },
-  "all-on-x": { hero: OFFICE.scanReview, benefit: OFFICE.panoramicXray },
+  "all-on-x": { hero: OFFICE.panoramicXray2, benefit: OFFICE.scanReview },
   "porcelain-crowns": { hero: OFFICE.treatmentRoom3, benefit: OFFICE.operatory2 },
   "implant-dentures": { hero: OFFICE.treatmentRoom4, benefit: OFFICE.panoramicXray },
-  "dental-bridges": { hero: OFFICE.treatmentRoom2, benefit: OFFICE.operatory },
+  "dental-bridges": { hero: OFFICE.treatmentChair, benefit: OFFICE.operatory },
   dentures: { hero: OFFICE.hallway, benefit: OFFICE.chair },
-  "inlays-onlays": { hero: OFFICE.treatmentRoom3, benefit: OFFICE.operatory2 },
-  "root-canal": { hero: OFFICE.panoramicXray2, benefit: OFFICE.operatory },
+  "inlays-onlays": { hero: OFFICE.hallway, benefit: OFFICE.operatory2 },
+  "root-canal": { hero: OFFICE.treatmentRoom2, benefit: OFFICE.panoramicXray },
   extractions: { hero: OFFICE.treatmentRooms, benefit: OFFICE.chair },
   fillings: { hero: OFFICE.treatmentChair, benefit: OFFICE.operatory2 },
   cleanings: { hero: OFFICE.treatmentRoomWindow, benefit: OFFICE.operatory },
@@ -82,4 +83,13 @@ export function isDefaultRoomPhoto(img?: Img): boolean {
 export function serviceHero(slug: string, current: Img): Img {
   const own = SERVICE_PHOTOS[slug];
   return own && isDefaultRoomPhoto(current) ? { ...own.hero, alt: current.alt || own.hero.alt } : current;
+}
+
+/**
+ * The home banner photo: the storefront (local file or the copy in Sanity) is swapped for a carefully enlarged copy,
+ * because the original is only 862 px wide and the banner runs edge to edge. Any other photo chosen in /cms is kept.
+ */
+export function heroPhoto(current: Img): Img {
+  const isStorefront = current.src.endsWith("/office/storefront.jpg") || current.src.includes("84c2b2fad7c3d268dc5f30646f433bf4f6415f8e");
+  return isStorefront ? { ...OFFICE.storefrontHd, alt: current.alt || OFFICE.storefrontHd.alt } : current;
 }
