@@ -103,15 +103,12 @@ function Steps({ blocks }: { blocks: RichBlock[] }) {
   );
 }
 
-/**
- * One sentence that fits the topic, the Book button and the phone number, on the site's dark band. `stacked` keeps the
- * sentence on its own line above the buttons at every width (for a short heading that would otherwise wrap narrowly).
- */
-export function Band({ text, phone, phoneHref, button, stacked = false }: { text: string; phone: string; phoneHref: string; button: { label: string; href: string }; stacked?: boolean }) {
+/** One sentence that fits the topic, the Book button and the phone number, on the site's dark band. */
+function Band({ text, phone, phoneHref, button }: { text: string; phone: string; phoneHref: string; button: { label: string; href: string } }) {
   return (
     <aside aria-label="Book a visit" className="relative my-12 overflow-hidden rounded-2xl bg-black bg-[radial-gradient(circle_at_top_right,rgba(229,184,51,0.16),transparent_45%)] px-6 py-8 text-white md:px-9 md:py-9" data-reveal>
-      <div className={`relative z-10 flex flex-col gap-6 ${stacked ? "" : "md:flex-row md:items-center md:justify-between"}`}>
-        <p className={`font-heading text-xl font-bold leading-snug md:text-2xl ${stacked ? "" : "md:max-w-md"}`}>{text}</p>
+      <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <p className="font-heading text-xl font-bold leading-snug md:max-w-md md:text-2xl">{text}</p>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href={button.href}
