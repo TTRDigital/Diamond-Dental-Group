@@ -89,8 +89,9 @@ export default async function HomePage() {
         pill={h.hero.note}
         heading={h.hero.heading}
         lead={h.hero.text}
-        image={OFFICE.waitingRoom}
-        imageClass="object-center"
+        image={h.hero.image}
+        imageClass="object-[15%_35%]"
+        photoRight
         primary={{ label: h.hero.button, href: "/contact/", track: "book_appointment" }}
         secondary={{ label: s.phone, href: s.phoneHref, track: "click_to_call" }}
       />

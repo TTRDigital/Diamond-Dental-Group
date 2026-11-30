@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Check, Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { Faq, Img, SiteSettings } from "@/lib/types";
 import { Breadcrumbs, type Crumb } from "@/components/layout/Breadcrumbs";
@@ -50,6 +50,7 @@ export function PageHero({
   secondary,
   note,
   home = false,
+  photoRight = false,
   pill,
   light = false,
   children,
@@ -67,6 +68,11 @@ export function PageHero({
   secondary?: Action;
   note?: ReactNode;
   home?: boolean;
+  /**
+   * The photo fills the right part of the hero instead of the whole width (desktop), close to its own size so a
+   * small photo stays sharp, and is shown whole on phones (no side crop). Used for the storefront on the home page.
+   */
+  photoRight?: boolean;
   /** Short line in a pill above the heading (Valencia's rating pill). */
   pill?: ReactNode;
   /** Light header without a photo (Valencia's blog). */
@@ -92,16 +98,26 @@ export function PageHero({
       </section>
     );
   return (
-    <section className={`on-dark relative isolate overflow-hidden bg-night-900 text-white lg:flex lg:items-end ${image ? (home ? "lg:min-h-[640px]" : "lg:min-h-[520px]") : ""}`} aria-labelledby="hero-heading">
-      {image ? (
+    <section
+      className={`on-dark relative isolate overflow-hidden bg-night-900 text-white ${photoRight && image ? "xl:flex xl:min-h-[clamp(560px,42vw,780px)] xl:items-center" : `lg:flex lg:items-end ${image ? (home ? "lg:min-h-[640px]" : "lg:min-h-[520px]") : ""}`}`}
+      aria-labelledby="hero-heading"
+    >
+      {image && photoRight ? (
+        <div className="hero-photo relative aspect-[var(--photo-ar)] w-full xl:absolute xl:inset-y-0 xl:right-0 xl:-z-20 xl:aspect-auto xl:w-[60%]" style={{ "--photo-ar": `${image.width} / ${image.height}` } as CSSProperties}>
+          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 60vw, 100vw" className={`object-cover ${imageClass}`} />
+          {/* Phones: a soft fade into the words below. Desktop: the photo's left edge melts into the charcoal. */}
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-night-900 xl:hidden" />
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-night-900 via-night-900/55 to-transparent xl:block" />
+        </div>
+      ) : image ? (
         <div className={`hero-photo relative w-full lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto ${home ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[16/10]"}`}>
           <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="100vw" className={`object-cover ${imageClass}`} />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-night-900 lg:hidden" />
         </div>
       ) : null}
-      <div aria-hidden="true" className={image ? `absolute inset-0 -z-10 hidden lg:block ${home ? FADE_HOME : FADE}` : "hidden"} />
-      <div className={`container-x w-full ${image ? "pb-10 pt-4 lg:pb-16 lg:pt-28" : "py-14 lg:py-20"} ${home && image ? "lg:pb-24" : ""}`}>
-        <div className={`hero-stage ${home ? "lg:max-w-[31rem]" : "max-w-[34rem]"}`}>
+      <div aria-hidden="true" className={image && !photoRight ? `absolute inset-0 -z-10 hidden lg:block ${home ? FADE_HOME : FADE}` : "hidden"} />
+      <div className={`container-x w-full ${photoRight && image ? "pb-12 pt-2 xl:py-16" : image ? "pb-10 pt-4 lg:pb-16 lg:pt-28" : "py-14 lg:py-20"} ${home && image && !photoRight ? "lg:pb-24" : ""}`}>
+        <div className={`hero-stage ${photoRight ? "max-w-[40rem] xl:max-w-[min(30rem,38%)]" : home ? "lg:max-w-[31rem]" : "max-w-[34rem]"}`}>
           {crumbs ? (
             <div className="mb-5" data-stage="0">
               <Breadcrumbs variant="hero" items={crumbs} schema={crumbSchema} jsonLd={crumbJsonLd} />
