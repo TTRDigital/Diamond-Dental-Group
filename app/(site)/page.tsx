@@ -8,6 +8,7 @@ import { PageSchema } from "@/components/ui/PageSchema";
 import { isPlaceholder } from "@/lib/placeholders";
 import { Icon, Stars } from "@/components/ui/Icon";
 import { CtaBand, SectionHeading, btnBase, btnGold } from "@/components/ui/Buttons";
+import { TrustStrip } from "@/components/sections/TrustStrip";
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await getHome();
@@ -17,7 +18,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [h, s, reviews] = await Promise.all([getHome(), getSiteSettings(), getTestimonials()]);
   // Items still marked [PLACEHOLDER] (e.g. an unconfirmed review count) are not shown.
-  const trust = h.trust.filter((t) => !isPlaceholder(t.text));
   const rating = isPlaceholder(h.reviews.rating) ? "" : h.reviews.rating;
 
   return (
@@ -57,24 +57,7 @@ export default async function HomePage() {
       </section>
 
       {/* Trust strip */}
-      <section className="bg-black text-white py-6 md:py-8 relative z-20 -mt-2">
-        <div className="container mx-auto px-4">
-          <ul className={`grid grid-cols-2 ${trust.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"} gap-6 text-center divide-x divide-white/10`}>
-            {trust.map((t) => (
-              <li key={t.text} className="flex flex-col items-center px-2" data-reveal>
-                {t.icon === "stars" ? (
-                  <span className="mb-2">
-                    <Stars />
-                  </span>
-                ) : (
-                  <Icon name={t.icon} className="w-8 h-8 text-secondary mb-2" />
-                )}
-                <span className="text-sm md:text-base font-semibold">{t.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <TrustStrip items={h.trust} />
 
       {/* Why choose */}
       <section className="py-20 md:py-28 bg-white relative">
