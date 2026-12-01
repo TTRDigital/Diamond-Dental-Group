@@ -18,3 +18,10 @@ main site's design.
 - **Seed**: `node scripts/seed-sanity.mjs` is a dry run (no token needed). `--write` with `SANITY_WRITE_TOKEN` in the environment uses `createIfNotExists`, so it never overwrites an editor's document.
 - **Call tracking**: `public/number.js` swaps the Google Ads number for a TTR OS pool number when the visitor has a gclid (POST `/api/site/number`), and does nothing otherwise. It is OFF: the pages load it only when `callTracking` is true. Visible numbers are unchanged until Kia decides which to swap (`SWAP` list in the script) and the Twilio number (916, Diamond Dental subaccount, forward to (916) 755-4769, recording on with a notice) is in the pool.
 - **Form**: still posts to GHL and TTR OS. The free-text message now goes to TTR OS only (it is removed from the GHL payload); TTR OS also gets a line that the existing consent box was checked.
+
+## Dec 1 2026 Google Ads audit fixes
+
+- No "grand opening" wording on either page; every phone number and `tel:` link is the ads number (916) 282-5377.
+- Page check in `scripts/build.mjs`: a page built from Sanity that contains "grand opening", (916) 755-4769 or financing wording is not used; the build keeps the built-in content and logs a warning. So if the Sanity documents still hold the old text, the built-in (fixed) text ships until someone updates them.
+- Top bar shows the address and the office hours (grouped from `office.hours`), so on phones the address, hours and the gold call button are all in the first screen.
+- Implant cost section (`cost` in `content/implant.json`, `cost` in the Sanity schema): hidden while `cost.priceRange` is empty. Fill in only the range Kia or the office confirms, and check the two "covers" lists with the office first. No financing wording. The Studio field appears once the main site's copy of `sanity/schemaTypes/landingPage.ts` gets the same `cost` block.

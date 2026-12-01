@@ -11,12 +11,12 @@
   "big": "FREE Implant Consultation",
   "sub": "+ $500 OFF Implant Treatment",
   "cta": "Book My FREE Consultation",
-  "note": "No insurance? No problem! Limited time grand opening offer.",
+  "note": "No insurance? No problem! Limited time offer.",
   "noteCaps": true
  },
  "offer": {
   "h2": "Transform Your Smile with Premium Implants",
-  "intro": "Restore your confidence and your bite with our state-of-the-art dental implants. Start with a completely FREE implant consultation, and take advantage of our grand opening offer to get $500 OFF your implant treatment.",
+  "intro": "Restore your confidence and your bite with our state-of-the-art dental implants. Start with a completely FREE implant consultation, and take advantage of our new patient offer to get $500 OFF your implant treatment.",
   "badge": "LIMITED TIME",
   "was": "Exclusive New Patient Offer",
   "wasPlain": true,
@@ -29,6 +29,27 @@
    "Expert surgical placement",
    "Natural-looking custom crown"
   ],
+  "cta": "Book My FREE Consultation"
+ },
+ "cost": {
+  "priceRange": "",
+  "heading": "What a Single Dental Implant Costs",
+  "intro": "",
+  "priceLabel": "Single dental implant at our Roseville office",
+  "priceNote": "",
+  "consult": {
+   "title": "Your FREE Implant Consultation",
+   "items": [
+    "Comprehensive implant consultation",
+    "3D Digital Imaging",
+    "Personalized treatment plan"
+   ]
+  },
+  "discount": {
+   "title": "$500 OFF Implant Treatment",
+   "text": "For new patients, taken off your implant treatment.",
+   "items": []
+  },
   "cta": "Book My FREE Consultation"
  },
  "extra": {
