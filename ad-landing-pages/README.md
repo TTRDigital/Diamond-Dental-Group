@@ -24,4 +24,4 @@ main site's design.
 - No "grand opening" wording on either page; every phone number and `tel:` link is the ads number (916) 282-5377.
 - Page check in `scripts/build.mjs`: a page built from Sanity that contains "grand opening", (916) 755-4769 or financing wording is not used; the build keeps the built-in content and logs a warning. So if the Sanity documents still hold the old text, the built-in (fixed) text ships until someone updates them.
 - Top bar shows the address and the office hours (grouped from `office.hours`), so on phones the address, hours and the gold call button are all in the first screen.
-- Implant cost section (`cost` in `content/implant.json`, `cost` in the Sanity schema): hidden while `cost.priceRange` is empty. Fill in only the range Kia or the office confirms, and check the two "covers" lists with the office first. No financing wording. The Studio field appears once the main site's copy of `sanity/schemaTypes/landingPage.ts` gets the same `cost` block.
+- No pricing on the implant page (Kia, Dec 2 2026: prices vary too much). No cost section, field or flag.
