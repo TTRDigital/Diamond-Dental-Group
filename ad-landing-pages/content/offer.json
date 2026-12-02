@@ -11,12 +11,12 @@
   "big": "Only $49",
   "sub": "",
   "cta": "Claim Offer",
-  "note": "New Patients with no insurance. This is a limited time grand opening offer.",
+  "note": "New Patients with no insurance. This is a limited time offer.",
   "noteCaps": false
  },
  "offer": {
   "h2": "Everything You Need in One Visit",
-  "intro": "A complete dental checkup that typically costs over $325, now just $49 for new patients with no insurance. This is a limited time grand opening offer.",
+  "intro": "A complete dental checkup that typically costs over $325, now just $49 for new patients with no insurance. This is a limited time offer.",
   "badge": "BEST VALUE",
   "was": "Regular Value: $325+",
   "wasPlain": false,
@@ -33,7 +33,7 @@
  },
  "extra": {
   "h2": "Ask Us About Our Other New Patient Offers",
-  "intro": "While you're here, take advantage of these limited time offers too. All offers are part of our Grand Opening promotion for new patients, limited time only.",
+  "intro": "While you're here, take advantage of these limited time offers too. All offers are for new patients, limited time only.",
   "layout": "three",
   "cards": [
    {
@@ -51,8 +51,8 @@
   ],
   "button": {
    "type": "call",
-   "tel": "+19167554769",
-   "label": "Call (916) 755-4769 to Book"
+   "tel": "+19162825377",
+   "label": "Call (916) 282-5377 to Book"
   }
  },
  "membership": {

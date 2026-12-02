@@ -64,6 +64,17 @@ ${c.faq.map((f) => `    <details class="faq"><summary>${esc(f.question)}</summar
 `
     : "";
 
+  // Short hours line for the top bar ("Mon–Thu 10:00 am – 7:00 pm · Fri 8:30 am – 5:30 pm"), built from office.hours:
+  // consecutive open days with the same hours are grouped, closed days are left out.
+  const groups = [];
+  for (const h of office.hours.filter((h) => h.open)) {
+    const last = groups[groups.length - 1];
+    if (last && last.text === h.text && (last.lastDay + 1) % 7 === h.day) { last.to = h.name; last.lastDay = h.day; }
+    else groups.push({ from: h.name, to: h.name, text: h.text, lastDay: h.day });
+  }
+  const short = (n) => String(n).slice(0, 3);
+  const hoursLine = groups.map((g) => `${short(g.from)}${g.to !== g.from ? `–${short(g.to)}` : ""} ${g.text}`).join(" · ");
+
   const hours = office.hours
     .map((h) => `<li data-day="${h.day}" data-open="${attr(h.open)}" data-close="${attr(h.close)}"${h.open ? "" : ' class="off"'}><span>${esc(h.name)}</span><span>${esc(h.text)}</span></li>`)
     .join("");
@@ -86,7 +97,7 @@ ${c.faq.map((f) => `    <details class="faq"><summary>${esc(f.question)}</summar
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${c.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="topbar"><a href="${attr(topbar.mapsUrl)}" target="_blank" rel="noopener">${esc(topbar.text)}</a></div>
+<div class="topbar"><a href="${attr(topbar.mapsUrl)}" target="_blank" rel="noopener">${svg("pin")}<span>${esc(topbar.text)}</span></a><span class="topbar-hours">${svg("clock")}<span>${esc(hoursLine)}</span></span></div>
 <header class="header">
   <div class="container">
     <span class="brand"><img src="/images/logo.png" alt="${esc(c.brand)} logo" width="270" height="200"><span>${esc(c.brand)}</span></span>
