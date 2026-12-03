@@ -9,7 +9,7 @@ import { isPlaceholder } from "@/lib/placeholders";
 import { images } from "@/lib/data/images";
 import { OFFICE, SERVICE_PHOTOS, heroPhoto } from "@/lib/data/photos";
 import { Stars } from "@/components/ui/Icon";
-import { CardRail, DoctorSplit, OfficeGallery, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, TechCards, VisitSection } from "@/components/sections/Blocks";
+import { CardRail, DoctorSplit, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, TechCards, VisitSection } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await getHome();
@@ -18,8 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /*
  * Home, section for section in the Valencia Dentistry order: photo hero, three photos edge to edge, a full-width
- * photo banner, technology cards, the large-photo showcase (here: the treatments), the dentist beside a half-screen
- * photo, a row of cards running off the edge (here: offers, membership and insurance; reviews join once approved),
+ * photo banner, photo cards (here: three treatments), the dentist beside a half-screen photo, a row of cards running off the edge (here: offers, membership and insurance; reviews join once approved),
  * steps written over photos, and the visit block with the map. All words are the site's own.
  */
 export default async function HomePage() {
@@ -158,30 +157,6 @@ export default async function HomePage() {
           };
         })}
         link={{ label: h.featured.button, href: h.featured.buttonHref }}
-      />
-
-      {/* 5. The office in photos (where Valencia shows its before/after cases). */}
-      <OfficeGallery
-        heading={s.name}
-        text={s.tagline}
-        main={OFFICE.entrance}
-        mainTag={{
-          title: s.street,
-          text: `${s.city}, ${s.region} ${s.postalCode}`,
-        }}
-        photos={[
-          { image: OFFICE.frontDesk, label: "Front desk" },
-          { image: OFFICE.waitingChairs, label: "Waiting room" },
-          { image: OFFICE.hallway2, label: "Treatment rooms" },
-          { image: OFFICE.treatmentRoom3, label: "Treatment room" },
-          { image: OFFICE.panoramicXray2, label: "Digital X-ray" },
-          { image: OFFICE.scanPlanning, label: "Digital scanning" },
-        ]}
-        link={{
-          label: h.hero.button,
-          href: "/contact/",
-          track: "book_appointment",
-        }}
       />
 
       {/* 6. Meet your dentist: words left, the photo filling the right half. */}
