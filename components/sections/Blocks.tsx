@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Check, Clock, MapPin, Navigation, Phone } from "lucide-react";
 import type { Faq, Img, SiteSettings } from "@/lib/types";
 import { Breadcrumbs, type Crumb } from "@/components/layout/Breadcrumbs";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
 /*
  * The redesign's shared sections, ported from the Valencia Dentistry site (Ideal Dental / Beverly Hills style):
@@ -871,5 +872,32 @@ export function OfficeGallery({ heading, text, main, mainTag, photos, link }: { 
         </div>
       </div>
     </section>
+  );
+}
+
+/** Treatments as clean cards with the treatment's line icon (instead of photos): label, name, line, "Learn more". `columns={2}` keeps two per row until extra-wide screens (beside a side column). */
+export function ServiceCards({ items, linkLabel, columns = 3 }: { items: { title: string; text?: string; href: string; label?: string }[]; linkLabel: string; columns?: 2 | 3 }) {
+  return (
+    <ul className={`grid gap-5 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : "xl:grid-cols-3"}`}>
+      {items.map((it) => (
+        <li key={it.href} data-reveal>
+          <Link
+            href={it.href}
+            className="group flex h-full flex-col rounded-lg bg-ivory p-7 ring-1 ring-ink-900/5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-8"
+          >
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-sand text-gold-700 transition-colors duration-300 group-hover:bg-night-900 group-hover:text-gold-300">
+              <ServiceIcon service={it.href} className="h-9 w-9" />
+            </span>
+            {it.label ? <span className="mt-6 text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{it.label}</span> : null}
+            <span className={`${it.label ? "mt-1.5" : "mt-6"} text-[1.25rem] font-semibold leading-snug text-ink-900`}>{it.title}</span>
+            {it.text ? <span className="mt-2 grow text-grey-700">{it.text}</span> : <span className="grow" />}
+            <span className="link-arrow mt-5">
+              {linkLabel}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

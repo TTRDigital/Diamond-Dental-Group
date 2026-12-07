@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { isPlaceholder } from "@/lib/placeholders";
 import { images } from "@/lib/data/images";
-import { OFFICE, SERVICE_PHOTOS, heroPhoto } from "@/lib/data/photos";
+import { OFFICE, heroPhoto } from "@/lib/data/photos";
 import { Stars } from "@/components/ui/Icon";
-import { CardRail, DoctorSplit, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, TechCards, VisitSection } from "@/components/sections/Blocks";
+import { CardRail, DoctorSplit, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, SectionHead, ServiceCards, VisitSection } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await getHome();
@@ -142,22 +142,29 @@ export default async function HomePage() {
         </ul>
       </PhotoBanner>
 
-      {/* 4. The treatments as Valencia's photo cards (the line of text opens on hover; tap opens the page). */}
-      <TechCards
-        heading={h.featured.heading}
-        items={h.featured.items.slice(0, 3).map((it) => {
-          const slug = it.href.split("/").filter(Boolean).pop() ?? "";
-          const group = services.find((g) => g.links.some((l) => l.href === it.href));
-          return {
-            label: group?.heading ?? "",
-            title: it.title,
-            text: it.text,
-            href: it.href,
-            image: SERVICE_PHOTOS[slug]?.hero ?? OFFICE.treatmentChair,
-          };
-        })}
-        link={{ label: h.featured.button, href: h.featured.buttonHref }}
-      />
+      {/* 4. Three treatments as icon cards, with the link to all of them (Valencia's row of three cards). */}
+      <section className="section bg-cream" id="services">
+        <div className="container-x">
+          <SectionHead heading={h.featured.heading} center />
+          <div className="mt-12">
+            <ServiceCards
+              linkLabel={hub.cardLink}
+              items={h.featured.items.slice(0, 3).map((it) => ({
+                label: services.find((g) => g.links.some((l) => l.href === it.href))?.heading,
+                title: it.title,
+                text: it.text,
+                href: it.href,
+              }))}
+            />
+          </div>
+          <p className="mt-8 text-center">
+            <Link href={h.featured.buttonHref} className="link-arrow">
+              {h.featured.button}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* 6. Meet your dentist: words left, the photo filling the right half. */}
       <DoctorSplit

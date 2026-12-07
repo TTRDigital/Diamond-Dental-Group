@@ -3,8 +3,8 @@ import { getServices, getServicesHub, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
-import { OFFICE, serviceHero } from "@/lib/data/photos";
-import { CtaPanel, PageHero, PhotoCards } from "@/components/sections/Blocks";
+import { OFFICE } from "@/lib/data/photos";
+import { CtaPanel, PageHero, ServiceCards } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hub = await getServicesHub();
@@ -53,7 +53,7 @@ export default async function ServicesPage() {
                 </div>
               </div>
               <div className="lg:col-span-9">
-                <PhotoCards items={g.items.map((sv) => ({ title: sv.name, text: sv.sub, href: `/services/${sv.slug}/`, image: serviceHero(sv.slug, sv.heroImage) }))} />
+                <ServiceCards columns={2} linkLabel={hub.cardLink} items={g.items.map((sv) => ({ title: sv.name, text: sv.sub, href: `/services/${sv.slug}/` }))} />
               </div>
             </div>
           ))}
