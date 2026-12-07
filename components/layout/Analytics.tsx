@@ -1,4 +1,7 @@
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID === "off" ? "" : process.env.NEXT_PUBLIC_GA_ID || "";
+import { PHONE_TAP_SCRIPT } from "@/lib/conversions";
+
+// The practice's GA4 web stream (TTR-3566: the Tag Manager container holds only the Google Ads tags, so GA4 saw nothing).
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID === "off" ? "" : process.env.NEXT_PUBLIC_GA_ID || "G-ZCTWHZY6S3";
 // The live site's Tag Manager container (it loads GA4 and the Google Ads tag), so Vercel builds carry it without an env var ("off" turns it off).
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID === "off" ? "" : process.env.NEXT_PUBLIC_GTM_ID || "GTM-M664LDQG";
 // TTR OS website tracker (visits by source and form leads; no personal data). The site key is public.
@@ -31,7 +34,7 @@ export function Analytics() {
   return (
     <>
       {TTR_SITE_KEY ? <script dangerouslySetInnerHTML={{ __html: TTR_LOADER }} /> : null}
-      {GA_ID || GTM_ID ? <script dangerouslySetInnerHTML={{ __html: GOOGLE_LOADER + TRACK_CLICKS }} /> : null}
+      {GA_ID || GTM_ID ? <script dangerouslySetInnerHTML={{ __html: GOOGLE_LOADER + TRACK_CLICKS + PHONE_TAP_SCRIPT }} /> : null}
     </>
   );
 }
