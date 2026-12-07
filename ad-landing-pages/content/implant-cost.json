@@ -1,0 +1,99 @@
+{
+ "slug": "implant-cost",
+ "layout": "search",
+ "title": "How Much Do Dental Implants Cost? | Diamond Dental Group Roseville",
+ "description": "Wondering what dental implants cost in Roseville, CA? Get a FREE implant consultation with a clear cost breakdown, plus $500 OFF implant treatment. Call (916) 282-5377.",
+ "headerCta": "BOOK MY FREE CONSULTATION",
+ "hero": {
+  "image": "/images/storefront.jpg",
+  "imageAlt": "Diamond Dental Group office in Roseville",
+  "h1": "How Much Do Dental Implants Cost?",
+  "eyebrow": "Find out at a free visit",
+  "big": "FREE Implant Consultation",
+  "sub": "+ $500 OFF Implant Treatment",
+  "primary": "form",
+  "formLabel": "Book My FREE Consultation",
+  "callLabel": "Call (916) 282-5377",
+  "note": "Get a clear cost breakdown for your smile before you decide. Limited time offer."
+ },
+ "priceRange": {
+  "show": false,
+  "h2": "Typical Price Range",
+  "intro": "",
+  "rows": [],
+  "note": "Your exact cost comes from your free consultation."
+ },
+ "offer": {
+  "h2": "$500 OFF Your Implant Treatment",
+  "intro": "New patients get $500 OFF implant treatment, and it all starts with a FREE implant consultation.",
+  "badge": "NEW PATIENT OFFER",
+  "was": "Exclusive New Patient Offer",
+  "wasPlain": true,
+  "now": "$500 OFF",
+  "save": "Implant Treatment + FREE Consultation",
+  "for": "Limited time offer for new patients.",
+  "checks": [
+   "Comprehensive implant consultation",
+   "3D Digital Imaging",
+   "Personalized treatment plan",
+   "Expert surgical placement",
+   "Natural-looking custom crown"
+  ],
+  "cta": "Claim My $500 OFF"
+ },
+ "consult": {
+  "h2": "Your FREE Implant Consultation",
+  "intro": "Every smile is different, so the best way to know your cost is a short visit with Dr. Nikpour. There is no charge for the consultation.",
+  "items": [
+   { "icon": "tooth", "title": "Exam and 3D imaging", "text": "We look at your teeth, gums and bone with a comprehensive exam and digital imaging to see if implants are right for you." },
+   { "icon": "check", "title": "Your treatment plan", "text": "Dr. Nikpour explains your options and builds a personalized plan around your goals." },
+   { "icon": "shield", "title": "A clear cost breakdown", "text": "You get a clear, complete cost breakdown for your plan, with your insurance explained, before you decide anything." }
+  ],
+  "cta": "Book My FREE Consultation"
+ },
+ "factors": {
+  "h2": "What Affects the Cost of Dental Implants",
+  "intro": "Implant prices online can vary a lot because no two cases are the same. These are the main things that shape your cost.",
+  "items": [
+   { "icon": "tooth", "title": "How many teeth you're replacing", "text": "One tooth, several teeth or a full arch each need a different number of implants. A full arch can use as few as four." },
+   { "icon": "smile", "title": "The type of new teeth", "text": "A single crown, an implant denture that snaps in place, or a fixed full arch (All-on-X) are different treatments with different costs." },
+   { "icon": "bone", "title": "Your bone", "text": "If bone has been lost where teeth are missing, you may need extra steps. Digital imaging at your consultation shows what your case needs." },
+   { "icon": "shield", "title": "Your PPO benefits", "text": "If you have a PPO plan, our team will verify your benefits and explain what your plan may cover." }
+  ]
+ },
+ "ppo": {
+  "h2": "PPO Insurance Accepted",
+  "intro": "We're in-network with most major PPO plans. Our team will verify your benefits before your visit so there are no surprises.",
+  "plans": [
+   "Delta Dental",
+   "MetLife",
+   "Blue Cross Blue Shield",
+   "Aetna",
+   "Ameritas",
+   "Anthem",
+   "Cigna",
+   "GEHA",
+   "Guardian",
+   "Humana",
+   "Premier Access",
+   "Principal",
+   "Sun Life (DHA)",
+   "United Concordia (UCCI)",
+   "UnitedHealthcare"
+  ],
+  "note": "Don't see your plan? Call us and we'll check your coverage for free."
+ },
+ "callBand": {
+  "h2": "Find Out What Your Implants Will Cost",
+  "text": "Book your FREE implant consultation and lock in $500 OFF implant treatment.",
+  "callLabel": "Call (916) 282-5377",
+  "formLabel": "Book My FREE Consultation"
+ },
+ "mobileCta": "Book FREE Consult",
+ "form": {
+  "title": "Claim Your FREE Consultation",
+  "intro": "Enter your details below to claim your FREE Implant Consultation + $500 OFF offer with Dr. Nikpour.",
+  "offerValue": "Free Implant Consultation + $500 Off (implant cost page)",
+  "thanksText": "We got your request for a FREE implant consultation. Our team will call you shortly to confirm your visit."
+ }
+}

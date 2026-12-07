@@ -5,7 +5,7 @@
 const SITE_KEY = process.env.TTR_SITE_KEY || "jFPFfmHN6H1wH9hZT0Pbkg";
 const OS_URL = process.env.TTR_OS_URL || "https://ttr-portal.vercel.app";
 const FALLBACK_ORIGIN = "https://diamond-ad-pages.vercel.app";
-const PAGES = { "/offer": "Google Ads - $49 bundle page", "/implant": "Google Ads - implant page" };
+const PAGES = { "/offer": "Google Ads - $49 bundle page", "/implant": "Google Ads - implant page", "/no-insurance": "Google Ads - no insurance page", "/implant-cost": "Google Ads - implant cost page" };
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, n);
 
 export async function POST(req) {

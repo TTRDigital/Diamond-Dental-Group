@@ -1,0 +1,93 @@
+{
+ "slug": "no-insurance",
+ "layout": "search",
+ "title": "No Insurance? See a Dentist for $49 | Diamond Dental Group Roseville",
+ "description": "No dental insurance? New patients get an exam, digital X-rays, cleaning and oral cancer screening for $49 in Roseville, CA. Membership plan from $399/year. Call (916) 282-5377.",
+ "headerCta": "CLAIM $49 OFFER",
+ "hero": {
+  "image": "/images/treatment-room.jpg",
+  "imageAlt": "Treatment room at Diamond Dental Group in Roseville",
+  "h1": "No Insurance? See a Dentist for $49",
+  "eyebrow": "New patient visit",
+  "big": "Only $49",
+  "sub": "Exam, X-rays, cleaning and more",
+  "primary": "call",
+  "callLabel": "Call (916) 282-5377",
+  "formLabel": "Or Claim the Offer Online",
+  "note": "For new patients with no insurance. Limited time offer."
+ },
+ "offer": {
+  "h2": "Your $49 New Patient Visit",
+  "intro": "A complete dental checkup that typically costs over $325, now just $49 for new patients with no insurance.",
+  "badge": "BEST VALUE",
+  "was": "Regular Value: $325+",
+  "now": "You Pay Just $49",
+  "save": "Save Over $276",
+  "for": "For new patients with no insurance. Limited time offer.",
+  "cta": "Claim My $49 Visit"
+ },
+ "included": {
+  "h2": "What the Visit Includes",
+  "intro": "Everything you need to know where your teeth stand, in one visit.",
+  "items": [
+   { "icon": "tooth", "title": "Comprehensive dental exam" },
+   { "icon": "shield", "title": "Digital X-rays" },
+   { "icon": "smile", "title": "Cleaning" },
+   { "icon": "heart", "title": "Oral cancer screening" },
+   { "icon": "check", "title": "Doctor consultation & personalized treatment plan" }
+  ]
+ },
+ "membership": {
+  "h2": "No Insurance? Join Our Membership Plan",
+  "intro": "One flat yearly fee covers your preventive care for the year. No deductibles, no claim forms, no waiting periods.",
+  "priceLabel": "Starts at",
+  "price": "$399",
+  "per": "/Year",
+  "label": "Plan Includes",
+  "items": [
+   "2 Periodic Exams",
+   "1 Emergency Exam",
+   "2 Dental Cleanings",
+   "2 Fluoride Treatments",
+   "2 Oral Cancer Screenings",
+   "1 Periodontal Screening",
+   "10%-20% Off all other Treatments"
+  ],
+  "cta": "Call to Ask About Membership"
+ },
+ "ppo": {
+  "h2": "Have a PPO Plan? All PPO Accepted",
+  "intro": "We're in-network with most major PPO plans. Our team will verify your benefits before your visit so there are no surprises.",
+  "plans": [
+   "Delta Dental",
+   "MetLife",
+   "Blue Cross Blue Shield",
+   "Aetna",
+   "Ameritas",
+   "Anthem",
+   "Cigna",
+   "GEHA",
+   "Guardian",
+   "Humana",
+   "Premier Access",
+   "Principal",
+   "Sun Life (DHA)",
+   "United Concordia (UCCI)",
+   "UnitedHealthcare"
+  ],
+  "note": "Don't see your plan? Call us and we'll check your coverage for free."
+ },
+ "callBand": {
+  "h2": "Ready to Book Your $49 Visit?",
+  "text": "Give us a call and our team will find a time that works for you.",
+  "callLabel": "Call (916) 282-5377",
+  "formLabel": "Or Request a Visit Online"
+ },
+ "mobileCta": "Claim $49 Offer",
+ "form": {
+  "title": "Claim Your $49 Visit",
+  "intro": "Enter your details below to request your new patient visit with Dr. Nikpour.",
+  "offerValue": "$49 New Patient Visit (no insurance page)",
+  "thanksText": "We got your request for the $49 new patient visit. Our team will call you shortly to confirm your visit."
+ }
+}
