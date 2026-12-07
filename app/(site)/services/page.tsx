@@ -1,10 +1,14 @@
+import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import { getServices, getServicesHub, getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
-import { OFFICE } from "@/lib/data/photos";
-import { CtaPanel, PageHero, ServiceCards } from "@/components/sections/Blocks";
+import { images } from "@/lib/data/images";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { DarkHero } from "@/components/sections/DarkHero";
+import { CtaBand } from "@/components/ui/Buttons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hub = await getServicesHub();
@@ -26,40 +30,53 @@ export default async function ServicesPage() {
   return (
     <>
       <PageSchema seo={hub.seo} />
-      <PageHero
-        crumbs={[
+      <Breadcrumbs
+        jsonLd={!seoSchemaNodes(hub.seo.schema)}
+        items={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services/" },
         ]}
-        crumbJsonLd={!seoSchemaNodes(hub.seo.schema)}
-        heading={hub.heading}
-        lead={hub.text}
-        image={OFFICE.hallway2}
-        imageClass="object-center"
-        primary={{ label: hub.template.primaryButton, href: "/contact/", track: "book_appointment" }}
-        secondary={{ label: s.phone, href: s.phoneHref, track: "click_to_call" }}
       />
-      <section className="section bg-cream">
-        <div className="container-x space-y-16 lg:space-y-24">
-          {groups.map((g, i) => (
-            <div key={g.heading} className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-3" data-reveal>
-                <div className="lg:sticky lg:top-28">
-                  <p className="flex items-center gap-2 text-xs font-semibold tabular-nums text-grey-600">
-                    <span aria-hidden="true" className="h-px w-6 bg-ink-900/40" />
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-3">{g.heading}</h2>
+      <div className="bg-background font-sans pb-16">
+        <DarkHero heading={hub.heading} text={hub.text} />
+        <section className="py-20 md:py-28 bg-animated-mesh" data-anim>
+          <div className="container mx-auto px-4 max-w-6xl relative z-10 space-y-20">
+            {groups.map((g) => (
+              <div key={g.heading}>
+                <div className="text-center mb-12" data-reveal>
+                  <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">{g.heading}</h2>
+                  <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {g.items.map((sv) => (
+                    <div key={sv.slug} data-reveal>
+                      <Link
+                        href={`/services/${sv.slug}/`}
+                        className="bg-white/90 backdrop-blur-sm p-8 rounded-xl shadow-md hover:shadow-xl transition-all border border-gray-100 group flex flex-col items-start h-full hover:-translate-y-2"
+                      >
+                        <h3 className="text-xl font-bold text-black mb-3">{sv.name}</h3>
+                        <p className="text-gray-600 mb-4 grow">{sv.sub}</p>
+                        <span className="text-secondary font-bold group-hover:text-black flex items-center mt-auto">
+                          {hub.cardLink}
+                          <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                        </span>
+                      </Link>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="lg:col-span-9">
-                <ServiceCards columns={2} linkLabel={hub.cardLink} items={g.items.map((sv) => ({ title: sv.name, text: sv.sub, href: `/services/${sv.slug}/` }))} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-      <CtaPanel s={s} heading={hub.template.ctaHeading} button={{ label: hub.template.ctaButton, href: "/contact/", track: "book_appointment" }} image={OFFICE.treatmentRoomWindow} />
+            ))}
+          </div>
+        </section>
+        <CtaBand
+          heading={hub.template.ctaHeading}
+          button={hub.template.ctaButton}
+          phone={s.phone}
+          phoneHref={s.phoneHref}
+          bgImage={images.treatmentRoom.src}
+          bgAlt={images.treatmentRoom.alt}
+        />
+      </div>
     </>
   );
 }
