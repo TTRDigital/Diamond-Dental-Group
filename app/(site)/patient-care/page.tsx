@@ -60,7 +60,7 @@ export default async function PatientCarePage() {
         </div>
       </section>
 
-      {/* More grand opening offers */}
+      {/* More new patient offers */}
       <section className="section border-y border-ink-900/10 bg-cream">
         <div className="container-x">
           <SectionHead heading={p.offers.heading} text={p.offers.text} center />
