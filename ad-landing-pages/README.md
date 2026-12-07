@@ -18,3 +18,13 @@ main site's design.
 - **Seed**: `node scripts/seed-sanity.mjs` is a dry run (no token needed). `--write` with `SANITY_WRITE_TOKEN` in the environment uses `createIfNotExists`, so it never overwrites an editor's document.
 - **Call tracking**: `public/number.js` swaps the Google Ads number for a TTR OS pool number when the visitor has a gclid (POST `/api/site/number`), and does nothing otherwise. It is OFF: the pages load it only when `callTracking` is true. Visible numbers are unchanged until Kia decides which to swap (`SWAP` list in the script) and the Twilio number (916, Diamond Dental subaccount, forward to (916) 755-4769, recording on with a notice) is in the pool.
 - **Form**: still posts to GHL and TTR OS. The free-text message now goes to TTR OS only (it is removed from the GHL payload); TTR OS also gets a line that the existing consent box was checked.
+
+## Search ad pages: /no-insurance and /implant-cost (TTR-3772)
+
+- For the searches "dentist without insurance" / "cheap dentist near me" (`/no-insurance`) and "dental implant cost" / "how much are dental implants" (`/implant-cost`). `/offer` and `/implant` are unchanged.
+- Built by `scripts/build.mjs` from `content/no-insurance.json` and `content/implant-cost.json` with `scripts/render-search.mjs` (same site.css, header, trust strip, dentist, office hours, lead form, Tag Manager and call-tracking switch as the other pages, plus a small inline style block). Not in Sanity yet: the content files are the only source.
+- Every detail comes from this repo: the $49 visit and what it includes (`content/offer.json`), the $399/year membership plan, the PPO list and its wording (`lib/data/pages.ts`, patient care page), the hours and address (`content/common.json`). "Lincoln Financial" is left off the PPO list because the ad pages carry no financing wording.
+- **Price range on /implant-cost is hidden.** `priceRange.show` is `false` and `priceRange.rows` is empty. The section renders only when `show` is `true` AND there are rows (`{ "label": ..., "range": ... }`), so it needs a real range from Kia or the office first. Kia said on Dec 2 2026 that implant prices vary too much to show; ask before turning it on.
+- No financing wording on either page. The build warns if a search page contains "grand opening", (916) 755-4769, "financ", an em dash, "licensed" or "certified".
+- Leads from these pages are labelled "Google Ads - no insurance page" / "Google Ads - implant cost page" in TTR OS (`api/lead.js`, `public/assets/lead.js`).
+- noindex like the other ad pages, so they are not in a sitemap (this project has none, and a noindex page in a sitemap sends Google mixed signals).

@@ -45,7 +45,7 @@
     var fd = new FormData(form);
     // On offer./implant. the page is served at "/" (and any other path), so name it by host for the lead's source label.
     var path = location.pathname.replace(/\/$/, "");
-    if (path !== "/offer" && path !== "/implant") path = /^implant\./i.test(location.hostname) ? "/implant" : "/offer";
+    if (["/offer", "/implant", "/no-insurance", "/implant-cost"].indexOf(path) < 0) path = /^implant\./i.test(location.hostname) ? "/implant" : "/offer";
     fd.set("page", path);
     fd.set("landing", location.href.split("#")[0]);
     fd.set("referrer", document.referrer || "");

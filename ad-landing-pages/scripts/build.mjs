@@ -2,9 +2,10 @@
 // public/<slug>/index.html. The built-in content (content/*.json) is the fallback, so a missing document, an empty
 // field, a Sanity outage or a bad value never breaks the build or blanks a page. This script always exits 0.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { SLUGS, fallbackFor } from "./fallback.mjs";
+import { SEARCH_SLUGS, SLUGS, fallbackFor } from "./fallback.mjs";
 import { overlay } from "./merge.mjs";
 import { renderPage } from "./render.mjs";
+import { renderSearchPage } from "./render-search.mjs";
 import { fetchLandingPage } from "./sanity.mjs";
 
 // What every finished page must still contain: the lead form, the conversion container and the page title.
@@ -28,4 +29,17 @@ for (const slug of SLUGS) {
   mkdirSync(new URL(`../public/${slug}/`, import.meta.url), { recursive: true });
   writeFileSync(new URL(`../public/${slug}/index.html`, import.meta.url), html);
   console.log(`[${slug}] built from ${from}`);
+}
+
+// Search ad pages (TTR-3772): /no-insurance and /implant-cost, built from content/<slug>.json only (no Sanity document
+// yet). The price range on /implant-cost stays hidden until its content flag is on and it has real rows.
+const MUST_NOT_SEARCH = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i, /—/, /licensed|certified/i];
+for (const slug of SEARCH_SLUGS) {
+  const html = renderSearchPage(fallbackFor(slug));
+  const missing = MUST_HAVE.filter((m) => !html.includes(m));
+  const bad = MUST_NOT_SEARCH.filter((r) => r.test(html));
+  if (missing.length || bad.length) console.warn(`[${slug}] WARNING: page check: missing ${missing.join(", ") || "none"}; forbidden ${bad.join(", ") || "none"}`);
+  mkdirSync(new URL(`../public/${slug}/`, import.meta.url), { recursive: true });
+  writeFileSync(new URL(`../public/${slug}/index.html`, import.meta.url), html);
+  console.log(`[${slug}] built from built-in content`);
 }
