@@ -343,7 +343,9 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </section>
 
         {/* 2. The text on the left two thirds; the service pages' "What to Expect" card beside it. */}
-        <section className="bg-animated-mesh relative py-24" data-anim>
+        {/* overflow-x-clip: the card's slide-in start position sits 24px right of the column and would make the page
+            scroll sideways at 375px. clip (not hidden) keeps the card sticky. */}
+        <section className="bg-animated-mesh relative overflow-x-clip py-24" data-anim>
           <div className="container mx-auto max-w-7xl px-4">
             <div className="flex flex-col gap-16 lg:flex-row">
               <div className="w-full min-w-0 space-y-20 lg:w-2/3">
