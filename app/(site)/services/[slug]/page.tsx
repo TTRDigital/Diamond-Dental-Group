@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section className="py-24 bg-animated-mesh relative" data-anim>
+        <section className="py-24 bg-animated-mesh relative overflow-x-clip" data-anim>
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="flex flex-col lg:flex-row gap-16">
               <div className="w-full lg:w-2/3 space-y-20">
