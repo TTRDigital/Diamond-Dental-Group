@@ -8,7 +8,13 @@
     { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "statusCode": 301 },
     { "source": "/wp-sitemap.xml", "destination": "/sitemap.xml", "statusCode": 301 },
     { "source": "/wp-sitemap-:rest.xml", "destination": "/sitemap.xml", "statusCode": 301 },
-    { "source": "/:name([a-z_-]+-sitemap\\d*).xml", "destination": "/sitemap.xml", "statusCode": 301 }
+    { "source": "/:name([a-z_-]+-sitemap\\d*).xml", "destination": "/sitemap.xml", "statusCode": 301 },
+    {
+      "source": "/:path((?!api/|cms(?:/|$)).*)",
+      "has": [{ "type": "host", "value": "diamond-dental-group.vercel.app" }],
+      "destination": "https://diamonddentalgroups.com/:path",
+      "statusCode": 301
+    }
   ],
   "headers": [
     {
@@ -29,6 +35,11 @@
           "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.google.com https://*.googlesyndication.com https://ttr-portal.vercel.app https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://*.leadconnectorhq.com https://*.msgsndr.com https://fonts.gstatic.com; connect-src 'self' https://ttr-portal.vercel.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://*.googlesyndication.com https://*.leadconnectorhq.com https://*.msgsndr.com wss://*.leadconnectorhq.com https://challenges.cloudflare.com; frame-src 'self' https://maps.google.com https://www.google.com https://schedule.jarvisanalytics.com https://www.googletagmanager.com https://*.doubleclick.net https://*.leadconnectorhq.com https://*.msgsndr.com https://challenges.cloudflare.com; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "diamond-dental-group.vercel.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/(images|_img)/(.*)",
