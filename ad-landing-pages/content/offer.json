@@ -1,7 +1,7 @@
 {
  "slug": "offer",
  "title": "$49 New Patient Dental Bundle | Diamond Dental Group Roseville",
- "description": "New patients with no insurance: exam, digital X-rays, cleaning and oral cancer screening for $49 at Diamond Dental Group in Roseville, CA. Call (916) 282-5377.",
+ "description": "New patients with no insurance: exam, digital X-rays, cleaning and oral cancer screening for $49 at Diamond Dental Group in Roseville, CA. Call (916) 848-7496.",
  "headerCta": "CLAIM OFFER",
  "hero": {
   "image": "/images/treatment-room.jpg",
@@ -51,8 +51,8 @@
   ],
   "button": {
    "type": "call",
-   "tel": "+19162825377",
-   "label": "Call (916) 282-5377 to Book"
+   "tel": "+19168487496",
+   "label": "Call (916) 848-7496 to Book"
   }
  },
  "membership": {
