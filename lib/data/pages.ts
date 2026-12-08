@@ -134,7 +134,7 @@ export const fallbackHome: HomeContent = {
   seo: {
     title: "Dentist in Roseville, CA | Diamond Dental Group",
     description:
-      "Implant, cosmetic and family dentist in Roseville, CA. $49 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 282-5377.",
+      "Implant, cosmetic and family dentist in Roseville, CA. $49 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 755-4769.",
   },
 };
 
@@ -310,7 +310,7 @@ export const fallbackContact: ContactContent = {
   seo: {
     title: "Contact & Book an Appointment | Diamond Dental Group",
     description:
-      "Book your appointment at Diamond Dental Group. 1950 Douglas Blvd B-1, Roseville, CA 95661, (916) 282-5377. Same-week appointments, new patients welcome.",
+      "Book your appointment at Diamond Dental Group. 1950 Douglas Blvd B-1, Roseville, CA 95661, (916) 755-4769. Same-week appointments, new patients welcome.",
   },
 };
 
@@ -423,7 +423,7 @@ export type ThankYouContent = { heading: string; text: string; callButton: strin
 
 export const fallbackThankYou: ThankYouContent = {
   heading: "Thank You — We've Received Your Request!",
-  text: "Our team will call you within one business day to confirm your appointment. If you'd like to speak with us sooner, call (916) 282-5377.",
+  text: "Our team will call you within one business day to confirm your appointment. If you'd like to speak with us sooner, call (916) 755-4769.",
   callButton: "Call Us Now",
   homeButton: "Return Home",
   seo: {
