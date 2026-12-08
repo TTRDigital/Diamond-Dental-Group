@@ -10,6 +10,9 @@ import { fetchLandingPage } from "./sanity.mjs";
 
 // What every finished page must still contain: the lead form, the conversion container and the page title.
 const MUST_HAVE = ['id="lead-form"', "GTM-M664LDQG", "<title>", 'name="consent"', "data-open-lead"];
+// What no offer or implant page may say (Kia, Dec 7, #22): no grand opening, only one phone number, no financing. A page built
+// from Sanity that has any of these is not used; the built-in content ships instead, with a warning in the build log.
+const MUST_NOT = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i];
 
 for (const slug of SLUGS) {
   const base = fallbackFor(slug);
@@ -20,12 +23,16 @@ for (const slug of SLUGS) {
       const merged = { ...overlay(base, doc), gtm: base.gtm }; // the tracking container is not editable
       if (base.membership === null && !doc.membership) merged.membership = null;
       const out = renderPage(merged);
-      if (MUST_HAVE.every((m) => out.includes(m))) { html = out; from = "Sanity (empty fields from built-in)"; }
+      const bad = MUST_NOT.filter((r) => r.test(out));
+      if (bad.length) console.warn(`[${slug}] WARNING: Sanity content has forbidden words (${bad.join(", ")}); using built-in content`);
+      else if (MUST_HAVE.every((m) => out.includes(m))) { html = out; from = "Sanity (empty fields from built-in)"; }
       else console.warn(`[${slug}] Sanity content failed the page check; using built-in content`);
     } else from = "built-in content (no Sanity document yet)";
   } catch (e) {
     console.warn(`[${slug}] Sanity not read (${e.message}); using built-in content`);
   }
+  const left = MUST_NOT.filter((r) => r.test(html));
+  if (left.length) console.warn(`[${slug}] WARNING: built-in content has forbidden words (${left.join(", ")}); fix content/${slug}.json`);
   mkdirSync(new URL(`../public/${slug}/`, import.meta.url), { recursive: true });
   writeFileSync(new URL(`../public/${slug}/index.html`, import.meta.url), html);
   console.log(`[${slug}] built from ${from}`);
