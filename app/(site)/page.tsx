@@ -158,7 +158,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Grand opening offers */}
+      {/* New patient offers */}
       <section className="py-20 md:py-28 bg-black text-white relative overflow-hidden" data-anim>
         <div className="absolute inset-0 bg-gradient-drift bg-gradient-to-br from-[#0a0a0a] via-[#1a1a1a] to-[#2a2000] opacity-80" />
         <div className="container mx-auto px-4 max-w-6xl relative z-10">

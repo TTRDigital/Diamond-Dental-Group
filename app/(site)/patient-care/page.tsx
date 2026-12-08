@@ -67,7 +67,7 @@ export default async function PatientCarePage() {
           </div>
         </section>
 
-        {/* More grand opening offers */}
+        {/* More new patient offers */}
         <section className="py-24 bg-white relative overflow-hidden">
           <div className="container mx-auto px-4 max-w-6xl relative z-10">
             <div className="text-center mb-20" data-reveal>

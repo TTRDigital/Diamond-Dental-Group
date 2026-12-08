@@ -170,7 +170,7 @@ export const fallbackPosts: Post[] = [
     ],
     cta: {
       heading: "Ready to talk it through?",
-      text: "If you are missing a tooth in Roseville or anywhere in the greater Sacramento area, come in and let us look. At Diamond Dental Group I examine the gap, take a 3D scan, and show you how an implant and a bridge would each work in your mouth, with the trade-offs in plain words. [Book a consultation or call (916) 755-4769](/contact/) and we will find a time that works for you.",
+      text: "If you are missing a tooth in Roseville or anywhere in the greater Sacramento area, come in and let us look. At Diamond Dental Group I examine the gap, take a 3D scan, and show you how an implant and a bridge would each work in your mouth, with the trade-offs in plain words. [Book a consultation or call (916) 282-5377](/contact/) and we will find a time that works for you.",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -350,7 +350,7 @@ export const fallbackPosts: Post[] = [
     ],
     cta: {
       heading: "Have a toothache that will not quit?",
-      text: "An infected tooth does not fix itself, and early treatment is simpler and more comfortable than waiting. At Diamond Dental Group in Roseville, we see patients in pain as soon as we can during office hours, and I will tell you plainly whether a root canal is the right fix and what it will feel like. [Call (916) 755-4769 or book online](/contact/). If nerves are part of what keeps you away, our guide for [nervous patients](/blog/nervous-about-going-to-the-dentist/) is a good place to start.",
+      text: "An infected tooth does not fix itself, and early treatment is simpler and more comfortable than waiting. At Diamond Dental Group in Roseville, we see patients in pain as soon as we can during office hours, and I will tell you plainly whether a root canal is the right fix and what it will feel like. [Call (916) 282-5377 or book online](/contact/). If nerves are part of what keeps you away, our guide for [nervous patients](/blog/nervous-about-going-to-the-dentist/) is a good place to start.",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -568,7 +568,7 @@ export const fallbackPosts: Post[] = [
     ],
     cta: {
       heading: "Been putting off an appointment?",
-      text: "Diamond Dental Group is happy to start with a conversation, no treatment, so you can [meet the team](/about/) first. Call (916) 755-4769 and mention that you are nervous. It genuinely helps us look after you properly.",
+      text: "Diamond Dental Group is happy to start with a conversation, no treatment, so you can [meet the team](/about/) first. Call (916) 282-5377 and mention that you are nervous. It genuinely helps us look after you properly.",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -774,7 +774,7 @@ export const fallbackPosts: Post[] = [
     ],
     cta: {
       heading: "Gums bleeding when you brush?",
-      text: "Diamond Dental Group can assess what stage this is at and treat it properly. Call (916) 755-4769 to [schedule a cleaning and exam](/contact/).",
+      text: "Diamond Dental Group can assess what stage this is at and treat it properly. Call (916) 282-5377 to [schedule a cleaning and exam](/contact/).",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -968,7 +968,7 @@ export const fallbackPosts: Post[] = [
     ],
     cta: {
       heading: "Concerned about a sensitive tooth?",
-      text: "Diamond Dental Group can find out what is actually causing it and what to do about it. Call (916) 755-4769 to [schedule an exam](/contact/).",
+      text: "Diamond Dental Group can find out what is actually causing it and what to do about it. Call (916) 282-5377 to [schedule an exam](/contact/).",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -1179,7 +1179,7 @@ export const fallbackPosts: Post[] = [
       },
     ],
     cta: {
-      text: "Considering dental implants in Roseville? Diamond Dental Group offers implant, cosmetic and family dentistry, with a clear treatment plan and timeline explained before anything begins. Call (916) 755-4769 or [book a consultation online](/contact/).",
+      text: "Considering dental implants in Roseville? Diamond Dental Group offers implant, cosmetic and family dentistry, with a clear treatment plan and timeline explained before anything begins. Call (916) 282-5377 or [book a consultation online](/contact/).",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -1354,7 +1354,7 @@ export const fallbackPosts: Post[] = [
       },
     ],
     cta: {
-      text: "Considering veneers in Roseville? Diamond Dental Group provides cosmetic dentistry with clear, honest explanations before treatment begins — including whether a less invasive option would serve you better. Call (916) 755-4769 or [book a consultation online](/contact/).",
+      text: "Considering veneers in Roseville? Diamond Dental Group provides cosmetic dentistry with clear, honest explanations before treatment begins — including whether a less invasive option would serve you better. Call (916) 282-5377 or [book a consultation online](/contact/).",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -1547,7 +1547,7 @@ export const fallbackPosts: Post[] = [
       },
     ],
     cta: {
-      text: "Thinking about [dental implants](/services/dental-implants/) in Roseville? Diamond Dental Group offers implant, cosmetic and restorative dentistry with honest, clear explanations before anything begins. Call (916) 755-4769 or [book a consultation online](/contact/).",
+      text: "Thinking about [dental implants](/services/dental-implants/) in Roseville? Diamond Dental Group offers implant, cosmetic and restorative dentistry with honest, clear explanations before anything begins. Call (916) 282-5377 or [book a consultation online](/contact/).",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },
@@ -1735,7 +1735,7 @@ export const fallbackPosts: Post[] = [
       },
     ],
     cta: {
-      text: "Considering dental implants in Roseville? Diamond Dental Group provides implant, cosmetic and family dentistry with clear explanations at every stage — including exactly what recovery will look like for your case. Call (916) 755-4769 or [book online](/contact/) to schedule a consultation.",
+      text: "Considering dental implants in Roseville? Diamond Dental Group provides implant, cosmetic and family dentistry with clear explanations at every stage — including exactly what recovery will look like for your case. Call (916) 282-5377 or [book online](/contact/) to schedule a consultation.",
       buttonLabel: "Book a Consultation",
       buttonHref: "/contact/",
     },

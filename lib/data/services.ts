@@ -90,7 +90,7 @@ export const fallbackServices: Service[] = [
       {
         question: "How much does teeth whitening cost?",
         answer:
-          "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $300 OFF Grand Opening offer!",
+          "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $300 OFF new patient offer!",
       },
     ],
     offer: { amount: "$300 OFF", title: "Teeth Whitening" },

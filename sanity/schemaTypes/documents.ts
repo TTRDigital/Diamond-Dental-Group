@@ -42,7 +42,7 @@ export const siteSettings = defineType({
   fields: [
     defineField({ ...str("name", "Practice name"), group: "practice" }),
     defineField({ ...str("legalName", "Business name (Google / schema)"), group: "practice" }),
-    defineField({ ...str("phone", "Phone", "e.g. (916) 755-4769. Every call link uses this number."), group: "practice" }),
+    defineField({ ...str("phone", "Phone", "e.g. (916) 282-5377. Every call link uses this number."), group: "practice" }),
     defineField({ ...str("email", "Email"), group: "practice" }),
     defineField({ ...str("street", "Street address"), group: "practice" }),
     defineField({ ...str("city", "City"), group: "practice" }),
@@ -114,7 +114,7 @@ export const homePage = defineType({
     group("why", "Why choose us", [str("heading"), list("items", "Cards", "iconFeature")]),
     group("journey", "How it works", [str("eyebrow"), str("heading"), list("items", "Steps", "iconFeature")]),
     group("featured", "Featured services", [str("heading"), list("items", "Cards", "serviceCard"), str("button"), str("buttonHref", "Button link")]),
-    group("offers", "Grand opening offers", [
+    group("offers", "New patient offers", [
       str("heading"),
       txt("text"),
       str("badge"),
@@ -251,7 +251,7 @@ export const service = defineType({
     paragraphs("whatItIs", "Understanding the treatment"),
     strings("rightForYou", "Is this right for you? (points)"),
     defineField({ name: "faqs", title: "Common questions", type: "array", of: [defineArrayMember({ type: "faqItem" })] }),
-    group("offer", "Grand opening offer (optional)", [str("amount"), str("title")]),
+    group("offer", "New patient offer (optional)", [str("amount"), str("title")]),
     pathField, seoField,
   ],
   orderings: [{ title: "Order", name: "order", by: [{ field: "order", direction: "asc" }] }],

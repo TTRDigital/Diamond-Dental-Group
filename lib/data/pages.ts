@@ -99,8 +99,8 @@ export const fallbackHome: HomeContent = {
     buttonHref: "/services/",
   },
   offers: {
-    heading: "Grand Opening New Patient Offers",
-    text: "Limited-time offers for new patients — part of our Grand Opening promotion.",
+    heading: "New Patient Offers",
+    text: "Limited-time offers for new patients.",
     badge: "Best Value",
     main: {
       title: "$49 New Patient Special",
@@ -134,7 +134,7 @@ export const fallbackHome: HomeContent = {
   seo: {
     title: "Dentist in Roseville, CA | Diamond Dental Group",
     description:
-      "Implant, cosmetic and family dentist in Roseville, CA. $49 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 755-4769.",
+      "Implant, cosmetic and family dentist in Roseville, CA. $49 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 282-5377.",
   },
 };
 
@@ -207,7 +207,7 @@ export const fallbackPatientCare: PatientCareContent = {
   special: {
     badge: "Limited Time Offer",
     heading: "New Patient Special — Everything You Need in One Visit",
-    text: "A complete dental checkup that typically costs over $325 — now just $49 for new patients without insurance. This is a limited-time Grand Opening offer.",
+    text: "A complete dental checkup that typically costs over $325 — now just $49 for new patients without insurance. This is a limited-time new patient offer.",
     regular: "Regular Value: $325+",
     price: "$49",
     savings: "Save Over $276",
@@ -215,8 +215,8 @@ export const fallbackPatientCare: PatientCareContent = {
     button: "Claim My $49 Special",
   },
   offers: {
-    heading: "More Grand Opening Offers",
-    text: "All offers are part of our Grand Opening promotion for new patients — limited time only.",
+    heading: "More New Patient Offers",
+    text: "All offers are for new patients, for a limited time only.",
     items: [
       {
         amount: "$300 OFF",
@@ -310,7 +310,7 @@ export const fallbackContact: ContactContent = {
   seo: {
     title: "Contact & Book an Appointment | Diamond Dental Group",
     description:
-      "Book your appointment at Diamond Dental Group. 1950 Douglas Blvd B-1, Roseville, CA 95661, (916) 755-4769. Same-week appointments, new patients welcome.",
+      "Book your appointment at Diamond Dental Group. 1950 Douglas Blvd B-1, Roseville, CA 95661, (916) 282-5377. Same-week appointments, new patients welcome.",
   },
 };
 
@@ -347,7 +347,7 @@ export const fallbackServicesHub: ServicesHubContent = {
     whatItIsHeading: "Understanding the Treatment",
     rightForYouHeading: "Is This Right for You?",
     faqHeading: "Common Questions",
-    offerLabel: "Grand Opening Offer",
+    offerLabel: "New Patient Offer",
     offerButton: "Claim Offer",
     stepsHeading: "What to Expect",
     steps: [
@@ -423,7 +423,7 @@ export type ThankYouContent = { heading: string; text: string; callButton: strin
 
 export const fallbackThankYou: ThankYouContent = {
   heading: "Thank You — We've Received Your Request!",
-  text: "Our team will call you within one business day to confirm your appointment. If you'd like to speak with us sooner, call (916) 755-4769.",
+  text: "Our team will call you within one business day to confirm your appointment. If you'd like to speak with us sooner, call (916) 282-5377.",
   callButton: "Call Us Now",
   homeButton: "Return Home",
   seo: {

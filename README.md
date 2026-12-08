@@ -10,7 +10,7 @@ Next.js 16 (App Router) + Sanity Studio embedded at `/cms`, Tailwind CSS v4, ser
 
 | URL | Route |
 |---|---|
-| `/` | home: storefront hero, trust strip, why choose, how it works, featured services, grand opening offers, insurance/membership, meet your dentist, (reviews), call to action |
+| `/` | home: storefront hero, trust strip, why choose, how it works, featured services, new patient offers, insurance/membership, meet your dentist, (reviews), call to action |
 | `/about/`, `/patient-care/`, `/contact/`, `/privacy-policy/`, `/thank-you/` (noindex) | singletons |
 | `/services/` | **new** services hub (the live site linked here but had no page) |
 | `/services/<slug>/` | 18 service pages, one template (`app/(site)/services/[slug]`) |
