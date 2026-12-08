@@ -66,7 +66,7 @@ export const link = defineType({
   type: "object",
   fields: [
     defineField({ name: "label", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "href", title: "Link", type: "string", description: "A page on this site like /contact/, or a full URL. tel:+19162825377 calls.", validation: (r) => r.required() }),
+    defineField({ name: "href", title: "Link", type: "string", description: "A page on this site like /contact/, or a full URL. tel:+19167554769 calls.", validation: (r) => r.required() }),
   ],
   preview: { select: { title: "label", subtitle: "href" } },
 });
