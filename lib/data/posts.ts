@@ -212,7 +212,7 @@ export const fallbackPosts: Post[] = [
       },
       {
         style: "p",
-        text: "In 17 years of practice, the most common thing I hear at the end of [root canal treatment](/services/root-canal/) is some version of \"that was it?\" Here is what the visit actually feels like, start to finish, and what is normal afterward.",
+        text: "In my years of practice, the most common thing I hear at the end of [root canal treatment](/services/root-canal/) is some version of \"that was it?\" Here is what the visit actually feels like, start to finish, and what is normal afterward.",
       },
       {
         style: "h2",
