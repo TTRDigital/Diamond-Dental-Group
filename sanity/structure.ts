@@ -30,6 +30,7 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.listItem().title("Services").icon(FileText).child(S.documentTypeList("service").title("Services").defaultOrdering([{ field: "order", direction: "asc" }])),
       S.listItem().title("City pages").icon(MapPin).child(S.documentTypeList("cityPage").title("City pages")),
+      S.listItem().title("Page additions (TTR OS)").icon(FileText).child(S.documentTypeList("pageAddition").title("Page additions (TTR OS)")),
       S.listItem().title("Blog posts").icon(Newspaper).child(S.documentTypeList("post").title("Blog posts").defaultOrdering([{ field: "date", direction: "desc" }])),
       S.listItem().title("Reviews").icon(MessageSquareQuote).child(S.documentTypeList("testimonial").title("Reviews")),
       S.listItem().title("Ad landing pages").icon(Layers).child(S.documentTypeList("landingPage").title("Ad landing pages (Google Ads)")),

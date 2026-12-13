@@ -54,6 +54,20 @@ All dynamic routes use `generateStaticParams` with `dynamicParams = false`. Unkn
 
 Document IDs: `siteSettings`, `homePage`, `aboutPage`, `patientCarePage`, `contactPage`, `blogPage`, `servicesPage`, `privacyPage`, `thankYouPage`, `service-<slug>`, `post-<slug>`, `testimonial-<n>`.
 
+## Page additions from TTR OS (TTR-3983)
+
+2 pages have their H1 and opening words in code, not in the CMS: the built-in posts `/blog/dental-implant-or-bridge-which-is-better/` and `/blog/does-a-root-canal-hurt/` (`lib/data/posts.ts`; Sanity has no document for them). TTR OS fixes them by saving a **Page addition** (`sanity/schemaTypes/pageAddition.ts`, in /cms under "Page additions (TTR OS)") for the page's address, in the same shape as on the Alpha, Ideal and Beverly Hills sites. It works the same on every post, also one published in /cms.
+
+| Field | What the page shows |
+| --- | --- |
+| `path` | the page it adds to, e.g. `/blog/does-a-root-canal-hurt/` (it never creates a page) |
+| `h1` | the new H1 text (the post's title) |
+| `firstSentence` `{from, to}` | the exact visible words `from` become `to` in the opening words, also across **bold** and link marks; not found: nothing changes |
+| `leadSentence` | a sentence in front of the opening words, after any italic byline or leading H2 |
+| `sections` | H2 sections (text, bullets, cards) joined into the article before its questions or closing call to action, and listed in its contents |
+
+`lib/content-page.ts` applies it (tests: `tests/content-page.test.ts`); `getPageAddition` in `lib/content.ts` reads it. Only a **published** addition is read on the live site (cached, refreshed on publish by `/api/revalidate` like the rest). A signed TTR OS preview (`/api/preview`) reads the drafts, so a draft addition shows there. Until one is published, no page changes. The Sanity project (`stnpzvwa`) is pinned in `sanity/env.ts`, so a shared or empty `NEXT_PUBLIC_SANITY_PROJECT_ID` never changes what the site reads.
+
 ## Hosting on Vercel (the live site since Oct 22, 2026)
 
 The Vercel project `diamond-dental-group` builds this branch and serves the live domain (`www` redirects to it). On Vercel the site runs as a normal Next.js app (`next.config.ts` turns the static export off when `VERCEL` is set), so the Studio's inner addresses (`/cms/structure/...`) work without `.htaccess`. Vercel does not read `.htaccess`: the old-address redirects, the security headers with the content security policy (not on `/cms`) and a day of caching for photos are in `vercel.json`. Sanity does not rebuild Vercel by itself: add a Vercel Deploy Hook (Project > Settings > Git > Deploy Hooks) as a second URL on the Sanity webhook, otherwise a publish only reaches the site at the next push.
