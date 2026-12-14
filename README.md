@@ -46,10 +46,10 @@ All dynamic routes use `generateStaticParams` with `dynamicParams = false`. Unkn
 4. **Load the content into Sanity (once), all in the browser:**
    1. sanity.io/manage > project > API > Tokens > Add API token, permission **Editor**.
    2. GitHub: Settings > Secrets and variables > Actions > New repository secret, name `SANITY_WRITE_TOKEN`.
-   3. Actions > "Load content into Sanity" > Run workflow, mode **add-missing**. It uploads 11 photos and writes 39 documents. **overwrite** replaces the CMS with the built-in content; **dry-run** checks without writing. The **only** box limits a run to documents whose ID starts with the given text, e.g. `homePage,service-invisalign`.
+   3. Actions > "Load content into Sanity" > Run workflow. The default mode is **dry-run**: it writes nothing and prints the exact ids each mode would create. **drafts-only** creates drafts only where neither the document nor its draft exists and never publishes (the only mode TTR OS starts; TTR-4330). **add-missing** creates the published documents that are not in Sanity yet. **overwrite** replaces the CMS with the built-in content. Photos are uploaded only for the documents a run writes. The **only** box limits a run to documents whose ID starts with the given text, e.g. `homePage,service-invisalign`.
    4. Delete or rotate the token afterwards.
 
-   On a computer instead: put the token in `.env.local`, then `npm install && npm run seed` (`-- --force` to overwrite, `-- --dry-run` to check).
+   On a computer instead: put the token in `.env.local`, then `npm install && npm run seed` (`-- --dry-run` to check, `-- --drafts-only` for drafts only, `-- --force` to overwrite).
 5. **Run:** `npm run dev`, then http://localhost:3000 and http://localhost:3000/cms.
 
 Document IDs: `siteSettings`, `homePage`, `aboutPage`, `patientCarePage`, `contactPage`, `blogPage`, `servicesPage`, `privacyPage`, `thankYouPage`, `service-<slug>`, `post-<slug>`, `testimonial-<n>`.
