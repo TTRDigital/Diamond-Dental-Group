@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { INSURER_LOGOS, OFFICE, isDefaultRoomPhoto } from "@/lib/data/photos";
-import { CtaPanel, InsuranceStrip, PageHero, SectionHead } from "@/components/sections/Blocks";
+import { CtaPanel, InsurancePromo, InsuranceStrip, PageHero, SectionHead } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPatientCare();
@@ -30,7 +30,7 @@ export default async function PatientCarePage() {
         image={OFFICE.treatmentRoom4}
       />
 
-      {/* $49 new patient special */}
+      {/* $99 new patient special */}
       <section className="section">
         <div className="container-x">
           <div className="relative grid overflow-hidden rounded-lg bg-ivory ring-1 ring-ink-900/5 md:grid-cols-[1.2fr_1fr]" data-reveal>
@@ -91,6 +91,7 @@ export default async function PatientCarePage() {
       </section>
 
       {/* Insurance: the insurers' logos and every accepted plan */}
+      <InsurancePromo s={s} logo={INSURER_LOGOS[s.insurancePromo.logo]} />
       <InsuranceStrip
         heading={p.insurance.heading}
         text={p.insurance.text}

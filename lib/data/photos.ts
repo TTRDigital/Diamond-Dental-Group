@@ -42,6 +42,7 @@ export const SERVICE_PHOTOS: Record<string, { hero: Img; benefit: Img }> = {
   "dental-implants": { hero: OFFICE.scanPlanning, benefit: OFFICE.panoramicXray },
   "all-on-x": { hero: OFFICE.panoramicXray2, benefit: OFFICE.scanReview },
   "porcelain-crowns": { hero: OFFICE.treatmentRoom3, benefit: OFFICE.operatory2 },
+  "same-day-crowns": { hero: OFFICE.intraoralScanner, benefit: OFFICE.scanReview },
   "implant-dentures": { hero: OFFICE.treatmentRoom4, benefit: OFFICE.panoramicXray },
   "dental-bridges": { hero: OFFICE.treatmentChair, benefit: OFFICE.operatory },
   dentures: { hero: OFFICE.hallway, benefit: OFFICE.chair },

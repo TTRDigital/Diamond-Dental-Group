@@ -630,6 +630,42 @@ export function InsuranceStrip({ heading, text, plans, logos, note }: { heading:
   );
 }
 
+/** Insurance plan banner (DeltaCare USA): the insurer's logo on a white chip, the news, Book and the phone. */
+export function InsurancePromo({ s, logo }: { s: SiteSettings; logo?: Img }) {
+  const p = s.insurancePromo;
+  if (!p?.heading) return null;
+  return (
+    <section className="section-tight bg-cream" aria-labelledby="insurance-promo">
+      <div className="container-x">
+        <div className="on-dark grid items-center gap-8 rounded-lg bg-night-900 p-6 text-white sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:gap-12 lg:px-12" data-reveal>
+          {logo ? (
+            <div className="flex h-24 w-full items-center justify-center rounded-lg bg-white px-8 sm:w-60">
+              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="lazy" sizes="180px" className="h-9 w-auto max-w-full object-contain" />
+            </div>
+          ) : null}
+          <div>
+            {p.eyebrow ? <p className="eyebrow text-gold-300">{p.eyebrow}</p> : null}
+            <h2 id="insurance-promo" className="mt-2 text-white">
+              {p.heading}
+            </h2>
+            {p.text ? <p className="mt-3 max-w-2xl text-white/80">{p.text}</p> : null}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-start">
+            <ActionLink a={{ label: s.headerCta.label, href: s.headerCta.href, track: "book_appointment" }} className="btn btn-light">
+              {s.headerCta.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ActionLink>
+            <a href={s.phoneHref} data-track="click_to_call" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-white hover:text-gold-300">
+              <Phone className="h-5 w-5 text-gold-300" aria-hidden="true" />
+              {s.phone}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Other treatments as photo cards (service pages, services hub). */
 export function PhotoCards({ items, columns = 3 }: { items: { title: string; text?: string; href: string; image: Img }[]; columns?: 3 | 4 }) {
   return (

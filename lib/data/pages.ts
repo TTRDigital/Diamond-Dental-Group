@@ -103,15 +103,15 @@ export const fallbackHome: HomeContent = {
     text: "Limited-time offers for new patients.",
     badge: "Best Value",
     main: {
-      title: "$49 New Patient Special",
+      title: "$99 New Patient Special",
       text: "New patients without insurance; regular value $325+",
-      items: ["Comprehensive dental exam", "Digital X-rays", "Cleaning", "Oral cancer screening", "Doctor consultation & personalized treatment plan"],
+      items: ["Comprehensive dental exam", "Digital X-rays", "Cleaning", "Oral cancer screening", "Individual whitening trays", "Personal-size mouthwash", "Doctor consultation & personalized treatment plan"],
       button: "Claim My Offer",
     },
     others: [
       { amount: "$300 OFF", title: "Teeth Whitening" },
       { amount: "$400 OFF", title: "Invisalign" },
-      { amount: "$500 OFF", title: "Dental Implants" },
+      { amount: "$500 OFF", title: "Dental Implants – $2,500" },
     ],
     otherButton: "Claim",
     footer: "Ready to claim your offer?",
@@ -134,7 +134,7 @@ export const fallbackHome: HomeContent = {
   seo: {
     title: "Dentist in Roseville, CA | Diamond Dental Group",
     description:
-      "Implant, cosmetic and family dentist in Roseville, CA. $49 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 755-4769.",
+      "Implant, cosmetic and family dentist in Roseville, CA. $99 new patient special, all PPO insurance accepted, same-week appointments. Call (916) 755-4769.",
   },
 };
 
@@ -207,12 +207,12 @@ export const fallbackPatientCare: PatientCareContent = {
   special: {
     badge: "Limited Time Offer",
     heading: "New Patient Special — Everything You Need in One Visit",
-    text: "A complete dental checkup that typically costs over $325 — now just $49 for new patients without insurance. This is a limited-time new patient offer.",
+    text: "A complete dental checkup that typically costs over $325 — now just $99 for new patients without insurance. This is a limited-time new patient offer.",
     regular: "Regular Value: $325+",
-    price: "$49",
-    savings: "Save Over $276",
+    price: "$99",
+    savings: "Save Over $226",
     items: fallbackHome.offers.main.items,
-    button: "Claim My $49 Special",
+    button: "Claim My $99 Special",
   },
   offers: {
     heading: "More New Patient Offers",
@@ -232,7 +232,7 @@ export const fallbackPatientCare: PatientCareContent = {
       },
       {
         amount: "$500 OFF",
-        title: "Dental Implants",
+        title: "Dental Implants – $2,500",
         text: "Permanent, natural-looking tooth replacement — eat, smile, and speak with confidence.",
         image: images.treatmentRoom,
       },
@@ -282,7 +282,7 @@ export const fallbackPatientCare: PatientCareContent = {
   seo: {
     title: "Dental Insurance Roseville: New Patients | Diamond Dental Group",
     description:
-      "$49 new patient special, all PPO insurance accepted, and an in-house membership plan from $399/year. Affordable dental care in Roseville, CA.",
+      "$99 new patient special, all PPO insurance accepted, and an in-house membership plan from $399/year. Affordable dental care in Roseville, CA.",
   },
 };
 

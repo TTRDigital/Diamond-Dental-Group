@@ -64,6 +64,17 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M14 13.6c2-1.2 4.3-1.8 6.6-1.8" />
     </>
   ),
+  // a crowned tooth with a clock: made and placed the same day
+  "same-day-crowns": (
+    <>
+      <g transform="translate(-4 4) scale(0.85)" strokeWidth={2.35}>
+        {tooth}
+        <path d="M9.6 21.5h28.8" />
+      </g>
+      <circle cx="38" cy="11" r="7" />
+      <path d="M38 7.5V11l2.5 1.5" />
+    </>
+  ),
   // a denture that clips onto two implants
   "implant-dentures": (
     <>

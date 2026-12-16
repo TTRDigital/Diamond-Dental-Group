@@ -96,7 +96,7 @@ export function Header({ menu, cta, phone, phoneHref, logo, siteName }: { menu: 
         <Link href="/" data-row-logo className="flex min-h-12 shrink-0 items-center gap-2.5">
           {/* Small logo: no preload, so it never competes with the hero photo. */}
           <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} sizes="65px" className="h-10 w-auto object-contain md:h-11" />
-          <span className="hidden whitespace-nowrap text-[1.0625rem] font-semibold tracking-[0.02em] text-ink-900 sm:block">{siteName}</span>
+          <span className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-[0.01em] text-ink-900 min-[400px]:text-base sm:text-[1.0625rem] sm:tracking-[0.02em]">{siteName}</span>
         </Link>
 
         <nav aria-label="Main" data-row-nav className={`${full} ml-auto items-center`}>

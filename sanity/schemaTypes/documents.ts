@@ -56,6 +56,15 @@ export const siteSettings = defineType({
     defineField({ ...str("bookingUrl", "Online scheduler link", "The Jarvis Analytics scheduler shown on the Contact page."), group: "practice" }),
     defineField({ ...img("logo", "Logo"), group: "practice" }),
     defineField({ ...txt("tagline", "Footer text"), group: "practice" }),
+    defineField({
+      ...group(
+        "insurancePromo",
+        "Insurance banner (DeltaCare USA)",
+        [str("eyebrow", "Small label"), str("heading", "Heading"), txt("text", "Text"), str("logo", "Insurer logo", "Name of a logo on the insurance strip, e.g. Delta Dental.")],
+        "Shown on Home, Patient Care and Contact. An empty field keeps the built-in text.",
+      ),
+      group: "practice",
+    }),
     defineField({ name: "hours", title: "Office hours", type: "array", group: "hours", of: [defineArrayMember({ type: "dayHours" })] }),
     defineField({ name: "headerCta", title: "Header button", type: "link", group: "menus" }),
     defineField({ ...str("mobileBookLabel", "Phone 'Book' bar label"), group: "menus" }),

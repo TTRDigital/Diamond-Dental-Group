@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { INSURER_LOGOS, OFFICE } from "@/lib/data/photos";
-import { HoursList, InsuranceStrip, PageHero, VisitSection } from "@/components/sections/Blocks";
+import { HoursList, InsurancePromo, InsuranceStrip, PageHero, VisitSection } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getContact();
@@ -97,6 +97,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
+      <InsurancePromo s={s} logo={INSURER_LOGOS[s.insurancePromo.logo]} />
       <InsuranceStrip heading={care.insurance.heading} text={care.insurance.text} plans={care.insurance.plans} logos={care.insurance.plans.map((p) => INSURER_LOGOS[p]).filter((l) => !!l)} />
 
       <VisitSection s={s} heading={home.cta.heading} text={home.cta.text} bookLabel={home.cta.button} />

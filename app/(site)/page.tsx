@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { isPlaceholder } from "@/lib/placeholders";
 import { images } from "@/lib/data/images";
-import { OFFICE, heroPhoto } from "@/lib/data/photos";
+import { INSURER_LOGOS, OFFICE, heroPhoto } from "@/lib/data/photos";
 import { Stars } from "@/components/ui/Icon";
-import { CardRail, DoctorSplit, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, SectionHead, ServiceCards, VisitSection } from "@/components/sections/Blocks";
+import { CardRail, DoctorSplit, InsurancePromo, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, SectionHead, ServiceCards, VisitSection } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await getHome();
@@ -207,6 +207,9 @@ export default async function HomePage() {
         }
         cards={[...reviewCards, ...offerCards, membershipCard, insuranceCard]}
       />
+
+      {/* Insurance plan banner (DeltaCare USA). */}
+      <InsurancePromo s={s} logo={INSURER_LOGOS[s.insurancePromo.logo]} />
 
       {/* 8. Steps written over photos. */}
       <PhotoSteps

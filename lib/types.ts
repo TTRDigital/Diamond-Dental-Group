@@ -54,6 +54,8 @@ export type SiteSettings = {
   footerLinks: Link[];
   legalLinks: Link[];
   copyright: string;
+  /** Insurance plan banner (DeltaCare USA) on Home, Patient Care and Contact. `logo` names an insurer logo ("Delta Dental"). */
+  insurancePromo: { eyebrow: string; heading: string; text: string; logo: string };
 };
 
 /** Inline markup in paragraphs: **bold** and [label](/link/). */
