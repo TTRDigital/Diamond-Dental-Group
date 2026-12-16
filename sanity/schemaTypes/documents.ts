@@ -42,7 +42,7 @@ export const siteSettings = defineType({
   fields: [
     defineField({ ...str("name", "Practice name"), group: "practice" }),
     defineField({ ...str("legalName", "Business name (Google / schema)"), group: "practice" }),
-    defineField({ ...str("phone", "Phone", "e.g. (916) 282-5377. Every call link uses this number."), group: "practice" }),
+    defineField({ ...str("phone", "Phone", "e.g. (916) 755-4769. Every call link uses this number."), group: "practice" }),
     defineField({ ...str("email", "Email"), group: "practice" }),
     defineField({ ...str("street", "Street address"), group: "practice" }),
     defineField({ ...str("city", "City"), group: "practice" }),

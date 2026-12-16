@@ -24,8 +24,8 @@ export const fallbackMenu: MenuItem[] = [
 export const fallbackSettings: SiteSettings = {
   name: "Diamond Dental Group",
   legalName: "Diamond Dental Group",
-  phone: "(916) 282-5377",
-  phoneHref: "tel:+19162825377",
+  phone: "(916) 755-4769",
+  phoneHref: "tel:+19167554769",
   email: "info@diamonddentalgroups.com",
   street: "1950 Douglas Blvd B-1",
   city: "Roseville",

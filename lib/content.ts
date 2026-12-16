@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { sanityFetch } from "@/lib/sanity/fetch";
+import { additionPath, asAddition, PAGE_ADDITION_QUERY, type PageAdditionDoc } from "@/lib/content-page";
 import { merge } from "@/lib/merge";
 import { dataset, projectId } from "@/sanity/env";
 import { fallbackMenu, fallbackSettings, fallbackTestimonials, servicesMenu } from "@/lib/data/site";
@@ -146,6 +147,17 @@ export const getPosts = cache(async (): Promise<Post[]> =>
 );
 
 export const getPost = cache(async (slug: string) => (await getPosts()).find((p) => p.slug === slug));
+
+/* ---------- Page additions from TTR OS (TTR-3983) ---------- */
+
+/**
+ * The addition TTR OS saved for the page at `path` (lib/content-page.ts), or null. Published only, cached and refreshed by
+ * /api/revalidate like every other read; in a signed TTR OS preview the drafts are read (lib/sanity/fetch.ts), so a draft
+ * addition shows there too. No addition: the page shows its own copy, unchanged.
+ */
+export const getPageAddition = cache(async (path: string): Promise<PageAdditionDoc | null> =>
+  asAddition(await sanityFetch<unknown>(PAGE_ADDITION_QUERY, { path: additionPath(path) }, ["pageAddition"])),
+);
 
 /* ---------- City pages (TTR OS) ---------- */
 
