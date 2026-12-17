@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Calendar, ChevronDown, Clock, ListChecks, Phone, Stethoscope, Tag, User } from "lucide-react";
-import { getAbout, getBlogIndex, getPost, getPosts, getServices, getSiteSettings } from "@/lib/content";
+import { getAbout, getBlogIndex, getPageAddition, getPost, getPosts, getServices, getSiteSettings } from "@/lib/content";
+import { applyAdditionToPost } from "@/lib/content-page";
 import { postAuthor } from "@/lib/author";
 import { pageMetadata } from "@/lib/seo";
 import { articleSchema, faqPageSchema, seoSchemaNodes } from "@/lib/schema";
@@ -64,8 +65,11 @@ function Toc({ items, className = "" }: { items: { id: string; text: string }[];
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [p, b, s, about, services, posts] = await Promise.all([getPost(slug), getBlogIndex(), getSiteSettings(), getAbout(), getServices(), getPosts()]);
-  if (!p) notFound();
+  const [post, add, b, s, about, services, posts] = await Promise.all([getPost(slug), getPageAddition(`/blog/${slug}/`), getBlogIndex(), getSiteSettings(), getAbout(), getServices(), getPosts()]);
+  if (!post) notFound();
+  // A published TTR OS page addition for this address (lib/content-page.ts, TTR-3983) can change the H1 and the opening
+  // words and add sections before the questions. None published: the post is exactly as written.
+  const p = applyAdditionToPost(post, add);
   const path = `/blog/${p.slug}/`;
   const ownSchema = !!seoSchemaNodes(p.seo.schema);
   const author = postAuthor(p.author, about.dentist);

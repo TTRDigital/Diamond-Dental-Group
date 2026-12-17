@@ -18,7 +18,7 @@ export default function StudioPage() {
       <main style={{ fontFamily: "system-ui, sans-serif", maxWidth: 560, margin: "15vh auto", padding: 24, lineHeight: 1.6 }}>
         <h1 style={{ fontSize: 24 }}>Sanity is not connected yet</h1>
         <p>
-          Set <code>NEXT_PUBLIC_SANITY_PROJECT_ID</code> (and <code>NEXT_PUBLIC_SANITY_DATASET</code>) in <code>.env.local</code>, then rebuild. See the README for the full setup.
+          Set the project ID in <code>sanity/env.ts</code> (and <code>NEXT_PUBLIC_SANITY_DATASET</code> in <code>.env.local</code> for another dataset), then rebuild. See the README for the full setup.
         </p>
       </main>
     );
