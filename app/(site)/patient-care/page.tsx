@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { INSURER_LOGOS, OFFICE, isDefaultRoomPhoto } from "@/lib/data/photos";
-import { CtaPanel, InsurancePromo, InsuranceStrip, PageHero, SectionHead } from "@/components/sections/Blocks";
+import { CtaPanel, InsurancePromo, InsuranceStrip, OfferPrice, PageHero, SectionHead } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPatientCare();
@@ -79,6 +79,7 @@ export default async function PatientCarePage() {
                 })()}
                 <div className="flex grow flex-col p-7">
                   <h3>{o.title}</h3>
+                  <OfferPrice o={o} className="mt-2" />
                   <p className="mt-2 grow text-grey-700">{o.text}</p>
                   <Link href="/contact/" data-track="book_appointment" aria-label={`${p.offers.button}: ${o.amount} ${o.title}`} className="btn btn-outline btn-sm mt-6 self-start">
                     {p.offers.button}

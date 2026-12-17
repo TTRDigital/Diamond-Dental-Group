@@ -260,7 +260,7 @@ export const service = defineType({
     paragraphs("whatItIs", "Understanding the treatment"),
     strings("rightForYou", "Is this right for you? (points)"),
     defineField({ name: "faqs", title: "Common questions", type: "array", of: [defineArrayMember({ type: "faqItem" })] }),
-    group("offer", "New patient offer (optional)", [str("amount"), str("title")]),
+    group("offer", "New patient offer (optional)", [str("amount"), str("title"), str("regular", "Old price (shown crossed out)"), str("price", "Price"), str("value", "Value line", "e.g. $700 value")]),
     pathField, seoField,
   ],
   orderings: [{ title: "Order", name: "order", by: [{ field: "order", direction: "asc" }] }],

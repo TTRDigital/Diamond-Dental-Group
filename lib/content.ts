@@ -6,7 +6,7 @@ import { merge } from "@/lib/merge";
 import { dataset, projectId } from "@/sanity/env";
 import { fallbackMenu, fallbackSettings, fallbackTestimonials, servicesMenu } from "@/lib/data/site";
 import { fallbackServices } from "@/lib/data/services";
-import { withImplantPrice, withOfferUpdates } from "@/lib/data/offer-updates";
+import { withOfferPrices, withOfferUpdates } from "@/lib/data/offer-updates";
 import { fallbackPosts } from "@/lib/data/posts";
 import { images } from "@/lib/data/images";
 import {
@@ -81,7 +81,7 @@ async function collection<T extends { slug: string }>(type: string, fallback: T[
 export const getServices = cache(async (): Promise<Service[]> =>
   (await collection("service", fallbackServices, (a, b) => a.order - b.order)).map((sv) => {
     const u = withOfferUpdates(sv);
-    return sv.slug === "dental-implants" ? { ...u, offer: withImplantPrice(u.offer) } : u;
+    return sv.slug === "dental-implants" || sv.slug === "teeth-whitening" ? { ...u, offer: withOfferPrices(u.offer) } : u;
   }),
 );
 
@@ -109,12 +109,12 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
 
 export const getHome = cache(async () => {
   const h = withOfferUpdates(await singleton("homePage", fallbackHome));
-  return { ...h, offers: { ...h.offers, others: h.offers.others.map(withImplantPrice) } };
+  return { ...h, offers: { ...h.offers, others: h.offers.others.map(withOfferPrices) } };
 });
 export const getAbout = cache(() => singleton("aboutPage", fallbackAbout));
 export const getPatientCare = cache(async () => {
   const p = withOfferUpdates(await singleton("patientCarePage", fallbackPatientCare));
-  return { ...p, offers: { ...p.offers, items: p.offers.items.map(withImplantPrice) } };
+  return { ...p, offers: { ...p.offers, items: p.offers.items.map(withOfferPrices) } };
 });
 export const getContact = cache(() => singleton("contactPage", fallbackContact));
 export const getBlogIndex = cache(() => singleton("blogPage", fallbackBlogIndex));

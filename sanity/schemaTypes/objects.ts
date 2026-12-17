@@ -100,7 +100,15 @@ export const offer = defineType({
   name: "offer",
   title: "Offer",
   type: "object",
-  fields: [str("amount", "Amount", "e.g. $300 OFF"), str("title"), txt("text"), img("image", "Photo")],
+  fields: [
+    str("amount", "Amount", "e.g. $300 OFF"),
+    str("title"),
+    str("regular", "Old price (shown crossed out)", "e.g. $2,500. Leave empty for none."),
+    str("price", "Price", "e.g. $2,000, shown after the crossed-out price."),
+    str("value", "Value line", "e.g. $700 value"),
+    txt("text"),
+    img("image", "Photo"),
+  ],
   preview: { select: { title: "amount", subtitle: "title", media: "image" } },
 });
 

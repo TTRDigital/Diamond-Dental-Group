@@ -29,6 +29,8 @@ const TEXT: Record<string, string> = {
   "Is a cleaning included in the $49 special?": "Is a cleaning included in the $99 special?",
   "Yes — the $49 New Patient Special includes your exam, digital X-rays, cleaning, and oral cancer screening (new patients without insurance).":
     "Yes — the $99 New Patient Special includes your exam, digital X-rays, cleaning, oral cancer screening, individual whitening trays and a personal-size mouthwash (new patients without insurance).",
+  "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $300 OFF new patient offer!":
+    "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $250 OFF in-office whitening offer!",
   "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $49 New Patient Special!":
     "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $99 New Patient Special!",
 };
@@ -43,7 +45,15 @@ export function withOfferUpdates<T>(v: T): T {
   return v;
 }
 
-/** The implant offer only (not All-on-X, which has the same $500 OFF / "Dental Implants" pair). */
-export function withImplantPrice<O extends Offer | undefined>(o: O): O {
-  return o && o.amount === "$500 OFF" && o.title === "Dental Implants" ? { ...o, title: "Dental Implants – $2,500" } : o;
+/**
+ * Client's prices (Dec 17): implants $2,500 crossed out → $2,000 with the $500 OFF, and the whitening offer is in-office
+ * whitening, $700 value, $250 OFF. Applied only to an offer that still has the text it has in Sanity now. Callers pass only the implant and whitening offers (All-on-X has the same $500 OFF / "Dental Implants" pair).
+ */
+export function withOfferPrices<O extends Offer | undefined>(o: O): O {
+  // Keyed on the amount and title only: a service's /cms offer is merged over the built-in one, so price fields can
+  // come from the code. A /cms offer with any other title is shown as edited.
+  if (!o) return o;
+  if (o.amount === "$500 OFF" && o.title === "Dental Implants – $2,500") return { ...o, title: "Dental Implants", regular: "$2,500", price: "$2,000" };
+  if (o.amount === "$300 OFF" && o.title === "Teeth Whitening") return { ...o, amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" };
+  return o;
 }

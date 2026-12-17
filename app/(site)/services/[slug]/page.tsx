@@ -11,7 +11,7 @@ import { OFFICE, RESULT_PHOTOS, SERVICE_PHOTOS, serviceHero } from "@/lib/data/p
 import { Icon } from "@/components/ui/Icon";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageSchema } from "@/components/ui/PageSchema";
-import { FaqList, PageHero, PhotoCta } from "@/components/sections/Blocks";
+import { FaqList, OfferPrice, PageHero, PhotoCta } from "@/components/sections/Blocks";
 
 export const dynamicParams = false;
 
@@ -111,6 +111,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <p className="eyebrow">{t.offerLabel}</p>
                   <p className="mt-3 text-[2.125rem] font-semibold leading-none text-white">{sv.offer.amount}</p>
                   <p className="mt-2 text-white/75">{sv.offer.title}</p>
+                  <OfferPrice o={sv.offer} dark className="mt-2" />
                   <Link href="/contact/" data-track="book_appointment" className="btn btn-light mt-6">
                     {t.offerButton}
                   </Link>

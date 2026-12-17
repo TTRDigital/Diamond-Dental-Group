@@ -9,7 +9,7 @@ import { isPlaceholder } from "@/lib/placeholders";
 import { images } from "@/lib/data/images";
 import { INSURER_LOGOS, OFFICE, heroPhoto } from "@/lib/data/photos";
 import { Stars } from "@/components/ui/Icon";
-import { CardRail, DoctorSplit, InsurancePromo, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, SectionHead, ServiceCards, VisitSection } from "@/components/sections/Blocks";
+import { CardRail, DoctorSplit, InsurancePromo, OfferPrice, PageHero, PhotoBanner, PhotoSteps, PhotoTrio, SectionHead, ServiceCards, VisitSection } from "@/components/sections/Blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const h = await getHome();
@@ -33,15 +33,17 @@ export default async function HomePage() {
 
   const offerCards = h.offers.others.map((o) => {
     // The treatment's own line from the featured services (same words as above).
-    const line = h.featured.items.find((f) => f.title.toLowerCase() === o.title.toLowerCase())?.text;
+    // ("In-Office Teeth Whitening" takes the Teeth Whitening line.)
+    const line = h.featured.items.find((f) => o.title.toLowerCase().endsWith(f.title.toLowerCase()))?.text;
     return (
       <Fragment key={o.title}>
         <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{hub.template.offerLabel}</span>
         <span className="mt-3 text-[1.75rem] font-semibold leading-none text-ink-900">{o.amount}</span>
         <span className="mt-2 font-semibold text-ink-900">{o.title}</span>
+        <OfferPrice o={o} className="mt-1" />
         {line ? <span className="mt-2 text-grey-700">{line}</span> : null}
         <span className="mt-auto pt-6">
-          <Link href="/contact/" data-track="book_appointment" aria-label={`${h.offers.otherButton} ${o.amount} ${o.title}`} className="link-arrow">
+          <Link href="/contact/" data-track="book_appointment" aria-label={`${h.offers.otherButton} ${o.amount} ${o.title}${o.price ? ` ${o.price}` : ""}`} className="link-arrow">
             {h.offers.otherButton}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -49,6 +51,22 @@ export default async function HomePage() {
       </Fragment>
     );
   });
+  // The new patient special leads the row ("$99 New Patient Special" → "$99" over "New Patient Special").
+  const main = h.offers.main.title.match(/^(\$[\d,]+)\s+(.+)$/);
+  const specialCard = (
+    <Fragment key="special">
+      <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{h.offers.badge}</span>
+      <span className="mt-3 text-[1.75rem] font-semibold leading-none text-ink-900">{main ? main[1] : h.offers.main.title}</span>
+      {main ? <span className="mt-2 font-semibold text-ink-900">{main[2]}</span> : null}
+      {h.offers.main.text ? <span className="mt-2 text-grey-700">{h.offers.main.text}</span> : null}
+      <span className="mt-auto pt-6">
+        <Link href="/contact/" data-track="book_appointment" aria-label={`${h.offers.main.button}: ${h.offers.main.title}`} className="link-arrow">
+          {h.offers.main.button}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </span>
+    </Fragment>
+  );
   const membershipCard = (
     <>
       <Star className="h-6 w-6 text-gold-700" aria-hidden="true" />
@@ -205,7 +223,7 @@ export default async function HomePage() {
             )}
           </div>
         }
-        cards={[...reviewCards, ...offerCards, membershipCard, insuranceCard]}
+        cards={[...reviewCards, specialCard, ...offerCards, membershipCard, insuranceCard]}
       />
 
       {/* Insurance plan banner (DeltaCare USA). */}

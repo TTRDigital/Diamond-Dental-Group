@@ -63,7 +63,8 @@ export type RichBlock = { style: "p"; text: string } | { style: "h2"; text: stri
 
 export type Feature = { title: string; text: string };
 
-export type Offer = { amount: string; title: string; text?: string; image?: Img };
+/** `regular` is shown crossed out before `price` ("$2,500" → "$2,000"); `value` is a short line such as "$700 value". */
+export type Offer = { amount: string; title: string; text?: string; image?: Img; regular?: string; price?: string; value?: string };
 
 export type Testimonial = { quote: string; name: string; rating: number; approved: boolean };
 
@@ -80,7 +81,7 @@ export type Service = {
   whatItIs: string[];
   rightForYou: string[];
   faqs: Faq[];
-  offer?: { amount: string; title: string };
+  offer?: Pick<Offer, "amount" | "title" | "regular" | "price" | "value">;
   seo: Seo;
 };
 

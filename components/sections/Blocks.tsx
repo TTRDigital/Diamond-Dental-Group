@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Check, Clock, MapPin, Navigation, Phone } from "lucide-react";
-import type { Faq, Img, SiteSettings } from "@/lib/types";
+import type { Faq, Img, Offer, SiteSettings } from "@/lib/types";
 import { Breadcrumbs, type Crumb } from "@/components/layout/Breadcrumbs";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 
@@ -627,6 +627,28 @@ export function InsuranceStrip({ heading, text, plans, logos, note }: { heading:
         {note ? <div className="mt-6 text-center text-ink-900">{note}</div> : null}
       </div>
     </section>
+  );
+}
+
+/** An offer's price line: the old price crossed out, the new price, and a value line ("$2,500 $2,000", "$700 value"). */
+export function OfferPrice({ o, dark = false, className = "" }: { o: Offer; dark?: boolean; className?: string }) {
+  if (!o.regular && !o.price && !o.value) return null;
+  return (
+    <span className={`flex flex-wrap items-baseline gap-x-2 ${className}`}>
+      {o.regular ? (
+        <s className={dark ? "text-white/55" : "text-grey-600"}>
+          <span className="sr-only">Regular price </span>
+          {o.regular}
+        </s>
+      ) : null}
+      {o.price ? (
+        <span className={`text-[1.25rem] font-semibold ${dark ? "text-gold-300" : "text-ink-900"}`}>
+          {o.regular ? <span className="sr-only">now </span> : null}
+          {o.price}
+        </span>
+      ) : null}
+      {o.value ? <span className={`font-semibold ${dark ? "text-white/80" : "text-gold-700"}`}>{o.value}</span> : null}
+    </span>
   );
 }
 

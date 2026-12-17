@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { withImplantPrice, withOfferUpdates } from "../lib/data/offer-updates.ts";
+import { withOfferPrices, withOfferUpdates } from "../lib/data/offer-updates.ts";
 
 describe("offer updates (client's $99 special and $2,500 implant price)", () => {
   it("swaps the old Sanity text and the old item list", () => {
@@ -17,9 +17,14 @@ describe("offer updates (client's $99 special and $2,500 implant price)", () => 
     assert.deepEqual(withOfferUpdates(["Exam", "Cleaning"]), ["Exam", "Cleaning"]);
   });
 
-  it("adds the price to the implant offer only when it is still the old one", () => {
-    assert.equal(withImplantPrice({ amount: "$500 OFF", title: "Dental Implants" }).title, "Dental Implants – $2,500");
-    assert.equal(withImplantPrice({ amount: "$500 OFF", title: "Implants from $2,000" }).title, "Implants from $2,000");
-    assert.equal(withImplantPrice(undefined), undefined);
+  it("sets the implant and whitening prices only on the offers as they still are in Sanity", () => {
+    assert.deepEqual(withOfferPrices({ amount: "$500 OFF", title: "Dental Implants – $2,500" }), { amount: "$500 OFF", title: "Dental Implants", regular: "$2,500", price: "$2,000" });
+    assert.deepEqual(withOfferPrices({ amount: "$300 OFF", title: "Teeth Whitening" }), { amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" });
+    // Edited in /cms: left as it is.
+    assert.equal(withOfferPrices({ amount: "$500 OFF", title: "Implants from $1,800" }).title, "Implants from $1,800");
+    assert.deepEqual(withOfferPrices({ amount: "$500 OFF", title: "Dental Implants", price: "$1,900" }), { amount: "$500 OFF", title: "Dental Implants", price: "$1,900" });
+    // A service offer merged over the built-in one (price fields from the code) still gets the new title.
+    assert.equal(withOfferPrices({ amount: "$300 OFF", title: "Teeth Whitening", value: "$700 value" }).title, "In-Office Teeth Whitening");
+    assert.equal(withOfferPrices(undefined), undefined);
   });
 });
