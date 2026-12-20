@@ -106,7 +106,7 @@
   "lastName": "Last Name",
   "email": "Email Address *",
   "phone": "Phone Number *",
-  "visitDate": "Visit Date Request *",
+  "visitDate": "Visit Date Request",
   "message": "Message",
   "messagePlaceholder": "Any additional information...",
   "consent": "I agree to receive communications from Diamond Dental Group. I understand I can opt out at any time. *",

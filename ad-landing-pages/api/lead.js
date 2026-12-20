@@ -19,7 +19,7 @@ export async function POST(req) {
   const path = clean(form.get("page"), 40).replace(/\/$/, "") || "/offer";
   const source = PAGES[path] || "Google Ads - landing page";
   const digits = phone.replace(/\D/g, "");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || digits.length < 10 || !/^\d{4}-\d{2}-\d{2}$/.test(visitDate) || !consent)
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || digits.length < 10 || (visitDate !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(visitDate)) || !consent)
     return Response.json({ ok: false, error: "Please check your email, phone, visit date and the consent box." }, { status: 400 });
 
   // The page's own address (preview or, later, a real domain); only https hosts we expect are passed on.
@@ -41,7 +41,7 @@ export async function POST(req) {
     }).then((r) => r.ok).catch(() => false));
   }
 
-  const note = [offer && `Offer: ${offer}.`, `Visit date requested: ${visitDate}.`, "Consent box checked: agreed to receive communications from the practice.", message && `Message: ${message}`, source].filter(Boolean).join(" ");
+  const note = [offer && `Offer: ${offer}.`, visitDate && `Visit date requested: ${visitDate}.`, "Consent box checked: agreed to receive communications from the practice.", message && `Message: ${message}`, source].filter(Boolean).join(" ");
   const os = new URLSearchParams({ k: SITE_KEY, p: `${path}/`, r: clean(form.get("referrer"), 500) || req.headers.get("referer") || "", u: pageUrl, f_name: name || email, f_phone: phone, f_email: email, f_message: note });
   tasks.push(fetch(`${OS_URL}/api/site/form`, {
     method: "POST", signal: AbortSignal.timeout(5000), body: os,
