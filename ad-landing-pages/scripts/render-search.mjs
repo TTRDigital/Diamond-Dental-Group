@@ -239,7 +239,7 @@ ${band}<section class="section muted" id="hours">
         </div>
         <div class="field"><label for="f-email">${esc(form.email)}</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
         <div class="field"><label for="f-phone">${esc(form.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 555-5555" required maxlength="40"></div>
-        <div class="field"><label for="f-date">${esc(form.visitDate)}</label><input id="f-date" name="visitDate" type="date" required></div>
+        <div class="field"><label for="f-date">${esc(form.visitDate)}</label><input id="f-date" name="visitDate" type="date"></div>
         <div class="field"><label for="f-msg">${esc(form.message)}</label><textarea id="f-msg" name="message" placeholder="${attr(form.messagePlaceholder)}" maxlength="1000"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" name="offer" value="${attr(form.offerValue)}">
