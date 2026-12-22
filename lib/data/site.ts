@@ -48,6 +48,13 @@ export const fallbackSettings: SiteSettings = {
   ],
   // The live footer's Facebook and Instagram icons link to "#". They are hidden until real profile links are added in /cms.
   social: [],
+  // The practice is contracted with DeltaCare USA (client, Dec 2026); shown as a banner on Home, Patient Care and Contact.
+  insurancePromo: {
+    eyebrow: "Insurance Update",
+    heading: "Now In-Network with DeltaCare USA",
+    text: "Diamond Dental Group is contracted with DeltaCare USA. If you have a DeltaCare USA plan, call us and we'll help you check your benefits and book your first visit.",
+    logo: "Delta Dental",
+  },
   headerCta: { label: "Book Appointment", href: "/contact/" },
   mobileBookLabel: "Book Online",
   menu: fallbackMenu,

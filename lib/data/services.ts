@@ -90,10 +90,10 @@ export const fallbackServices: Service[] = [
       {
         question: "How much does teeth whitening cost?",
         answer:
-          "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $300 OFF new patient offer!",
+          "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $250 OFF in-office whitening offer!",
       },
     ],
-    offer: { amount: "$300 OFF", title: "Teeth Whitening" },
+    offer: { amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" },
     seo: {
       title: "Teeth Whitening Roseville, CA | Diamond Dental Group",
       description: "Professional-strength whitening that's dramatically brighter than store kits — safely and comfortably. Diamond Dental Group, Roseville, CA.",
@@ -186,7 +186,7 @@ export const fallbackServices: Service[] = [
         answer: "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $500 OFF offer!",
       },
     ],
-    offer: { amount: "$500 OFF", title: "Dental Implants" },
+    offer: { amount: "$500 OFF", title: "Dental Implants", regular: "$2,500", price: "$2,000" },
     seo: {
       title: "Dental Implants Roseville, CA | Diamond Dental Group",
       description: "Permanent, natural-looking tooth replacement — eat, smile, and speak with total confidence again. Diamond Dental Group, Roseville, CA.",
@@ -277,6 +277,44 @@ export const fallbackServices: Service[] = [
     seo: {
       title: "Porcelain Crowns in Roseville, CA | Diamond Dental Group",
       description: "Porcelain dental crowns in Roseville, CA. Custom crowns shaded to match your teeth, for cracked, broken or worn teeth, in two visits at Diamond Dental Group.",
+    },
+  },
+  {
+    slug: "same-day-crowns",
+    order: 6.5,
+    name: "Same-Day Crowns",
+    group: "Implants & Restorative",
+    heading: "Same-Day Dental Crowns",
+    headingSuffix: "in Roseville, CA",
+    sub: "A custom crown designed, made and placed in one visit, with no temporary crown and no second appointment.",
+    heroImage: { ...images.treatmentRoom, alt: "Same-Day Dental Crowns in Roseville, CA" },
+    whatItIs: [
+      "A same-day crown restores a cracked, broken or weakened tooth in a single appointment. Instead of wearing a temporary crown and coming back for a second visit, you leave with your finished crown bonded in place the same day.",
+      "We start with a digital scan of your tooth, so there is no impression tray. Your crown is designed from that scan to fit your bite, shaded to match the teeth around it, and made right here in our office while you wait.",
+      "Diamond Dental Group also offers same-day treatment. If your exam shows something that needs care, ask us whether it can be taken care of at the same visit, so you don't have to book a second appointment and take more time off.",
+      "Not every tooth is right for a same-day crown. At your exam we'll tell you plainly whether a same-day crown or a traditional porcelain crown is the better fit for your tooth.",
+    ],
+    rightForYou: [
+      "You have a cracked, broken, or badly worn tooth",
+      "A large filling has failed or keeps breaking",
+      "A tooth needs a crown after a root canal",
+      "You'd rather not wear a temporary crown",
+      "You want your treatment finished in one visit instead of two",
+    ],
+    faqs: [
+      { question: "Will I need a temporary crown?", answer: "No. Your crown is made and placed at the same visit, so there is no temporary crown and no second appointment." },
+      { question: "Does getting a same-day crown hurt?", answer: "No — the tooth is fully numbed during preparation, just as with any crown." },
+      { question: "Can every tooth get a same-day crown?", answer: "Not always. We'll check your tooth at your exam and tell you whether a same-day crown or a traditional crown is the better choice." },
+      { question: "What does same-day treatment mean?", answer: "If your exam shows something that needs care, ask us whether it can be done at the same visit. When it can, you won't need to come back for a second appointment." },
+      { question: "How do I care for a same-day crown?", answer: "Just like a natural tooth — brush, floss, and keep up with regular cleanings." },
+      {
+        question: "How much does a same-day crown cost?",
+        answer: "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained.",
+      },
+    ],
+    seo: {
+      title: "Same-Day Crowns in Roseville, CA | Diamond Dental Group",
+      description: "Same-day dental crowns in Roseville, CA. A custom crown designed, made and placed in one visit at Diamond Dental Group, with same-day treatment available.",
     },
   },
   {
@@ -603,7 +641,7 @@ export const fallbackServices: Service[] = [
       "Even with perfect brushing and flossing, plaque hardens into tartar in spots your toothbrush simply can't reach — and once it hardens, only professional instruments can remove it. A professional cleaning (prophylaxis) clears away that buildup, polishes away surface stains, and leaves your whole mouth feeling remarkably fresh.",
       "But the cleaning is only half the visit. Your checkup is where small problems get caught while they're still small: early decay before it needs a root canal, early gum inflammation before it becomes gum disease, worn spots, cracked fillings, and an oral cancer screening — all in one appointment.",
       "The math is simple: twice-a-year cleanings are the single best investment in your oral health. A cleaning costs a fraction of a filling; a filling costs a fraction of a root canal and crown. Prevention isn't just healthier — it's dramatically cheaper.",
-      "New to Diamond Dental Group? Your first visit is our $49 New Patient Special — a comprehensive exam, digital X-rays, cleaning, and oral cancer screening, all included (for new patients without insurance).",
+      "New to Diamond Dental Group? Your first visit is our $99 New Patient Special — a comprehensive exam, digital X-rays, cleaning, oral cancer screening, individual whitening trays and a personal-size mouthwash, all included (for new patients without insurance).",
     ],
     rightForYou: [
       "It's been 6+ months since your last cleaning",
@@ -616,8 +654,8 @@ export const fallbackServices: Service[] = [
       { question: "How often should I get a cleaning?", answer: "Every 6 months for most patients. If you have gum issues, we may recommend more frequent visits to keep things under control." },
       { question: "Does a cleaning hurt?", answer: "No — cleanings are gentle and comfortable. If you have sensitive teeth, tell us and we'll adjust our approach." },
       {
-        question: "Is a cleaning included in the $49 special?",
-        answer: "Yes — the $49 New Patient Special includes your exam, digital X-rays, cleaning, and oral cancer screening (new patients without insurance).",
+        question: "Is a cleaning included in the $99 special?",
+        answer: "Yes — the $99 New Patient Special includes your exam, digital X-rays, cleaning, oral cancer screening, individual whitening trays and a personal-size mouthwash (new patients without insurance).",
       },
       { question: "It's been years since my last visit — will I be judged?", answer: "Never. We're genuinely glad you're here, and we'll meet you exactly where you are with zero lectures." },
       {
@@ -626,7 +664,7 @@ export const fallbackServices: Service[] = [
       },
       {
         question: "How much does a cleaning cost?",
-        answer: "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $49 New Patient Special!",
+        answer: "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $99 New Patient Special!",
       },
     ],
     seo: {
