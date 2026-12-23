@@ -1,6 +1,6 @@
 /*
  * Client's offer changes (Dec 2026 review of the redesign): the new patient special is $99 and includes individual
- * whitening trays and a personal-size mouthwash, and the implant offer shows the $2,500 price beside the $500 OFF.
+ * whitening trays and a personal-size mouthwash, and the whitening offer is $250 OFF in-office whitening.
  *
  * Sanity still holds the old text, so this swaps a field ONLY while it is exactly the old text. As soon as the field is
  * edited in /cms (to these values or anything else), the /cms value is shown and this does nothing. Once Sanity has the
@@ -46,14 +46,13 @@ export function withOfferUpdates<T>(v: T): T {
 }
 
 /**
- * Client's prices (Dec 17): implants $2,500 crossed out → $2,000 with the $500 OFF, and the whitening offer is in-office
- * whitening, $700 value, $250 OFF. Applied only to an offer that still has the text it has in Sanity now. Callers pass only the implant and whitening offers (All-on-X has the same $500 OFF / "Dental Implants" pair).
+ * Offers show the discount and no treatment price: the implant offer's title in Sanity carries a price, which is left
+ * out here, and the whitening offer is in-office whitening, $250 OFF. Applied only to an offer that still has the text
+ * it has in Sanity now, so an offer edited in /cms (its price fields included) is shown as edited.
  */
-export function withOfferPrices<O extends Offer | undefined>(o: O): O {
-  // Keyed on the amount and title only: a service's /cms offer is merged over the built-in one, so price fields can
-  // come from the code. A /cms offer with any other title is shown as edited.
+export function withOfferTitles<O extends Offer | undefined>(o: O): O {
   if (!o) return o;
-  if (o.amount === "$500 OFF" && o.title === "Dental Implants – $2,500") return { ...o, title: "Dental Implants", regular: "$2,500", price: "$2,000" };
-  if (o.amount === "$300 OFF" && o.title === "Teeth Whitening") return { ...o, amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" };
+  if (o.amount === "$500 OFF" && o.title === "Dental Implants – $2,500") return { ...o, title: "Dental Implants" };
+  if (o.amount === "$300 OFF" && o.title === "Teeth Whitening") return { ...o, amount: "$250 OFF", title: "In-Office Teeth Whitening" };
   return o;
 }

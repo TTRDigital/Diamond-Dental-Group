@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { withOfferPrices, withOfferUpdates } from "../lib/data/offer-updates.ts";
+import { withOfferTitles, withOfferUpdates } from "../lib/data/offer-updates.ts";
+import { fallbackHome as home, fallbackPatientCare as patientCare } from "../lib/data/pages.ts";
+import { fallbackServices as services } from "../lib/data/services.ts";
 
-describe("offer updates (client's $99 special and $2,500 implant price)", () => {
+describe("offer updates (client's $99 special, treatment offers without prices)", () => {
   it("swaps the old Sanity text and the old item list", () => {
     const out = withOfferUpdates({
       special: { price: "$49", savings: "Save Over $276", button: "Claim My $49 Special" },
@@ -17,14 +19,18 @@ describe("offer updates (client's $99 special and $2,500 implant price)", () => 
     assert.deepEqual(withOfferUpdates(["Exam", "Cleaning"]), ["Exam", "Cleaning"]);
   });
 
-  it("sets the implant and whitening prices only on the offers as they still are in Sanity", () => {
-    assert.deepEqual(withOfferPrices({ amount: "$500 OFF", title: "Dental Implants – $2,500" }), { amount: "$500 OFF", title: "Dental Implants", regular: "$2,500", price: "$2,000" });
-    assert.deepEqual(withOfferPrices({ amount: "$300 OFF", title: "Teeth Whitening" }), { amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" });
+  it("leaves the price out of the implant title and names the whitening offer, only as they still are in Sanity", () => {
+    assert.deepEqual(withOfferTitles({ amount: "$500 OFF", title: "Dental Implants – $2,500" }), { amount: "$500 OFF", title: "Dental Implants" });
+    assert.deepEqual(withOfferTitles({ amount: "$300 OFF", title: "Teeth Whitening" }), { amount: "$250 OFF", title: "In-Office Teeth Whitening" });
     // Edited in /cms: left as it is.
-    assert.equal(withOfferPrices({ amount: "$500 OFF", title: "Implants from $1,800" }).title, "Implants from $1,800");
-    assert.deepEqual(withOfferPrices({ amount: "$500 OFF", title: "Dental Implants", price: "$1,900" }), { amount: "$500 OFF", title: "Dental Implants", price: "$1,900" });
-    // A service offer merged over the built-in one (price fields from the code) still gets the new title.
-    assert.equal(withOfferPrices({ amount: "$300 OFF", title: "Teeth Whitening", value: "$700 value" }).title, "In-Office Teeth Whitening");
-    assert.equal(withOfferPrices(undefined), undefined);
+    assert.equal(withOfferTitles({ amount: "$500 OFF", title: "Implants from $1,800" }).title, "Implants from $1,800");
+    assert.deepEqual(withOfferTitles({ amount: "$500 OFF", title: "Dental Implants", price: "$1,900" }), { amount: "$500 OFF", title: "Dental Implants", price: "$1,900" });
+    assert.equal(withOfferTitles(undefined), undefined);
+  });
+
+  it("shows no treatment price on any built-in offer", () => {
+    const offers = [...home.offers.others, ...patientCare.offers.items, ...services.flatMap((s) => (s.offer ? [s.offer] : []))];
+    assert.ok(offers.length > 6);
+    for (const o of offers) assert.deepEqual([o.regular, o.price, o.value, /\$/.test(o.title)], [undefined, undefined, undefined, false], `${o.amount} ${o.title}`);
   });
 });

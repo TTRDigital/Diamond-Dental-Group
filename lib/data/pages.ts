@@ -109,9 +109,9 @@ export const fallbackHome: HomeContent = {
       button: "Claim My Offer",
     },
     others: [
-      { amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" },
+      { amount: "$250 OFF", title: "In-Office Teeth Whitening" },
       { amount: "$400 OFF", title: "Invisalign" },
-      { amount: "$500 OFF", title: "Dental Implants", regular: "$2,500", price: "$2,000" },
+      { amount: "$500 OFF", title: "Dental Implants" },
     ],
     otherButton: "Claim",
     footer: "Ready to claim your offer?",
@@ -221,7 +221,6 @@ export const fallbackPatientCare: PatientCareContent = {
       {
         amount: "$250 OFF",
         title: "In-Office Teeth Whitening",
-        value: "$700 value",
         text: "Professional-strength whitening that's dramatically brighter than store kits.",
         image: images.treatmentRoom,
       },
@@ -234,8 +233,6 @@ export const fallbackPatientCare: PatientCareContent = {
       {
         amount: "$500 OFF",
         title: "Dental Implants",
-        regular: "$2,500",
-        price: "$2,000",
         text: "Permanent, natural-looking tooth replacement — eat, smile, and speak with confidence.",
         image: images.treatmentRoom,
       },

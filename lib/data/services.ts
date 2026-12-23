@@ -93,7 +93,7 @@ export const fallbackServices: Service[] = [
           "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $250 OFF in-office whitening offer!",
       },
     ],
-    offer: { amount: "$250 OFF", title: "In-Office Teeth Whitening", value: "$700 value" },
+    offer: { amount: "$250 OFF", title: "In-Office Teeth Whitening" },
     seo: {
       title: "Teeth Whitening Roseville, CA | Diamond Dental Group",
       description: "Professional-strength whitening that's dramatically brighter than store kits — safely and comfortably. Diamond Dental Group, Roseville, CA.",
@@ -186,7 +186,7 @@ export const fallbackServices: Service[] = [
         answer: "Every smile is unique. We'll give you a clear, complete cost breakdown at your consultation — with insurance and financing options explained. Ask about our $500 OFF offer!",
       },
     ],
-    offer: { amount: "$500 OFF", title: "Dental Implants", regular: "$2,500", price: "$2,000" },
+    offer: { amount: "$500 OFF", title: "Dental Implants" },
     seo: {
       title: "Dental Implants Roseville, CA | Diamond Dental Group",
       description: "Permanent, natural-looking tooth replacement — eat, smile, and speak with total confidence again. Diamond Dental Group, Roseville, CA.",
