@@ -49,6 +49,6 @@ export async function POST(req) {
   }).then((r) => r.status < 500).catch(() => false));
 
   const done = await Promise.all(tasks);
-  if (!done.some(Boolean)) return Response.json({ ok: false, error: "We could not send that. Please call (916) 282-5377." }, { status: 502 });
+  if (!done.some(Boolean)) return Response.json({ ok: false, error: "We could not send that. Please call (916) 848-7496." }, { status: 502 });
   return Response.json({ ok: true });
 }

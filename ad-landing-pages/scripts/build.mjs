@@ -12,7 +12,8 @@ import { fetchLandingPage } from "./sanity.mjs";
 const MUST_HAVE = ['id="lead-form"', "GTM-M664LDQG", "<title>", 'name="consent"', "data-open-lead"];
 // What no offer or implant page may say (Kia, Dec 7, #22): no grand opening, only one phone number, no financing. A page built
 // from Sanity that has any of these is not used; the built-in content ships instead, with a warning in the build log.
-const MUST_NOT = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i];
+// The one number is the Twilio tracking line (916) 848-7496 (TTR-3978); the office line and the old ads number are both refused.
+const MUST_NOT = [/grand\s+opening/i, /755[\s.-]*4769/, /282[\s.-]*5377/, /financ/i];
 
 for (const slug of SLUGS) {
   const base = fallbackFor(slug);
@@ -40,7 +41,7 @@ for (const slug of SLUGS) {
 
 // Search ad pages (TTR-3772): /no-insurance and /implant-cost, built from content/<slug>.json only (no Sanity document
 // yet). The price range on /implant-cost stays hidden until its content flag is on and it has real rows.
-const MUST_NOT_SEARCH = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i, /—/, /licensed|certified/i];
+const MUST_NOT_SEARCH = [/grand\s+opening/i, /755[\s.-]*4769/, /282[\s.-]*5377/, /financ/i, /—/, /licensed|certified/i];
 for (const slug of SEARCH_SLUGS) {
   const html = renderSearchPage(fallbackFor(slug));
   const missing = MUST_HAVE.filter((m) => !html.includes(m));

@@ -59,7 +59,7 @@
         form.reset();
       })
       .catch(function (x) {
-        err.textContent = (x && x.message) || "We could not send that. Please call (916) 282-5377.";
+        err.textContent = (x && x.message) || "We could not send that. Please call (916) 848-7496.";
         err.classList.add("on");
       })
       .then(function () { btn.disabled = false; btn.textContent = label; });

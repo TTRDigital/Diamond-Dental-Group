@@ -7,7 +7,7 @@
 (function () {
   // Numbers on the page that should be replaced by the tracking number. Kia decides: the Google Ads number only
   // (below), or also the office line (+19167554769 / (916) 755-4769).
-  var SWAP = [{ tel: '+19162825377', display: '(916) 282-5377' }];
+  var SWAP = [{ tel: '+19168487496', display: '(916) 848-7496' }];
   var KEY = 'jFPFfmHN6H1wH9hZT0Pbkg';   // TTR OS site key for Diamond Dental (public, it is already in the form code)
   var API = 'https://ttr-portal.vercel.app/api/site/number';
   var STORE = 'dd_call_number', HOLD_MS = 30 * 60 * 1000, WAIT_MS = 1500;
