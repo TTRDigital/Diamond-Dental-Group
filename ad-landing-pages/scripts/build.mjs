@@ -14,7 +14,7 @@ const MUST_HAVE = ['id="lead-form"', "GTM-M664LDQG", "<title>", 'name="consent"'
 // from Sanity that has any of these is not used; the built-in content ships instead, with a warning in the build log.
 // The replaced offers (Dec 17: the special is $99 and whitening $250 OFF) are refused the same way, so an old Sanity document
 // can't bring them back.
-const MUST_NOT = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i, /\$49\b/, /\$300 OFF/i];
+const MUST_NOT = [/grand\s+opening/i, /755[\s.-]*4769/, /financ/i, /\$(49|276)\b/, /\$300 OFF/i];
 
 for (const slug of SLUGS) {
   const base = fallbackFor(slug);

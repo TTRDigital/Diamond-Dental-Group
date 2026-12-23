@@ -1,7 +1,7 @@
 # Diamond Dental Group ad pages (own Vercel project)
 
 Google Ads landing pages, apart from the SEO site (Kia: GoHighLevel is the CRM only, not the page host). Rebuilt from the GHL pages
-offer.diamonddentalgroups.com ($99 new patient bundle) and implant.diamonddentalgroups.com (free implant consult + $500 off), in the
+offer.diamonddentalgroups.com ($49 new patient bundle then, $99 since the Dec 2026 website) and implant.diamonddentalgroups.com (free implant consult + $500 off), in the
 main site's design.
 
 - Pages: `public/offer/index.html` -> `/offer`, `public/implant/index.html` -> `/implant`. On offer.diamonddentalgroups.com every path except `/api/` and real files shows `/offer`, and on implant.diamonddentalgroups.com it shows `/implant` (rewrites in vercel.json, so `?gclid=` and old deep links keep working). On any other host `/` redirects to `/offer`. Static HTML, shared `public/assets/site.css` and `public/assets/lead.js`.
