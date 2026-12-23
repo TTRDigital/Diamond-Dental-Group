@@ -12,6 +12,7 @@ import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { ReviewBar } from "@/components/layout/ReviewBar";
 import { HydrationSignal } from "@/components/layout/HydrationSignal";
+import { OneDayNotice } from "@/components/layout/OneDayNotice";
 
 /** Header, footer and site-wide behaviors. Used by the site layout and the 404 page. */
 export async function SiteShell({ children }: { children: ReactNode }) {
@@ -34,6 +35,7 @@ export async function SiteShell({ children }: { children: ReactNode }) {
           siteName={s.name}
         />
         <main id="main" tabIndex={-1} className="grow outline-none">
+          <OneDayNotice />
           {children}
         </main>
         <Footer settings={s} />
