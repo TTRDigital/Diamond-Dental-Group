@@ -26,7 +26,7 @@ const STYLE = `.topbar{display:flex;flex-wrap:wrap;justify-content:center;align-
 .section:not(.dark) .btn-ghost:hover{background:var(--muted)}
 .offer-card .for{font-size:.9rem;color:var(--muted-fg);text-align:center;margin:-.75rem 0 1.25rem}
 .cards.five{grid-template-columns:1fr}@media (min-width:640px){.cards.five{grid-template-columns:repeat(2,1fr)}.cards.four{grid-template-columns:repeat(2,1fr)}.cards.three{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1000px){.cards.five{grid-template-columns:repeat(5,1fr)}.cards.four{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1000px){.cards.five{display:flex;flex-wrap:wrap;justify-content:center}.cards.five .card{width:calc((100% - 6rem)/5)}.cards.four{grid-template-columns:repeat(4,1fr)}}
 .cards.five .card{padding:1.4rem 1rem}.cards.five h3{font-size:1rem;margin:0}
 @media (max-width:639px){.cards.five{gap:.75rem}.cards.five .card{display:flex;align-items:center;gap:1rem;text-align:left;padding:.9rem 1rem}.cards.five .ic{margin:0;width:2.75rem;height:2.75rem;flex:none}.cards.five .ic svg{width:1.3rem;height:1.3rem}}
 .member{max-width:40rem;margin:0 auto}.member .price{font-family:var(--heading);font-weight:800;color:var(--gold-hover);font-size:2.6rem;line-height:1;margin:.25rem 0 1.25rem}
