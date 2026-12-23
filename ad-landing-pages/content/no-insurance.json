@@ -1,15 +1,15 @@
 {
  "slug": "no-insurance",
  "layout": "search",
- "title": "No Insurance? See a Dentist for $49 | Diamond Dental Group Roseville",
- "description": "No dental insurance? New patients get an exam, digital X-rays, cleaning and oral cancer screening for $49 in Roseville, CA. Membership plan from $399/year. Call (916) 282-5377.",
- "headerCta": "CLAIM $49 OFFER",
+ "title": "No Insurance? See a Dentist for $99 | Diamond Dental Group Roseville",
+ "description": "No dental insurance? New patients get an exam, digital X-rays, cleaning and oral cancer screening for $99 in Roseville, CA. Membership plan from $399/year. Call (916) 282-5377.",
+ "headerCta": "CLAIM $99 OFFER",
  "hero": {
   "image": "/images/treatment-room.jpg",
   "imageAlt": "Treatment room at Diamond Dental Group in Roseville",
-  "h1": "No Insurance? See a Dentist for $49",
+  "h1": "No Insurance? See a Dentist for $99",
   "eyebrow": "New patient visit",
-  "big": "Only $49",
+  "big": "Only $99",
   "sub": "Exam, X-rays, cleaning and more",
   "primary": "call",
   "callLabel": "Call (916) 282-5377",
@@ -17,14 +17,14 @@
   "note": "For new patients with no insurance. Limited time offer."
  },
  "offer": {
-  "h2": "Your $49 New Patient Visit",
-  "intro": "A complete dental checkup that typically costs over $325, now just $49 for new patients with no insurance.",
+  "h2": "Your $99 New Patient Visit",
+  "intro": "A complete dental checkup that typically costs over $325, now just $99 for new patients with no insurance.",
   "badge": "BEST VALUE",
   "was": "Regular Value: $325+",
-  "now": "You Pay Just $49",
-  "save": "Save Over $276",
+  "now": "You Pay Just $99",
+  "save": "Save Over $226",
   "for": "For new patients with no insurance. Limited time offer.",
-  "cta": "Claim My $49 Visit"
+  "cta": "Claim My $99 Visit"
  },
  "included": {
   "h2": "What the Visit Includes",
@@ -34,6 +34,8 @@
    { "icon": "shield", "title": "Digital X-rays" },
    { "icon": "smile", "title": "Cleaning" },
    { "icon": "heart", "title": "Oral cancer screening" },
+   { "icon": "check", "title": "Individual whitening trays" },
+   { "icon": "check", "title": "Personal-size mouthwash" },
    { "icon": "check", "title": "Doctor consultation & personalized treatment plan" }
   ]
  },
@@ -78,16 +80,16 @@
   "note": "Don't see your plan? Call us and we'll check your coverage for free."
  },
  "callBand": {
-  "h2": "Ready to Book Your $49 Visit?",
+  "h2": "Ready to Book Your $99 Visit?",
   "text": "Give us a call and our team will find a time that works for you.",
   "callLabel": "Call (916) 282-5377",
   "formLabel": "Or Request a Visit Online"
  },
- "mobileCta": "Claim $49 Offer",
+ "mobileCta": "Claim $99 Offer",
  "form": {
-  "title": "Claim Your $49 Visit",
+  "title": "Claim Your $99 Visit",
   "intro": "Enter your details below to request your new patient visit with Dr. Nikpour.",
-  "offerValue": "$49 New Patient Visit (no insurance page)",
-  "thanksText": "We got your request for the $49 new patient visit. Our team will call you shortly to confirm your visit."
+  "offerValue": "$99 New Patient Visit (no insurance page)",
+  "thanksText": "We got your request for the $99 new patient visit. Our team will call you shortly to confirm your visit."
  }
 }

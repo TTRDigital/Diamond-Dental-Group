@@ -1,7 +1,7 @@
 # Diamond Dental Group ad pages (own Vercel project)
 
 Google Ads landing pages, apart from the SEO site (Kia: GoHighLevel is the CRM only, not the page host). Rebuilt from the GHL pages
-offer.diamonddentalgroups.com ($49 new patient bundle) and implant.diamonddentalgroups.com (free implant consult + $500 off), in the
+offer.diamonddentalgroups.com ($99 new patient bundle) and implant.diamonddentalgroups.com (free implant consult + $500 off), in the
 main site's design.
 
 - Pages: `public/offer/index.html` -> `/offer`, `public/implant/index.html` -> `/implant`. On offer.diamonddentalgroups.com every path except `/api/` and real files shows `/offer`, and on implant.diamonddentalgroups.com it shows `/implant` (rewrites in vercel.json, so `?gclid=` and old deep links keep working). On any other host `/` redirects to `/offer`. Static HTML, shared `public/assets/site.css` and `public/assets/lead.js`.
@@ -23,7 +23,7 @@ main site's design.
 
 - For the searches "dentist without insurance" / "cheap dentist near me" (`/no-insurance`) and "dental implant cost" / "how much are dental implants" (`/implant-cost`). `/offer` and `/implant` are unchanged.
 - Built by `scripts/build.mjs` from `content/no-insurance.json` and `content/implant-cost.json` with `scripts/render-search.mjs` (same site.css, header, trust strip, dentist, office hours, lead form, Tag Manager and call-tracking switch as the other pages, plus a small inline style block). Not in Sanity yet: the content files are the only source.
-- Every detail comes from this repo: the $49 visit and what it includes (`content/offer.json`), the $399/year membership plan, the PPO list and its wording (`lib/data/pages.ts`, patient care page), the hours and address (`content/common.json`). "Lincoln Financial" is left off the PPO list because the ad pages carry no financing wording.
+- Every detail comes from this repo: the $99 visit and what it includes (`content/offer.json`), the $399/year membership plan, the PPO list and its wording (`lib/data/pages.ts`, patient care page), the hours and address (`content/common.json`). "Lincoln Financial" is left off the PPO list because the ad pages carry no financing wording.
 - **Price range on /implant-cost is hidden.** `priceRange.show` is `false` and `priceRange.rows` is empty. The section renders only when `show` is `true` AND there are rows (`{ "label": ..., "range": ... }`), so it needs a real range from Kia or the office first. Kia said on Dec 2 2026 that implant prices vary too much to show; ask before turning it on.
 - No financing wording on either page. The build warns if a search page contains "grand opening", (916) 755-4769, "financ", an em dash, "licensed" or "certified".
 - Leads from these pages are labelled "Google Ads - no insurance page" / "Google Ads - implant cost page" in TTR OS (`api/lead.js`, `public/assets/lead.js`).
