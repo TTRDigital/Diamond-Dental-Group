@@ -6,6 +6,7 @@ import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { INSURER_LOGOS, OFFICE } from "@/lib/data/photos";
 import { HoursList, InsurancePromo, InsuranceStrip, PageHero, VisitSection } from "@/components/sections/Blocks";
+import { OneDayHours } from "@/components/layout/OneDayNotice";
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getContact();
@@ -69,6 +70,7 @@ export default async function ContactPage() {
                 <dt className="text-grey-600">{c.hoursHeading}</dt>
                 <dd className="text-ink-900">
                   <HoursList hours={s.hours} />
+                  <OneDayHours tone="light" />
                 </dd>
               </div>
               <div className={rows}>
