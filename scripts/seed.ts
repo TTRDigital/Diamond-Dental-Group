@@ -2,20 +2,23 @@
  * Loads the built-in content (lib/data) and its photos into Sanity, so the
  * CMS starts full instead of empty.
  *
- *   npm run seed                 # create documents that don't exist yet (add-missing)
- *   npm run seed -- --force      # overwrite with the built-in content
- *   npm run seed -- --dry-run    # build every document without uploading or writing
- *   npm run seed -- --force --only=service-invisalign,homePage  # only documents whose ID starts with these
+ *   npm run seed -- --dry-run      # build every document, upload and write nothing, print the exact ids each mode would create
+ *   npm run seed -- --drafts-only  # create drafts.<id> only where neither <id> nor its draft exists; never publishes (TTR-4330)
+ *   npm run seed                   # create published documents that don't exist yet (add-missing)
+ *   npm run seed -- --force        # overwrite with the built-in content
+ *   npm run seed -- --drafts-only --only=service-invisalign,homePage  # only documents whose ID starts with these
  *
- * Writes to NEXT_PUBLIC_SANITY_PROJECT_ID / NEXT_PUBLIC_SANITY_DATASET
+ * Writes to project stnpzvwa (pinned in sanity/env.ts) / NEXT_PUBLIC_SANITY_DATASET
  * (environment or .env.local). Needs SANITY_WRITE_TOKEN (Editor token from
  * sanity.io/manage > API > Tokens). Without --force, anything an editor
- * already created is kept.
+ * already created is kept. TTR OS only ever starts --drafts-only.
+ * What each mode creates is decided in scripts/seed-plan.ts (tests: tests/seed-plan.test.ts).
  */
 import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createClient } from "@sanity/client";
 import type { Img } from "../lib/types";
+import { assertDraftsOnly, idsToCheck, planAddMissing, planDraftsOnly, wouldCreateLines, type SeedDoc } from "./seed-plan.ts";
 import { fallbackSettings, fallbackTestimonials } from "../lib/data/site.ts";
 import { fallbackServices } from "../lib/data/services.ts";
 import { fallbackPosts } from "../lib/data/posts.ts";
@@ -45,12 +48,17 @@ const { dataset, projectId } = await import("../sanity/env.ts");
 const token = process.env.SANITY_WRITE_TOKEN;
 const force = process.argv.includes("--force");
 const dryRun = process.argv.includes("--dry-run");
+const draftsOnly = process.argv.includes("--drafts-only");
 // --only=homePage,service- limits the run to documents whose ID starts with one of these.
 const only = (process.argv.find((a) => a.startsWith("--only="))?.slice(7) ?? "")
   .split(",")
   .map((x) => x.trim())
   .filter(Boolean);
 
+if (draftsOnly && force) {
+  console.error("--drafts-only never overwrites: leave out --force.");
+  process.exit(1);
+}
 if (!dryRun && (!projectId || !token)) {
   console.error(!projectId ? "Set NEXT_PUBLIC_SANITY_PROJECT_ID (sanity/env.ts, .env.local or the workflow)." : "Set SANITY_WRITE_TOKEN (Editor token from sanity.io/manage > API > Tokens).");
   process.exit(1);
@@ -62,30 +70,62 @@ const client = createClient({ projectId: projectId || "dry-run", dataset, token,
 
 let keyN = 0;
 const key = () => `k${(keyN++).toString(36)}`;
-const uploaded = new Map<string, string>();
+/** Photo path -> the placeholder reference the documents are built with. */
+const photos = new Map<string, string>();
+/** Placeholder reference -> photo path, to upload only the photos of the documents actually written. */
+const photoSrc = new Map<string, string>();
 
+/**
+ * While building, every photo gets a reference shaped like Sanity's (image-<hash>-<w>x<h>-<ext>), so a dry run also
+ * checks lib/content.ts can read it. Nothing is uploaded here: uploadPhotos() swaps in real assets for the documents
+ * that will be written, once the run knows which ones those are.
+ */
 async function asset(src: string) {
-  if (uploaded.has(src)) return uploaded.get(src)!;
+  if (photos.has(src)) return photos.get(src)!;
   const file = join(root, "public", src);
   if (!existsSync(file)) throw new Error(`Missing file: ${file}`);
-  if (dryRun) {
-    // A reference shaped like Sanity's (image-<hash>-<w>x<h>-<ext>), so a dry run also checks lib/content.ts can read it.
-    const { createHash } = await import("node:crypto");
-    const { default: sharp } = await import("sharp");
-    const m = await sharp(file).metadata();
-    uploaded.set(src, `image-${createHash("sha1").update(src).digest("hex")}-${m.width}x${m.height}-${src.split(".").pop()}`);
-    return uploaded.get(src)!;
-  }
-  const doc = await client.assets.upload("image", createReadStream(file), { filename: basename(file) });
-  uploaded.set(src, doc._id);
-  process.stdout.write(".");
-  return doc._id;
+  const { createHash } = await import("node:crypto");
+  const { default: sharp } = await import("sharp");
+  const m = await sharp(file).metadata();
+  const ref = `image-${createHash("sha1").update(src).digest("hex")}-${m.width}x${m.height}-${src.split(".").pop()}`;
+  photos.set(src, ref);
+  photoSrc.set(ref, src);
+  return ref;
+}
+
+/** Uploads the photos these documents use and puts the real asset ids in their references. */
+async function uploadPhotos<T>(docs: T[]): Promise<T[]> {
+  const real = new Map<string, string>();
+  const swap = async (v: unknown): Promise<unknown> => {
+    if (Array.isArray(v)) return Promise.all(v.map(swap));
+    if (!v || typeof v !== "object") return v;
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) {
+      if (k === "_ref" && typeof x === "string" && photoSrc.has(x)) {
+        if (!real.has(x)) {
+          const file = join(root, "public", photoSrc.get(x)!);
+          real.set(x, (await client.assets.upload("image", createReadStream(file), { filename: basename(file) }))._id);
+          process.stdout.write(".");
+        }
+        out[k] = real.get(x);
+      } else out[k] = await swap(x);
+    }
+    return out;
+  };
+  const done = (await Promise.all(docs.map(swap))) as T[];
+  console.log(`\n${real.size} photos uploaded.`);
+  return done;
+}
+
+/** Which of these ids exist, published or draft (raw perspective: the API's default would hide drafts). */
+async function existingIds(ids: string[]): Promise<Set<string>> {
+  return new Set(await client.fetch<string[]>(`*[_id in $ids]._id`, { ids }, { perspective: "raw" }));
 }
 
 const isImg = (v: unknown): v is Img => !!v && typeof v === "object" && "src" in v && "alt" in v && "width" in v;
 
 /**
- * Built-in value -> Sanity value: photos are uploaded and become altImage,
+ * Built-in value -> Sanity value: photos become altImage (uploaded later, see uploadPhotos),
  * array members get a _key (and the object type the schema expects).
  */
 async function sanityValue(v: unknown, arrayType?: string): Promise<unknown> {
@@ -201,9 +241,10 @@ const clean = (v: unknown): unknown =>
         )
       : v;
 
-console.log(`Seeding ${projectId || "(no project)"}/${dataset}${force ? " (overwriting)" : " (keeping existing documents)"}${dryRun ? " [dry run]" : ""}${only.length ? ` only: ${only.join(", ")}` : ""}. Uploading photos`);
-const docs = (await build()).map((d) => clean(d) as { _id: string; _type: string }).filter((d) => !only.length || only.some((p) => d._id.startsWith(p)));
-console.log(`\n${uploaded.size} photos ${dryRun ? "checked" : "uploaded"}. ${dryRun ? "Built" : "Writing"} ${docs.length} documents…`);
+const modeName = draftsOnly ? "drafts-only" : force ? "overwrite" : "add-missing";
+console.log(`Seeding ${projectId || "(no project)"}/${dataset} ${dryRun ? "[dry run, writes nothing]" : `(${modeName})`}${only.length ? ` only: ${only.join(", ")}` : ""}. Checking photos`);
+const docs = (await build()).map((d) => clean(d) as SeedDoc).filter((d) => !only.length || only.some((p) => d._id.startsWith(p)));
+console.log(`${photos.size} photos checked. Built ${docs.length} documents.`);
 
 if (dryRun) {
   const counts = docs.reduce<Record<string, number>>((acc, d) => ((acc[d._type] = (acc[d._type] ?? 0) + 1), acc), {});
@@ -219,6 +260,18 @@ if (dryRun) {
     process.exit(1);
   }
   console.log("Dry run, nothing written:", counts, `${Math.round(JSON.stringify(docs).length / 1024)} KB of content`);
+  // The exact ids each write mode would create now (read only). Drafts are visible only with a token.
+  let existing: Set<string>;
+  try {
+    existing = await existingIds(idsToCheck(docs));
+  } catch (error) {
+    console.error("Could not read Sanity, so the ids that would be created are unknown:", error instanceof Error ? error.message : error);
+    process.exit(1);
+  }
+  if (!token) console.log("No SANITY_WRITE_TOKEN: drafts cannot be seen, so drafts-only may list a document whose draft already exists.");
+  for (const line of wouldCreateLines("drafts-only", planDraftsOnly(docs, existing))) console.log(line);
+  for (const line of wouldCreateLines("add-missing", planAddMissing(docs, existing))) console.log(line);
+  console.log(`overwrite would replace all ${docs.length} documents.`);
   if (process.env.SEED_DUMP) {
     const { writeFileSync } = await import("node:fs");
     writeFileSync(process.env.SEED_DUMP, JSON.stringify(docs, null, 1));
@@ -227,18 +280,38 @@ if (dryRun) {
   process.exit(0);
 }
 
-// Existing documents, so add-missing can say what it skipped.
-const existing = new Set(await client.fetch<string[]>(`*[_id in $ids]._id`, { ids: docs.map((d) => d._id) }));
-if (!force && existing.size) console.log(`Keeping ${existing.size} documents that already exist (use overwrite to replace them).`);
+// Existing documents and drafts, so add-missing and drafts-only can say what they skip.
+const existing = await existingIds(idsToCheck(docs));
+
+if (draftsOnly) {
+  const plan = planDraftsOnly(docs, existing);
+  console.log(`Skipping ${docs.length - plan.length} documents that already exist, published or as a draft.`);
+  for (const line of wouldCreateLines("drafts-only", plan)) console.log(line);
+  assertDraftsOnly(plan);
+  const writes = await uploadPhotos(plan);
+  assertDraftsOnly(writes);
+  for (let i = 0; i < writes.length; i += 20) {
+    const tx = client.transaction();
+    for (const d of writes.slice(i, i + 20)) tx.createIfNotExists(d);
+    await tx.commit({ visibility: "async" });
+    process.stdout.write(`${Math.min(i + 20, writes.length)}/${writes.length} `);
+  }
+  console.log(`\nDone: ${writes.length} drafts created, nothing published. Review and publish them in /cms.`);
+  process.exit(0);
+}
+
+const kept = docs.filter((d) => existing.has(d._id)).length;
+if (!force && kept) console.log(`Keeping ${kept} documents that already exist (use overwrite to replace them).`);
+const toWrite = await uploadPhotos(force ? docs : planAddMissing(docs, existing));
 
 // Small transactions keep each request well under Sanity's size limit.
-for (let i = 0; i < docs.length; i += 20) {
+for (let i = 0; i < toWrite.length; i += 20) {
   const tx = client.transaction();
-  for (const d of docs.slice(i, i + 20)) {
+  for (const d of toWrite.slice(i, i + 20)) {
     if (force) tx.createOrReplace(d);
     else tx.createIfNotExists(d);
   }
   await tx.commit({ visibility: "async" });
-  process.stdout.write(`${Math.min(i + 20, docs.length)}/${docs.length} `);
+  process.stdout.write(`${Math.min(i + 20, toWrite.length)}/${toWrite.length} `);
 }
-console.log(`\nDone: ${force ? docs.length : docs.length - [...existing].filter((id) => docs.some((d) => d._id === id)).length} documents written. Open /cms to see the content.`);
+console.log(`\nDone: ${toWrite.length} documents written. Open /cms to see the content.`);

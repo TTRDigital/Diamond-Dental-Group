@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "add-missing: only create what is not in Sanity yet. overwrite: replace with the built-in content. dry-run: check only, write nothing. seo-check / seo-sync: list / write only page titles, descriptions and paths from lib/data (scripts/sync-seo.ts)."
+        description: "dry-run: write nothing, print the exact ids each mode would create. drafts-only: create drafts only where neither the document nor its draft exists, never publish (the only mode TTR OS starts). add-missing: create published documents that are not in Sanity yet. overwrite: replace with the built-in content. seo-check / seo-sync: list / write only page titles, descriptions and paths from lib/data (scripts/sync-seo.ts)."
         type: choice
-        options: [add-missing, overwrite, dry-run, seo-check, seo-sync]
-        default: add-missing
+        options: [dry-run, drafts-only, add-missing, overwrite, seo-check, seo-sync]
+        default: dry-run
       only:
         description: "Optional: only documents whose ID starts with these, comma-separated (e.g. homePage,service-invisalign,post-). Empty = everything."
         type: string
@@ -49,9 +49,11 @@ jobs:
             exit 1
           fi
           case "$MODE" in
-            overwrite) npm run seed -- --force ${ONLY:+--only=$ONLY} ;;
             dry-run) npm run seed -- --dry-run ${ONLY:+--only=$ONLY} ;;
+            drafts-only) npm run seed -- --drafts-only ${ONLY:+--only=$ONLY} ;;
+            add-missing) npm run seed -- ${ONLY:+--only=$ONLY} ;;
+            overwrite) npm run seed -- --force ${ONLY:+--only=$ONLY} ;;
             seo-check) npm run sync-seo -- ${ONLY:+--only=$ONLY} ;;
             seo-sync) npm run sync-seo -- --apply ${ONLY:+--only=$ONLY} ;;
-            *) npm run seed -- ${ONLY:+--only=$ONLY} ;;
+            *) echo "::error::Unknown mode: $MODE"; exit 1 ;;
           esac
