@@ -60,7 +60,7 @@ export const fallbackHome: HomeContent = {
       {
         icon: "star",
         title: "Experienced Professionals",
-        text: "Led by Dr. Akram Nikpour, DDS, our team brings 17 years of advanced clinical experience across implant, cosmetic, Invisalign, endodontics, and restorative dentistry.",
+        text: "Led by Dr. Akram Nikpour, DDS, our team brings advanced clinical experience across implant, cosmetic, Invisalign, endodontics, and restorative dentistry.",
       },
       {
         icon: "shieldCheck",
@@ -125,7 +125,7 @@ export const fallbackHome: HomeContent = {
   dentist: {
     eyebrow: "MEET YOUR DENTIST",
     heading: "Dr. Akram Nikpour, DDS",
-    text: "Dr. Akram Nikpour is a graduate of the University of Arizona and earned her Doctor of Dental Surgery degree from De La Salle dentistry school. A proud member of the American Dental Association (ADA), California Dental Association (CDA) and Sacramento District Dental Society (SDDS), she brought her 17 years of experience in advanced Implant, cosmetic, Invisalign, endodontics and restorative dentistry with truly personalized, patient-first care to Roseville — so you leave feeling healthier, more confident, and genuinely cared for at Diamond Dental Group.",
+    text: "Dr. Akram Nikpour earned her Doctor of Dental Surgery degree from De La Salle dentistry school and is licensed by the Dental Board of California. A proud member of the American Dental Association (ADA), California Dental Association (CDA) and Sacramento District Dental Society (SDDS), she brought her experience in advanced Implant, cosmetic, Invisalign, endodontics and restorative dentistry with truly personalized, patient-first care to Roseville — so you leave feeling healthier, more confident, and genuinely cared for at Diamond Dental Group.",
     link: "Learn More About Dr. Nikpour",
     image: images.drNikpour,
   },
@@ -156,11 +156,11 @@ export const fallbackAbout: AboutContent = {
     quote: "Every patient deserves care that's precise, comfortable, and built around them. Education and gentle, advanced dentistry — that's what we're about.",
     credentials: [
       "Doctor of Dental Surgery (DDS)",
-      "University of Arizona graduate",
+      "Licensed by the Dental Board of California",
       "Member, American Dental Association (ADA)",
       "Member, California Dental Association (CDA)",
       "Member, Sacramento District Dental Society (SDDS)",
-      "17 years of advanced implant, cosmetic & restorative experience",
+      "Advanced implant, cosmetic & restorative dentistry",
     ],
     image: images.drNikpour,
   },
@@ -187,7 +187,7 @@ export const fallbackAbout: AboutContent = {
   seo: {
     title: "About Dr. Akram Nikpour, DDS | Diamond Dental Group",
     description:
-      "Meet Dr. Akram Nikpour and the Diamond Dental Group team. Implant, cosmetic & family dentistry in Roseville, CA, with 17 years of advanced clinical experience.",
+      "Meet Dr. Akram Nikpour and the Diamond Dental Group team. Implant, cosmetic & family dentistry in Roseville, CA, with personalized, patient-first care.",
   },
 };
 
