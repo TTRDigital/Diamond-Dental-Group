@@ -1451,7 +1451,7 @@ export const fallbackPosts: Post[] = [
       },
       {
         style: "p",
-        text: "**Swelling that grows after day three,** particularly if it is firm, hot, or spreading toward the eye or down the neck. Swelling that affects swallowing or breathing is an emergency — seek immediate care.",
+        text: "**Swelling that grows after day three,** particularly if it is firm or hot, needs a call the same day. On any day, go to an emergency room or call 911 if swelling spreads toward the eye or down the neck, if it gets worse and you have a fever, or if you have trouble swallowing or breathing.",
       },
       {
         style: "p",
@@ -1704,7 +1704,7 @@ export const fallbackPosts: Post[] = [
       },
       {
         style: "p",
-        text: "Contact your dentist promptly if you notice:",
+        text: "**Go to an emergency room or call 911** if swelling spreads toward the eye or down the neck, if it gets worse and you have a fever, or if you have trouble swallowing or breathing. For anything else, contact your dentist promptly if you notice:",
       },
       {
         style: "ul",

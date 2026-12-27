@@ -7,6 +7,7 @@ import { dataset, projectId } from "@/sanity/env";
 import { fallbackMenu, fallbackSettings, fallbackTestimonials, servicesMenu } from "@/lib/data/site";
 import { fallbackServices } from "@/lib/data/services";
 import { withOfferPrices, withOfferUpdates } from "@/lib/data/offer-updates";
+import { withEmergencyBlocks, withEmergencyWords } from "@/lib/data/emergency-words";
 import { fallbackPosts } from "@/lib/data/posts";
 import { images } from "@/lib/data/images";
 import {
@@ -68,7 +69,7 @@ async function collection<T extends { slug: string }>(type: string, fallback: T[
   if (!cms?.length) return fallback;
   const bySlug = new Map(fallback.map((f) => [f.slug, f]));
   const merged = cms.map((raw) => {
-    const c = normalize(raw) as Partial<T>;
+    const c = withEmergencyWords(normalize(raw)) as Partial<T>;
     const base = bySlug.get(c.slug ?? "");
     return base ? merge(base, c) : blank ? merge(blank, c) : (c as T);
   });
@@ -201,8 +202,8 @@ function toCityPage(raw: Loose): CityPage | null {
     title: str(raw.title),
     author: str(raw.author) || undefined,
     image: image ?? undefined,
-    body,
-    seo: { title: str(seo.title) || str(raw.title), description: str(seo.description), noIndex: seo.noIndex === true, schema: str(seo.schema) || undefined, publishedTime: str(seo.publishedTime) || undefined, modifiedTime: str(seo.modifiedTime) || undefined },
+    body: withEmergencyBlocks(body),
+    seo: { title: str(seo.title) || str(raw.title), description: str(seo.description), noIndex: seo.noIndex === true, schema: withEmergencyWords(str(seo.schema)) || undefined, publishedTime: str(seo.publishedTime) || undefined, modifiedTime: str(seo.modifiedTime) || undefined },
   };
 }
 
