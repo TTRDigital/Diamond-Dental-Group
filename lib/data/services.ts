@@ -531,7 +531,7 @@ export const fallbackServices: Service[] = [
       { question: "Will I need a crown afterward?", answer: "Usually yes — a crown protects the treated tooth and restores full chewing strength for the long term." },
       {
         question: "What happens if I wait?",
-        answer: "Tooth infections don't heal on their own — they spread, causing worse pain, abscesses, and eventually tooth loss. Early treatment is easier, cheaper, and more comfortable.",
+        answer: "Tooth infections don't heal on their own — they spread, causing worse pain, abscesses, and eventually tooth loss. Early treatment is easier, cheaper, and more comfortable. In some cases the infection can become life-threatening. If swelling spreads into your face or neck, you have a fever along with it, or you have trouble swallowing or breathing, go to an emergency room or call 911.",
       },
       {
         question: "How much does a root canal cost?",

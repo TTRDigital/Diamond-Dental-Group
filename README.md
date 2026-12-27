@@ -68,6 +68,10 @@ Document IDs: `siteSettings`, `homePage`, `aboutPage`, `patientCarePage`, `conta
 
 `lib/content-page.ts` applies it (tests: `tests/content-page.test.ts`); `getPageAddition` in `lib/content.ts` reads it. Only a **published** addition is read on the live site (cached, refreshed on publish by `/api/revalidate` like the rest). A signed TTR OS preview (`/api/preview`) reads the drafts, so a draft addition shows there. Until one is published, no page changes. The Sanity project (`stnpzvwa`) is pinned in `sanity/env.ts`, so a shared or empty `NEXT_PUBLIC_SANITY_PROJECT_ID` never changes what the site reads.
 
+## When to go to an emergency room (Dec 2026)
+
+In rare cases a dental infection closes the airway, so a page that says "call a dentist" for swelling also says when to go to an emergency room. `lib/data/emergency-words.ts` changes the exact old words as Sanity is read: the page `/emergency-dentist-antelope/`, two articles on implants and the root canal page. A text in /cms that mentions an emergency room itself is shown as written. Never soften these words without the dentist.
+
 ## Hosting on Vercel (the live site since Oct 22, 2026)
 
 The Vercel project `diamond-dental-group` builds this branch and serves the live domain (`www` redirects to it). On Vercel the site runs as a normal Next.js app (`next.config.ts` turns the static export off when `VERCEL` is set), so the Studio's inner addresses (`/cms/structure/...`) work without `.htaccess`. Vercel does not read `.htaccess`: the old-address redirects, the security headers with the content security policy (not on `/cms`) and a day of caching for photos are in `vercel.json`. Sanity does not rebuild Vercel by itself: add a Vercel Deploy Hook (Project > Settings > Git > Deploy Hooks) as a second URL on the Sanity webhook, otherwise a publish only reaches the site at the next push.
