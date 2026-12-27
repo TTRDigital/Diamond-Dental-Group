@@ -10,7 +10,7 @@ const EMERGENCY =
   "Go to an emergency room or call 911 if you have swelling that spreads into your face or neck, a fever along with dental swelling, or trouble swallowing or breathing. Do not wait for a dental appointment.";
 
 const KNOCKED_OUT =
-  "Knocked out an adult tooth? Hold it by the part you chew with, not the root. If it is dirty, rinse it gently with milk, and do not scrub it. Put it back in the socket if you can, or keep it in milk, and get to a dentist right away. If we are closed, go to an emergency room. Do not put a baby tooth back in.";
+  "Knocked out an adult tooth? Hold it by the part you chew with, not the root. If it is dirty, rinse it gently with milk, and do not scrub it. Put it back in the socket if you can, or keep it moist in milk or your own spit, and get to a dentist right away. If we are closed, go to an emergency room. Do not put a baby tooth back in.";
 
 /** The words in Sanity → the words shown. A blank line starts a new paragraph. */
 export const EMERGENCY_WORDS: [string, string][] = [
@@ -28,7 +28,7 @@ export const EMERGENCY_WORDS: [string, string][] = [
   // /blog/dental-implant-pain-what-is-normal/
   [
     "particularly if it is firm, hot, or spreading toward the eye or down the neck. Swelling that affects swallowing or breathing is an emergency — seek immediate care.",
-    "particularly if it is firm or hot, needs a call the same day. If it is spreading toward the eye or down the neck, comes with a fever, or affects swallowing or breathing, go to an emergency room or call 911.",
+    "particularly if it is firm or hot, needs a call the same day. On any day, go to an emergency room or call 911 if swelling spreads toward the eye or down the neck, if it gets worse and you have a fever, or if you have trouble swallowing or breathing.",
   ],
   // /blog/what-to-eat-after-dental-implant-surgery/
   [
@@ -68,13 +68,14 @@ type Block = { _key?: string; children?: { text?: string }[] };
 /** Portable Text with the words above in place, where a new paragraph is a block of its own. */
 export function withEmergencyBlocks<B extends Block>(body: B[]): B[] {
   return body.flatMap((block) => {
+    if (!block.children?.some(({ text = "" }) => reword(text, "") !== text)) return [block];
     const paragraphs: NonNullable<Block["children"]>[] = [[]];
-    for (const span of block.children ?? []) {
+    for (const span of block.children) {
       reword(span.text ?? "", "\n\n").split("\n\n").forEach((text, i) => {
         if (i) paragraphs.push([]);
         paragraphs[paragraphs.length - 1].push({ ...span, text });
       });
     }
-    return block.children ? paragraphs.map((children, i) => ({ ...block, _key: i ? `${block._key}-${i}` : block._key, children })) : [block];
+    return paragraphs.map((children, i) => ({ ...block, _key: i ? `${block._key}-${i}` : block._key, children }));
   });
 }

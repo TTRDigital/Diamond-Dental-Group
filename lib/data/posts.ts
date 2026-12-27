@@ -1451,7 +1451,7 @@ export const fallbackPosts: Post[] = [
       },
       {
         style: "p",
-        text: "**Swelling that grows after day three,** particularly if it is firm or hot, needs a call the same day. If it is spreading toward the eye or down the neck, comes with a fever, or affects swallowing or breathing, go to an emergency room or call 911.",
+        text: "**Swelling that grows after day three,** particularly if it is firm or hot, needs a call the same day. On any day, go to an emergency room or call 911 if swelling spreads toward the eye or down the neck, if it gets worse and you have a fever, or if you have trouble swallowing or breathing.",
       },
       {
         style: "p",

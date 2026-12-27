@@ -36,7 +36,7 @@ describe("when dental swelling is an emergency", () => {
 
   it("leaves a text that mentions an emergency room, and any other text, as written", () => {
     for (const s of [...EMERGENCY_WORDS.map(([, now]) => now), "Call us for an appointment."]) assert.equal(withEmergencyWords(s), s);
-    const body = [block("a", "Call us for an appointment."), { _type: "image", _key: "i" }];
+    const body = [block("a", "Call us for an appointment.\n\nWe are in Roseville."), { _type: "image", _key: "i" }];
     assert.deepEqual(withEmergencyBlocks(body), body);
   });
 
