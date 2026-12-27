@@ -10,7 +10,7 @@ const EMERGENCY =
   "Go to an emergency room or call 911 if you have swelling that spreads into your face or neck, a fever along with dental swelling, or trouble swallowing or breathing. Do not wait for a dental appointment.";
 
 const KNOCKED_OUT =
-  "Knocked out an adult tooth? Hold it by the part you chew with, not the root. If it is dirty, rinse it gently with milk, and do not scrub it. Put it back in the socket if you can, or keep it moist in milk or your own spit, and get to a dentist right away. If we are closed, go to an emergency room. Do not put a baby tooth back in.";
+  "Knocked out an adult tooth? Hold it by the part you chew with, not the root. If it is dirty, rinse it gently with milk or your own spit, and do not scrub it. If you can, put it back in the socket and bite gently on a clean cloth to hold it there. If you cannot, keep it in milk, or in a cup with your own spit. Get to a dentist right away. If we are closed, go to an emergency room. Do not put a baby tooth back in.";
 
 /** The words in Sanity → the words shown. A blank line starts a new paragraph. */
 export const EMERGENCY_WORDS: [string, string][] = [
