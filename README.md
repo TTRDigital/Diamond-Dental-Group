@@ -76,7 +76,7 @@ The Vercel project `diamond-dental-group` builds this branch and serves the live
 
 `npm run build` writes the whole site to `out/`: HTML pages, `_next/` scripts, `_img/` WebP photos and `.htaccess` (canonical host, redirects, trailing slashes, security headers + CSP, caching, gzip incl. `text/javascript`, 404 page, /cms deep links). Upload the **contents** of `out/` into the site's `public_html`.
 
-Automatic deploys (`.github/workflows/deploy-siteground.yml`) build and upload over FTPS on every push to this branch or `main`, when Sanity publishes, and from Actions > "Deploy to SiteGround" > Run workflow. Until the FTP secrets exist the workflow only builds (the site is kept as a run artifact for 14 days).
+The site is served by Vercel (since Oct 22, 2026), which builds every push. The old SiteGround upload job (`.github/workflows/deploy-siteground.yml`) was removed on Dec 28, 2026 (TTR-5659); it is in the git history if it is ever needed again.
 
 | Secret | Value |
 |---|---|
