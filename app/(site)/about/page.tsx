@@ -23,7 +23,7 @@ export default async function AboutPage() {
   const groups = s.menu.find((m) => m.groups?.length)?.groups ?? [];
   return (
     <>
-      <PageSchema seo={a.seo} />
+      <PageSchema seo={a.seo} path="/about/" />
       <PageHero
         crumbs={[
           { name: "Home", path: "/" },

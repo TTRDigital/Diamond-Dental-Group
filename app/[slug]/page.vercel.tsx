@@ -267,7 +267,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           { name: h1, path: p.path },
         ]}
       />
-      <PageSchema seo={p.seo} />
+      <PageSchema seo={p.seo} path={p.path} />
       {ownSchema ? null : (
         <JsonLd
           data={{

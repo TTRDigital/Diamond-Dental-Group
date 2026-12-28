@@ -16,7 +16,7 @@ export default async function ThankYouPage() {
   const [t, s] = await Promise.all([getThankYou(), getSiteSettings()]);
   return (
     <>
-      <PageSchema seo={t.seo} />
+      <PageSchema seo={t.seo} path="/thank-you/" />
       <Breadcrumbs
         jsonLd={!seoSchemaNodes(t.seo.schema)}
         items={[

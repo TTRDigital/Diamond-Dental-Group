@@ -18,7 +18,7 @@ export default async function PatientCarePage() {
   const [p, s] = await Promise.all([getPatientCare(), getSiteSettings()]);
   return (
     <>
-      <PageSchema seo={p.seo} />
+      <PageSchema seo={p.seo} path="/patient-care/" />
       <PageHero
         crumbs={[
           { name: "Home", path: "/" },

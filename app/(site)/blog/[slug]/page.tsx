@@ -117,7 +117,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           { name: p.title, path },
         ]}
       />
-      <PageSchema seo={p.seo} />
+      <PageSchema seo={p.seo} path={path} />
       {ownSchema ? null : <JsonLd
         data={articleSchema({
           title: p.title,

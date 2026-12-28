@@ -105,7 +105,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <PageSchema seo={h.seo} />
+      <PageSchema seo={h.seo} path="/" />
 
       {/* 1. Hero: the storefront photo edge to edge, the words low on the left (phones: photo first, words below). */}
       <PageHero

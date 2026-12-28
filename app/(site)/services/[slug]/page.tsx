@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <article>
       <div className="reading-progress" aria-hidden="true" />
-      <PageSchema seo={sv.seo} />
+      <PageSchema seo={sv.seo} path={path} />
       {!ownSchema && sv.faqs.length ? <JsonLd data={faqPageSchema(sv.faqs)} /> : null}
 
       {/* 1. Photo banner. Visible trail as on the live site; the schema uses the readable service name. */}
