@@ -21,3 +21,17 @@ export function OneDayNotice() {
     </div>
   );
 }
+
+/** The same one-day hours as a line under the regular hours list (footer and Contact page). Hides itself with the notice. */
+export function OneDayHours({ tone }: { tone: "dark" | "light" }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    setShow(Date.now() < ENDS);
+  }, []);
+  if (!show) return null;
+  return (
+    <p className={`mt-2 font-semibold ${tone === "dark" ? "text-gold-300" : "text-ink-900"}`}>
+      This Saturday only, December 26: 10:00 am – 2:00 pm
+    </p>
+  );
+}
