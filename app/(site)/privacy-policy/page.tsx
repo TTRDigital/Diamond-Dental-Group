@@ -15,7 +15,7 @@ export default async function PrivacyPage() {
   const [p, s] = await Promise.all([getPrivacy(), getSiteSettings()]);
   return (
     <>
-      <PageSchema seo={p.seo} />
+      <PageSchema seo={p.seo} path="/privacy-policy/" />
       <PageHero
         crumbs={[
           { name: "Home", path: "/" },

@@ -25,7 +25,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <PageSchema seo={hub.seo} />
+      <PageSchema seo={hub.seo} path="/services/" />
       <PageHero
         crumbs={[
           { name: "Home", path: "/" },
