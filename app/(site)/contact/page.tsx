@@ -21,7 +21,7 @@ export default async function ContactPage() {
   const rows = "grid grid-cols-[6rem_1fr] gap-4 border-t border-ink-900/10 py-4 text-sm";
   return (
     <>
-      <PageSchema seo={c.seo} />
+      <PageSchema seo={c.seo} path="/contact/" />
       <PageHero
         crumbs={[
           { name: "Home", path: "/" },

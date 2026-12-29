@@ -40,7 +40,7 @@ export default async function BlogIndexPage() {
 
   return (
     <>
-      <PageSchema seo={b.seo} />
+      <PageSchema seo={b.seo} path="/blog/" />
       {/* Hero band with the author strip. */}
       <PageHero
         crumbs={[

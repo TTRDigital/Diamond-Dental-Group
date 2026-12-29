@@ -3,6 +3,7 @@ import { cache } from "react";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import { additionPath, asAddition, PAGE_ADDITION_QUERY, type PageAdditionDoc } from "@/lib/content-page";
 import { merge } from "@/lib/merge";
+import { fillMissingAlt } from "@/lib/seo-overrides";
 import { dataset, projectId } from "@/sanity/env";
 import { fallbackMenu, fallbackSettings, fallbackTestimonials, servicesMenu } from "@/lib/data/site";
 import { fallbackServices } from "@/lib/data/services";
@@ -59,13 +60,13 @@ function normalize(v: unknown): unknown {
 
 async function singleton<T>(id: string, fallback: T): Promise<T> {
   const cms = await sanityFetch<Loose>(`*[_id == $id][0]`, { id }, [id]);
-  return merge(fallback, normalize(cms));
+  return fillMissingAlt(merge(fallback, normalize(cms)));
 }
 
 /** CMS documents merge over the matching built-in item (same slug); CMS-only documents are added. */
 async function collection<T extends { slug: string }>(type: string, fallback: T[], sort: (a: T, b: T) => number, blank?: T): Promise<T[]> {
   const cms = await sanityFetch<Loose[]>(`*[_type == $type && defined(slug.current) && !(_id in path("drafts.**"))]`, { type }, [type]);
-  if (!cms?.length) return fallback;
+  if (!cms?.length) return fillMissingAlt(fallback);
   const bySlug = new Map(fallback.map((f) => [f.slug, f]));
   const merged = cms.map((raw) => {
     const c = normalize(raw) as Partial<T>;
@@ -73,7 +74,7 @@ async function collection<T extends { slug: string }>(type: string, fallback: T[
     return base ? merge(base, c) : blank ? merge(blank, c) : (c as T);
   });
   const missing = fallback.filter((f) => !merged.some((m) => m.slug === f.slug));
-  return [...merged, ...missing].sort(sort);
+  return fillMissingAlt([...merged, ...missing].sort(sort));
 }
 
 /* ---------- Settings & menus ---------- */
@@ -100,7 +101,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
 
 export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
   const cms = await sanityFetch<Loose[]>(`*[_type == "testimonial" && !(_id in path("drafts.**"))] | order(order asc)`, {}, ["testimonial"]);
-  const list = cms?.length ? (normalize(cms) as Testimonial[]) : fallbackTestimonials;
+  const list = fillMissingAlt(cms?.length ? (normalize(cms) as Testimonial[]) : fallbackTestimonials);
   // Only reviews marked approved (real, with permission) are shown.
   return list.filter((t) => t.approved && t.quote && !/\[PLACEHOLDER\b/.test(t.quote));
 });
@@ -195,7 +196,7 @@ function toCityPage(raw: Loose): CityPage | null {
   const seo = isObj(raw.seo) ? raw.seo : {};
   const image = isObj(raw.mainImage) ? toImg(raw.mainImage) : null;
   const body = (Array.isArray(raw.body) ? raw.body : []).filter(isObj).map((b) => (b._type === "image" ? { _type: "image", _key: str(b._key), img: toImg(b) ?? undefined } : b) as PtBlock);
-  return {
+  return fillMissingAlt({
     slug,
     path: `/${slug}/`,
     title: str(raw.title),
@@ -203,7 +204,7 @@ function toCityPage(raw: Loose): CityPage | null {
     image: image ?? undefined,
     body,
     seo: { title: str(seo.title) || str(raw.title), description: str(seo.description), noIndex: seo.noIndex === true, schema: str(seo.schema) || undefined, publishedTime: str(seo.publishedTime) || undefined, modifiedTime: str(seo.modifiedTime) || undefined },
-  };
+  });
 }
 
 /** Published city pages (sitemap, prerendered addresses). Never drafts. */
