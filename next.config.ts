@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
   // and a static export cannot build a dynamic route before its first page is published.
   pageExtensions: onVercel ? ["tsx", "ts", "jsx", "js", "vercel.ts", "vercel.tsx"] : ["tsx", "ts", "jsx", "js"],
   poweredByHeader: false,
+  experimental: {
+    // The site's CSS goes in the page itself instead of files that hold up the first paint (PageSpeed render-blocking on
+    // /dentist-roseville-ca/, about 110 ms; TTR-5659). Same styles.
+    inlineCss: true,
+  },
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",

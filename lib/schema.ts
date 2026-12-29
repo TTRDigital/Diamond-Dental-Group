@@ -113,5 +113,18 @@ export function seoSchemaNodes(raw?: string): Record<string, unknown>[] | null {
   }
   const list = Array.isArray(parsed) ? parsed : [parsed];
   const nodes = list.filter((n): n is Record<string, unknown> => typeof n === "object" && n !== null && !Array.isArray(n) && ("@type" in n || "@graph" in n));
-  return nodes.length && nodes.length === list.length ? nodes : null;
+  if (!nodes.length || nodes.length !== list.length) return null;
+  // A business block typed into a page's own schema field repeats the practice, which the site shell already describes on every page
+  // (the Dentist block, from the site settings). The home page's had another name and suite ("Diamond Dental", "Suite B1"), and TTR OS
+  // counts two top-level business blocks on one page as a duplicate (TTR-5659). Those are left out; with nothing else left, the page's
+  // normal schema is used.
+  const own = nodes.filter((n) => !isBusinessNode(n));
+  return own.length ? own : null;
+}
+
+const BUSINESS = /^(Organization|Corporation|LocalBusiness|MedicalBusiness|MedicalOrganization|Dentist|MedicalClinic|ProfessionalService|.*Business)$/;
+/** Pure: whether a JSON-LD node is a business or organization (by its @type). */
+export function isBusinessNode(n: Record<string, unknown>): boolean {
+  const t = n["@type"];
+  return (Array.isArray(t) ? t : [t]).some((x) => typeof x === "string" && BUSINESS.test(x));
 }
