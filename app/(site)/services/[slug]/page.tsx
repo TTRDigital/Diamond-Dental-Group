@@ -3,12 +3,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CircleCheck } from "lucide-react";
-import { getHome, getService, getServices, getServicesHub, getSiteSettings } from "@/lib/content";
+import { getHome, getPageAddition, getService, getServices, getServicesHub, getSiteSettings } from "@/lib/content";
+import { applyAdditionToService } from "@/lib/content-page";
 import { pageMetadata } from "@/lib/seo";
 import { faqPageSchema, seoSchemaNodes } from "@/lib/schema";
 import { slugLabel } from "@/lib/text";
 import { OFFICE, RESULT_PHOTOS, SERVICE_PHOTOS, serviceHero } from "@/lib/data/photos";
 import { Icon } from "@/components/ui/Icon";
+import { Inline } from "@/components/ui/RichText";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { FaqList, OfferPrice, PageHero, PhotoCta } from "@/components/sections/Blocks";
@@ -32,8 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  */
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [sv, hub, s, home, all] = await Promise.all([getService(slug), getServicesHub(), getSiteSettings(), getHome(), getServices()]);
-  if (!sv) notFound();
+  const [own, hub, s, home, all, add] = await Promise.all([getService(slug), getServicesHub(), getSiteSettings(), getHome(), getServices(), getPageAddition(`/services/${slug}/`)]);
+  if (!own) notFound();
+  // TTR OS's page addition for this page (TTR-6053; lib/content-page.ts): its H1, its opening words and new sections. None: the page as it is.
+  const { service: sv, sections: added } = applyAdditionToService(own, add);
   const t = hub.template;
   const path = `/services/${sv.slug}/`;
   const ownSchema = !!seoSchemaNodes(sv.seo.schema);
@@ -86,6 +90,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </div>
+          {/* Sections TTR OS added to this page (TTR-6053), in the same type as "What it is" */}
+          {added.map((blocks, n) => (
+            <div key={n} className="mt-12 max-w-3xl" data-reveal>
+              {blocks.map((b, i) =>
+                b.style === "h2" ? (
+                  <h2 key={i}>{b.text}</h2>
+                ) : b.style === "p" ? (
+                  <p key={i} className="mt-4 text-grey-700">
+                    <Inline text={b.text} />
+                  </p>
+                ) : (
+                  <ul key={i} className={`mt-4 space-y-2 pl-5 text-grey-700 ${b.style === "ol" ? "list-decimal" : "list-disc"}`}>
+                    {b.items.map((it, j) => (
+                      <li key={j}>
+                        <Inline text={it} />
+                      </li>
+                    ))}
+                  </ul>
+                ),
+              )}
+            </div>
+          ))}
         </div>
       </section>
 
