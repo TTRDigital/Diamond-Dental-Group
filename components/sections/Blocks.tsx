@@ -761,7 +761,10 @@ export function ShowcaseGrid({ heading, text, items, moreLabel, allLink }: { hea
   );
 }
 
-/** Heading on the left, a summary box on the right, then a row of white cards running off the right edge (Valencia's reviews row). */
+/**
+ * Heading on the left, a summary box on the right, then a row of white cards running off the right edge (Valencia's reviews row).
+ * The row is `relative` so that it also clips the cards' sr-only text (position: absolute), which would otherwise widen the page on phones.
+ */
 export function CardRail({ heading, text, box, cards, footer }: { heading: string; text?: string; box?: ReactNode; cards: ReactNode[]; footer?: ReactNode }) {
   return (
     <section className="section overflow-hidden bg-cream" aria-labelledby="rail-heading">
@@ -774,7 +777,7 @@ export function CardRail({ heading, text, box, cards, footer }: { heading: strin
           {box ? <div className="shrink-0">{box}</div> : null}
         </div>
       </div>
-      <div className="no-scrollbar mt-10 overflow-x-auto pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))]">
+      <div className="no-scrollbar relative mt-10 overflow-x-auto pl-4 sm:pl-6 lg:pl-[max(2rem,calc((100vw-1280px)/2+2rem))]">
         <ul className="flex w-max gap-4 pr-4 sm:pr-6">
           {cards.map((c, i) => (
             <li key={i} className="flex w-[17rem] shrink-0 flex-col rounded-lg bg-white p-6 sm:w-[19rem]">
