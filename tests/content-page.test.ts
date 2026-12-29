@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   additionPath,
   applyAdditionToPost,
+  applyAdditionToService,
   applyOpening,
   closingIndex,
   hasAddition,
@@ -140,4 +141,64 @@ describe("addresses and query", () => {
     assert.equal(additionPath("/"), "/");
   });
   it("reads one addition by path", () => assert.match(PAGE_ADDITION_QUERY, /_type == "pageAddition" && path == \$path/));
+});
+
+// TTR-6053: service pages read page additions (the five stuck page fixes on /services/... were all on service pages).
+describe("applyAdditionToService", () => {
+  const sv = {
+    slug: "extractions",
+    name: "Extractions",
+    heading: "Tooth",
+    headingSuffix: "Extractions",
+    sub: "Gentle tooth removal in Roseville when a tooth cannot be saved.",
+    whatItIs: ["An extraction removes a tooth that is too damaged to repair.", "We numb the area first and walk you through every step."],
+    faqs: [],
+  };
+
+  it("no addition, or an empty one: the same page and no sections", () => {
+    for (const add of [null, undefined, {}, { h1: "  " }, { firstSentence: { from: "x", to: "" } }] as (PageAdditionDoc | null | undefined)[]) {
+      const r = applyAdditionToService(sv, add);
+      assert.equal(r.service, sv);
+      assert.deepEqual(r.sections, []);
+    }
+  });
+
+  it("h1 replaces the heading and its suffix; nothing else moves", () => {
+    const r = applyAdditionToService(sv, { h1: "Tooth Extractions in Roseville, CA" });
+    assert.deepEqual([r.service.heading, r.service.headingSuffix], ["Tooth Extractions in Roseville, CA", ""]);
+    assert.equal(`${r.service.heading} ${r.service.headingSuffix}`.trim(), "Tooth Extractions in Roseville, CA");
+    assert.equal(r.service.sub, sv.sub);
+    assert.deepEqual(r.service.whatItIs, sv.whatItIs);
+    assert.equal(sv.heading, "Tooth", "the original is not changed");
+  });
+
+  it("firstSentence is found in the line under the H1 first, then in What it is; not found: nothing changes", () => {
+    const inSub = applyAdditionToService(sv, { firstSentence: { from: "Gentle tooth removal in Roseville", to: "Gentle, same-day tooth removal in Roseville, CA," } });
+    assert.equal(inSub.service.sub, "Gentle, same-day tooth removal in Roseville, CA, when a tooth cannot be saved.");
+    assert.deepEqual(inSub.service.whatItIs, sv.whatItIs);
+    const inWhat = applyAdditionToService(sv, { firstSentence: { from: "We numb the area first", to: "We numb the area fully first" } });
+    assert.equal(inWhat.service.sub, sv.sub);
+    assert.equal(inWhat.service.whatItIs[1], "We numb the area fully first and walk you through every step.");
+    const stale = applyAdditionToService(sv, { firstSentence: { from: "words no longer on the page", to: "new words" } });
+    assert.equal(stale.service, sv, "a stale draft never garbles the page");
+  });
+
+  it("leadSentence goes in front of the line under the H1; sections come back as blocks", () => {
+    const r = applyAdditionToService(sv, {
+      leadSentence: "Most extractions take under an hour.",
+      sections: [{ heading: "Recovery after an extraction", body: ["Rest for a day and keep the area clean."], bullets: ["Soft foods", "No straws for a week"] }, { heading: "  " }],
+    });
+    assert.equal(r.service.sub, `Most extractions take under an hour. ${sv.sub}`);
+    assert.deepEqual(r.sections, [[
+      { style: "h2", text: "Recovery after an extraction" },
+      { style: "p", text: "Rest for a day and keep the area clean." },
+      { style: "ul", items: ["Soft foods", "No straws for a week"] },
+    ]]);
+  });
+
+  it("with no line under the H1, the opening words start in What it is", () => {
+    const r = applyAdditionToService({ ...sv, sub: "" }, { leadSentence: "Most extractions take under an hour." });
+    assert.equal(r.service.sub, "");
+    assert.equal(r.service.whatItIs[0], "Most extractions take under an hour. An extraction removes a tooth that is too damaged to repair.");
+  });
 });

@@ -222,6 +222,36 @@ export function applyOpening(blocks: RichBlock[], add: PageAdditionDoc | null | 
   return out;
 }
 
+/* ---------------- service pages ---------------- */
+
+/** The parts of a service page an addition can change (lib/types.ts Service): its H1 and its opening words. */
+type ServiceCopy = { heading: string; headingSuffix: string; sub: string; whatItIs: string[] };
+
+/**
+ * A service page with the addition applied (TTR-6053). The H1 is `heading` + `headingSuffix`; an addition's `h1` replaces both.
+ * The opening words are the line under the H1 (`sub`, the first paragraph after it) and then "What it is" (`whatItIs`):
+ * `firstSentence` is matched across them in that order and `leadSentence` goes in front of the first one with words, the same
+ * rules as a post (applyOpening). New sections come back as blocks for the page to print after "What it is", in its own design.
+ * No addition, or nothing in it: the same service object and no sections.
+ */
+export function applyAdditionToService<S extends ServiceCopy>(sv: S, add: PageAdditionDoc | null | undefined): { service: S; sections: RichBlock[][] } {
+  if (!hasAddition(add)) return { service: sv, sections: [] };
+  const opening: RichBlock[] = [sv.sub, ...sv.whatItIs].map((text) => ({ style: "p", text }));
+  const done = applyOpening(opening, add);
+  const text = (b: RichBlock, was: string) => (b.style === "p" ? b.text : was);
+  const h1 = add.h1?.trim();
+  const service: S =
+    done === opening && !h1
+      ? sv
+      : {
+          ...sv,
+          ...(h1 ? { heading: h1, headingSuffix: "" } : {}),
+          sub: text(done[0], sv.sub),
+          whatItIs: sv.whatItIs.map((p, i) => text(done[i + 1], p)),
+        };
+  return { service, sections: sectionBlocks(add.sections) };
+}
+
 /* ---------------- articles (blog posts) ---------------- */
 
 /** The questions part, as lib/post-design.ts reads it: an "h2" that says so, or one holding two or more bold questions. */
