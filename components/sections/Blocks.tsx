@@ -607,7 +607,7 @@ export function InsuranceStrip({ heading, text, plans, logos, note }: { heading:
                     const h = ratio > 4.5 ? "h-7" : ratio > 3 ? "h-8" : ratio > 2 ? "h-10" : "h-12";
                     return (
                       <li key={l.src} className="flex h-24 w-52 items-center justify-center rounded-lg bg-ivory px-6 opacity-85 grayscale transition-[filter,opacity] duration-300 hover:opacity-100 hover:grayscale-0">
-                        <Image src={l.src} alt={copy === 1 ? "" : l.alt} width={l.width} height={l.height} loading="lazy" sizes="180px" className={`${h} w-auto max-w-full object-contain`} />
+                        <Image src={l.src} alt={l.alt} width={l.width} height={l.height} loading="lazy" sizes="180px" className={`${h} w-auto max-w-full object-contain`} />
                       </li>
                     );
                   })}
