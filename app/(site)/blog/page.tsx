@@ -9,6 +9,7 @@ import { seoSchemaNodes } from "@/lib/schema";
 import { OFFICE } from "@/lib/data/photos";
 import { CtaPanel, PageHero } from "@/components/sections/Blocks";
 import { PostCard } from "@/components/blog/PostCard";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 export async function generateMetadata(): Promise<Metadata> {
   const b = await getBlogIndex();
@@ -59,7 +60,7 @@ export default async function BlogIndexPage() {
       >
         {writer ? (
           <div className="mt-8 inline-flex items-center gap-4 rounded-lg bg-white px-5 py-4 text-left">
-            {writer.image ? <Image src={writer.image.src} alt={writer.image.alt} width={56} height={56} sizes="56px" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-gold-500" /> : null}
+            {writer.image ? <Image {...ttrAttr(writer.image)} src={writer.image.src} alt={writer.image.alt} width={56} height={56} sizes="56px" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-gold-500" /> : null}
             <div className="text-sm leading-snug">
               <span className="block text-grey-600">Every article is written by</span>
               <span className="mt-0.5 block font-semibold text-ink-900">

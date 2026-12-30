@@ -6,6 +6,7 @@ import type { Img, RichBlock } from "@/lib/types";
 import type { ArticleModel, ArticleSection, CtaBand, FaqSection } from "@/lib/post-design";
 import { isCardList, photoFrame, stepItems } from "@/lib/post-design";
 import { Inline } from "@/components/ui/RichText";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * The article itself: every section with its heading (anchored for the jump links), its photo and caption, its
@@ -73,7 +74,7 @@ function Figure({ image, caption }: { image: Img; caption?: string }) {
   return (
     <figure className="-mx-4 my-10 sm:mx-0" data-reveal>
       <div className={`relative overflow-hidden bg-sand shadow-sm sm:rounded-lg ${frame.aspect}`}>
-        <Image src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 752px) 720px, 100vw" className={`object-cover ${frame.position}`} />
+        <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 752px) 720px, 100vw" className={`object-cover ${frame.position}`} />
       </div>
       {caption ? <figcaption className="mt-3 px-4 text-sm leading-relaxed text-grey-600 sm:px-0">{caption}</figcaption> : null}
     </figure>

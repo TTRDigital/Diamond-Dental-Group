@@ -21,6 +21,7 @@ import {
   fallbackThankYou,
 } from "@/lib/data/pages";
 import type { MenuGroup, MenuItem, Post, RichBlock, Service, SiteSettings, Testimonial } from "@/lib/types";
+import { applySwaps, swapsFromCms, NO_SWAPS, type Swaps } from "@/lib/photo-swaps";
 
 /* ==========================================================================
    Content layer
@@ -105,6 +106,19 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
   // Only reviews marked approved (real, with permission) are shown.
   return list.filter((t) => t.approved && t.quote && !/\[PLACEHOLDER\b/.test(t.quote));
 });
+
+/* ---------- Photo and word swaps (TTR-6194, TTR-6225) ---------- */
+
+/** A built-in page's photo and word swaps (lib/photo-swaps.ts), published only. None when Sanity has none or can't be reached: the built-in copy shows. */
+export const getSwaps = cache(async (path: string): Promise<Swaps> => {
+  const raw = await sanityFetch<Loose>(`*[_type == "photoSwaps" && path == $path && !(_id in path("drafts.**"))][0]{swaps, textSwaps}`, { path }, ["photoSwaps"]);
+  return raw ? swapsFromCms(raw, (v) => toImg(v)) : NO_SWAPS;
+});
+/** The page's own content with its swaps applied, for what the page shows. Never used for metadata or JSON-LD, which keep the built-in copy. */
+export async function swapped<T>(path: string, value: T | Promise<T>): Promise<T> {
+  const [v, s] = await Promise.all([value, getSwaps(path)]);
+  return applySwaps(v, s);
+}
 
 /* ---------- Pages ---------- */
 

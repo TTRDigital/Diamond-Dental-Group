@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CircleCheck } from "lucide-react";
-import { getPatientCare, getSiteSettings } from "@/lib/content";
+import { getPatientCare, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { INSURER_LOGOS, OFFICE, isDefaultRoomPhoto } from "@/lib/data/photos";
 import { CtaPanel, InsurancePromo, InsuranceStrip, OfferPrice, PageHero, SectionHead } from "@/components/sections/Blocks";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getPatientCare();
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PatientCarePage() {
-  const [p, s] = await Promise.all([getPatientCare(), getSiteSettings()]);
+  const [p, s] = await Promise.all([swapped("/patient-care/", getPatientCare()), getSiteSettings()]);
   return (
     <>
       <PageSchema seo={p.seo} path="/patient-care/" />
@@ -72,7 +73,7 @@ export default async function PatientCarePage() {
                   const ph = o.image && !isDefaultRoomPhoto(o.image) ? o.image : [OFFICE.treatmentRoomWindow, OFFICE.intraoralScanner, OFFICE.scanPlanning][i % 3];
                   return (
                     <div className="relative aspect-[16/10] bg-line">
-                      <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+                      <Image {...ttrAttr(ph)} src={ph.src} alt={ph.alt} fill sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
                       <span className="absolute bottom-4 left-4 rounded-md bg-night-900 px-4 py-2 text-[1.5rem] font-semibold text-gold-300">{o.amount}</span>
                     </div>
                   );

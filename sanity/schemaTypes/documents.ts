@@ -317,4 +317,35 @@ export const testimonial = defineType({
 
 export const singletonTypes = new Set(["siteSettings", "homePage", "aboutPage", "patientCarePage", "contactPage", "blogPage", "servicesPage", "privacyPage", "thankYouPage"]);
 
-export const documentTypes = [siteSettings, homePage, aboutPage, patientCarePage, contactPage, blogPage, servicesPage, privacyPage, thankYouPage, service, post, testimonial, landingPage, cityPage];
+/**
+ * Photo and word swaps for one page (TTR-6194, TTR-6225; lib/photo-swaps.ts): the photos the client replaced and the body words they changed from Edit your
+ * website, on a page whose content is built into the code. Only those change; the page's headings, layout, SEO and JSON-LD never come from here. Written by
+ * the editing bar (TTR OS); each page's document is seeded by TTR OS with the photos and words it shows today (seededAt), so nothing changes until the client edits.
+ */
+export const photoSwaps = defineType({
+  name: "photoSwaps",
+  title: "Photo swaps",
+  type: "document",
+  fields: [
+    defineField({ name: "path", title: "Page address", type: "string", readOnly: true, validation: (r) => r.required() }),
+    defineField({
+      name: "swaps", title: "Photos", type: "array",
+      of: [defineArrayMember({ type: "object", name: "photoSwap", fields: [
+        defineField({ name: "from", title: "Built-in photo", type: "string", readOnly: true }),
+        defineField({ name: "image", title: "Photo shown instead", type: "altImage" }),
+      ], preview: { select: { title: "from", media: "image" } } })],
+    }),
+    defineField({
+      // body words the client changed (lib/photo-swaps.ts): never a heading, title, question, answer, button, link or SEO field
+      name: "textSwaps", title: "Words", type: "array",
+      of: [defineArrayMember({ type: "object", name: "textSwap", fields: [
+        defineField({ name: "from", title: "Built-in words", type: "text", readOnly: true }),
+        defineField({ name: "text", title: "Words shown instead", type: "text", validation: (r) => r.max(4000) }),
+      ], preview: { select: { title: "text", subtitle: "from" } } })],
+    }),
+    defineField({ name: "seededAt", title: "Seeded", type: "datetime", readOnly: true, hidden: true }),
+  ],
+  preview: { select: { title: "path" }, prepare: ({ title }) => ({ title: `Photo and word swaps: ${title}` }) },
+});
+
+export const documentTypes = [siteSettings, homePage, aboutPage, patientCarePage, contactPage, blogPage, servicesPage, privacyPage, thankYouPage, service, post, testimonial, landingPage, cityPage, photoSwaps];

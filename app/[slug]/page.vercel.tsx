@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { btnBase, btnGold } from "@/components/ui/Buttons";
 import { BODY_LINK, P } from "@/components/blog/ArticleBody";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * City pages (Sanity `cityPage`, sanity/schemaTypes/cityPage.ts) at the site's top level: /family-dentist-roseville/.
@@ -97,7 +98,7 @@ const components: PortableTextComponents = {
       if (!img) return null;
       return (
         <figure className={`relative my-10 overflow-hidden rounded-2xl shadow-md ${photoFrame(img).aspect}`}>
-          <Image src={img.src} alt={img.alt} fill loading="lazy" sizes="(min-width: 768px) 720px, 100vw" className={`object-cover ${photoFrame(img).position}`} />
+          <Image {...ttrAttr(img)} src={img.src} alt={img.alt} fill loading="lazy" sizes="(min-width: 768px) 720px, 100vw" className={`object-cover ${photoFrame(img).position}`} />
         </figure>
       );
     },
@@ -299,7 +300,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <section className="relative flex min-h-[80vh] items-center overflow-hidden bg-black">
           {hero ? (
             <div className="absolute inset-y-0 right-0 z-0 h-full w-full lg:w-1/2">
-              <Image src={hero.src} alt={hero.alt} fill priority fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover opacity-40 mix-blend-luminosity lg:opacity-80" />
+              <Image {...ttrAttr(hero)} src={hero.src} alt={hero.alt} fill priority fetchPriority="high" sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full object-cover opacity-40 mix-blend-luminosity lg:opacity-80" />
               <div className="absolute inset-0 bg-black/60 lg:bg-transparent" />
               <div className="absolute inset-0 hidden bg-gradient-to-r from-black via-black/60 to-transparent lg:block" />
             </div>
@@ -317,7 +318,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                 </div>
               ) : null}
               <p className="mb-8 flex items-center gap-3 text-sm text-gray-300">
-                {author.image ? <Image src={author.image.src} alt={author.image.alt || author.label} width={40} height={40} sizes="40px" className="h-10 w-10 rounded-full object-cover ring-2 ring-secondary" /> : null}
+                {author.image ? <Image {...ttrAttr(author.image)} src={author.image.src} alt={author.image.alt || author.label} width={40} height={40} sizes="40px" className="h-10 w-10 rounded-full object-cover ring-2 ring-secondary" /> : null}
                 <span>
                   By{" "}
                   {author.url ? (

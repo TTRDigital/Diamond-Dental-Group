@@ -1,0 +1,314 @@
+{
+ "/": [
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/about/": [
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  }
+ ],
+ "/patient-care/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  }
+ ],
+ "/contact/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  }
+ ],
+ "/services/porcelain-veneers/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/teeth-whitening/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/invisalign/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/dental-implants/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/all-on-x/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/porcelain-crowns/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/same-day-crowns/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/implant-dentures/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/dental-bridges/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/dentures/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/inlays-onlays/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/root-canal/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/extractions/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/fillings/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/cleanings/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/sealants/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/fluoride/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/deep-cleaning/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ],
+ "/services/mouthguards/": [
+  {
+   "from": "/images/office/treatment-room.jpg",
+   "file": "/images/office/treatment-room.jpg"
+  },
+  {
+   "from": "/images/office/storefront.jpg",
+   "file": "/images/office/storefront.jpg"
+  },
+  {
+   "from": "/images/team/dr-akram-nikpour.jpg",
+   "file": "/images/team/dr-akram-nikpour.jpg"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
-import { getContact, getHome, getPatientCare, getSiteSettings } from "@/lib/content";
+import { getContact, getHome, getPatientCare, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * (the practice's Jarvis scheduler, as on the live page), accepted insurance, and the visit block with the map.
  */
 export default async function ContactPage() {
-  const [c, s, care, home] = await Promise.all([getContact(), getSiteSettings(), getPatientCare(), getHome()]);
+  const [c, s, care, home] = await Promise.all([swapped("/contact/", getContact()), getSiteSettings(), swapped("/contact/", getPatientCare()), swapped("/contact/", getHome())]);
   const rows = "grid grid-cols-[6rem_1fr] gap-4 border-t border-ink-900/10 py-4 text-sm";
   return (
     <>

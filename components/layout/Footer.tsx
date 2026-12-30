@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 const socialIcons = {
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
@@ -56,7 +57,7 @@ export function Footer({ settings: s }: { settings: SiteSettings }) {
           <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
             <div>
               <Link href="/" className="inline-flex items-center gap-2.5">
-                <Image src={s.logo.src} alt={s.logo.alt} width={s.logo.width} height={s.logo.height} sizes="65px" loading="lazy" className="h-11 w-auto object-contain" />
+                <Image {...ttrAttr(s.logo)} src={s.logo.src} alt={s.logo.alt} width={s.logo.width} height={s.logo.height} sizes="65px" loading="lazy" className="h-11 w-auto object-contain" />
                 <span className="text-lg font-semibold tracking-[0.02em] text-white">{s.name}</span>
               </Link>
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">{s.tagline}</p>

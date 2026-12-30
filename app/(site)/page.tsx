@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CircleCheck, Phone, ShieldCheck, Star } from "lucide-react";
-import { getHome, getServicesHub, getSiteSettings, getTestimonials } from "@/lib/content";
+import { getHome, getServicesHub, getSiteSettings, getTestimonials, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { isPlaceholder } from "@/lib/placeholders";
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * steps written over photos, and the visit block with the map. All words are the site's own.
  */
 export default async function HomePage() {
-  const [h, s, reviews, hub] = await Promise.all([getHome(), getSiteSettings(), getTestimonials(), getServicesHub()]);
+  const [h, s, reviews, hub] = await Promise.all([swapped("/", getHome()), getSiteSettings(), getTestimonials(), swapped("/", getServicesHub())]);
   const services = s.menu.find((m) => m.groups?.length)?.groups ?? [];
   // Items still marked [PLACEHOLDER] (e.g. an unconfirmed review count) are not shown.
   const trust = h.trust.filter((t) => !isPlaceholder(t.text));

@@ -5,6 +5,7 @@ import { ArrowRight, Check, Clock, MapPin, Navigation, Phone } from "lucide-reac
 import type { Faq, Img, Offer, SiteSettings } from "@/lib/types";
 import { Breadcrumbs, type Crumb } from "@/components/layout/Breadcrumbs";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * The redesign's shared sections, ported from the Valencia Dentistry site (Ideal Dental / Beverly Hills style):
@@ -105,7 +106,7 @@ export function PageHero({
     >
       {image && photoRight ? (
         <div className="hero-photo relative aspect-[var(--photo-ar)] w-full xl:absolute xl:inset-y-0 xl:right-0 xl:-z-20 xl:aspect-auto xl:w-[60%]" style={{ "--photo-ar": `${image.width} / ${image.height}` } as CSSProperties}>
-          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 60vw, 100vw" className={`object-cover ${imageClass}`} />
+          <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="(min-width: 1280px) 60vw, 100vw" className={`object-cover ${imageClass}`} />
           {/* Phones: a soft fade into the words below. Desktop: the photo's left edge melts into the charcoal. */}
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-night-900 xl:hidden" />
           <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-night-900 via-night-900/55 to-transparent xl:block" />
@@ -115,7 +116,7 @@ export function PageHero({
           className={`hero-photo relative w-full lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto ${home ? "aspect-[var(--photo-ar)]" : "aspect-[16/10]"}`}
           style={home ? ({ "--photo-ar": `${image.width} / ${image.height}` } as CSSProperties) : undefined}
         >
-          <Image src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="100vw" className={`object-cover ${imageClass}`} />
+          <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill priority fetchPriority="high" sizes="100vw" className={`object-cover ${imageClass}`} />
           <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-night-900 lg:hidden" />
         </div>
       ) : null}
@@ -215,7 +216,7 @@ export function PhotoTrio({ heading, text, items, id }: { heading: string; text?
         {items.map((it) => (
           <li key={it.title} className="flex flex-col bg-ivory" data-reveal>
             <span className="relative block aspect-[16/9] overflow-hidden sm:aspect-[16/10]">
-              <Image src={it.image.src} alt={it.image.alt} fill sizes="(min-width: 640px) 34vw, 100vw" className={`object-cover transition-transform duration-700 hover:scale-[1.04] ${it.imageClass ?? ""}`} />
+              <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill sizes="(min-width: 640px) 34vw, 100vw" className={`object-cover transition-transform duration-700 hover:scale-[1.04] ${it.imageClass ?? ""}`} />
             </span>
             <span className="block px-5 py-6 sm:px-7 sm:py-8">
               <h3>{it.title}</h3>
@@ -232,7 +233,7 @@ export function PhotoTrio({ heading, text, items, id }: { heading: string; text?
 export function PhotoBanner({ eyebrow, heading, text, image, link, children }: { eyebrow?: string; heading: string; text?: string; image: Img; link?: Action; children?: ReactNode }) {
   return (
     <section className="on-dark relative isolate flex min-h-[420px] items-end overflow-hidden text-white sm:min-h-[520px]">
-      <Image src={image.src} alt={image.alt} fill loading="lazy" sizes="100vw" className="-z-20 object-cover object-center" />
+      <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill loading="lazy" sizes="100vw" className="-z-20 object-cover object-center" />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-night-900/90 via-night-900/50 to-night-900/15 sm:bg-gradient-to-r sm:from-night-900/90 sm:via-night-900/50 sm:to-night-900/5" />
       <div className="container-x w-full pb-10 sm:pb-16" data-reveal>
         <div className="max-w-lg">
@@ -262,7 +263,7 @@ export function PhotoSteps({ eyebrow, heading, text, button, items }: { eyebrow?
         {items.map((it, i) => (
           <li key={it.title} className="on-dark relative isolate flex min-h-[260px] items-end overflow-hidden bg-night-900 text-white sm:min-h-[420px]">
             {it.image ? (
-              <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover" />
+              <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover" />
             ) : (
               <span aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_30%_20%,rgba(220,192,120,0.22),transparent_60%)]" />
             )}
@@ -310,7 +311,7 @@ export function DoctorSplit({ eyebrow, heading, paragraphs, image, primary, seco
           </div>
         </div>
         <div className="relative order-first aspect-[5/4] w-full bg-sand sm:aspect-[4/3] lg:order-none lg:aspect-auto">
-          <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
+          <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
         </div>
       </div>
     </section>
@@ -445,7 +446,7 @@ export function CtaPanel({ s, heading, text, button, image }: { s: SiteSettings;
             </div>
             {image ? (
               <div className="relative hidden aspect-[4/5] overflow-hidden rounded-lg lg:col-span-5 lg:block">
-                <Image src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
+                <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
               </div>
             ) : null}
           </div>
@@ -459,7 +460,7 @@ export function CtaPanel({ s, heading, text, button, image }: { s: SiteSettings;
 export function PhotoCta({ heading, text, image, button, phone, phoneHref }: { heading: string; text?: string; image: Img; button: Action; phone: string; phoneHref: string }) {
   return (
     <section className="on-dark relative isolate flex min-h-[460px] items-center overflow-hidden text-white sm:min-h-[560px]">
-      <Image src={image.src} alt={image.alt} fill loading="lazy" sizes="100vw" className="-z-20 object-cover object-[50%_15%]" />
+      <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill loading="lazy" sizes="100vw" className="-z-20 object-cover object-[50%_15%]" />
       <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-night-900/92 via-night-900/65 to-night-900/25" />
       <div className="container-x w-full py-14" data-reveal>
         <div className="max-w-2xl">
@@ -489,7 +490,7 @@ export function TechCards({ eyebrow, heading, text, items, link }: { eyebrow?: s
             const body = (
               <>
                 <span className="relative block aspect-[4/3] overflow-hidden">
-                  <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 768px) 400px, 100vw" className="tech-photo object-cover" />
+                  <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 768px) 400px, 100vw" className="tech-photo object-cover" />
                 </span>
                 <span className="block p-6">
                   <span className="text-xs font-bold uppercase tracking-[0.12em] text-gold-700">{it.label}</span>
@@ -544,7 +545,7 @@ export function ServiceBento({ heading, text, items, allLink, featuredLabel }: {
           {first ? (
             <li className="col-span-2 lg:row-span-2" data-reveal>
               <Link href={first.href} className="group relative flex aspect-[4/3] h-full flex-col justify-end overflow-hidden rounded-lg text-white sm:aspect-[16/10] lg:aspect-auto lg:min-h-[560px]">
-                <Image src={first.image.src} alt={first.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 820px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                <Image {...ttrAttr(first.image)} src={first.image.src} alt={first.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 820px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/55 to-transparent" />
                 <span className="relative p-6 sm:p-9">
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">{featuredLabel}</span>
@@ -562,7 +563,7 @@ export function ServiceBento({ heading, text, items, allLink, featuredLabel }: {
             <li key={it.href} data-reveal>
               <Link href={it.href} className="group flex h-full flex-col overflow-hidden rounded-lg bg-ivory ring-1 ring-ink-900/5 transition-shadow hover:shadow-[var(--shadow-lift)]">
                 <span className="relative block aspect-[4/3] overflow-hidden">
-                  <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 400px, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                  <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 400px, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                 </span>
                 <span className="flex flex-1 items-start justify-between gap-2 p-4 sm:p-5">
                   <span>
@@ -607,7 +608,7 @@ export function InsuranceStrip({ heading, text, plans, logos, note }: { heading:
                     const h = ratio > 4.5 ? "h-7" : ratio > 3 ? "h-8" : ratio > 2 ? "h-10" : "h-12";
                     return (
                       <li key={l.src} className="flex h-24 w-52 items-center justify-center rounded-lg bg-ivory px-6 opacity-85 grayscale transition-[filter,opacity] duration-300 hover:opacity-100 hover:grayscale-0">
-                        <Image src={l.src} alt={l.alt} width={l.width} height={l.height} loading="lazy" sizes="180px" className={`${h} w-auto max-w-full object-contain`} />
+                        <Image {...ttrAttr(l)} src={l.src} alt={l.alt} width={l.width} height={l.height} loading="lazy" sizes="180px" className={`${h} w-auto max-w-full object-contain`} />
                       </li>
                     );
                   })}
@@ -662,7 +663,7 @@ export function InsurancePromo({ s, logo }: { s: SiteSettings; logo?: Img }) {
         <div className="on-dark grid items-center gap-8 rounded-lg bg-night-900 p-6 text-white sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:gap-12 lg:px-12" data-reveal>
           {logo ? (
             <div className="flex h-24 w-full items-center justify-center rounded-lg bg-white px-8 sm:w-60">
-              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="lazy" sizes="180px" className="h-9 w-auto max-w-full object-contain" />
+              <Image {...ttrAttr(logo)} src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="lazy" sizes="180px" className="h-9 w-auto max-w-full object-contain" />
             </div>
           ) : null}
           <div>
@@ -696,7 +697,7 @@ export function PhotoCards({ items, columns = 3 }: { items: { title: string; tex
         <li key={it.href} data-reveal>
           <Link href={it.href} className="group flex h-full flex-col overflow-hidden rounded-lg bg-ivory ring-1 ring-ink-900/5 transition-shadow hover:shadow-[var(--shadow-lift)]">
             <span className="relative block aspect-[4/3] overflow-hidden">
-              <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+              <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
             </span>
             <span className="flex flex-1 items-start justify-between gap-3 p-5">
               <span>
@@ -728,7 +729,7 @@ export function ShowcaseGrid({ heading, text, items, moreLabel, allLink }: { hea
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5" data-reveal>
             <Link href={first.href} className="group relative block aspect-square overflow-hidden rounded-lg">
-              <Image src={first.image.src} alt={first.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 500px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <Image {...ttrAttr(first.image)} src={first.image.src} alt={first.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 500px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <span className="absolute left-3 top-3 rounded-sm bg-night-900/85 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-white">{first.title}</span>
             </Link>
             <p className="mt-3 text-sm">
@@ -741,7 +742,7 @@ export function ShowcaseGrid({ heading, text, items, moreLabel, allLink }: { hea
               {rest.map((it) => (
                 <li key={it.href}>
                   <Link href={it.href} className="group relative block aspect-[4/3] overflow-hidden rounded-lg">
-                    <Image src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                    <Image {...ttrAttr(it.image)} src={it.image.src} alt={it.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 230px, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                     <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night-900/80 via-night-900/10 to-transparent" />
                     <span className="absolute inset-x-3 bottom-2.5 text-sm font-semibold text-white">{it.title}</span>
                   </Link>
@@ -804,7 +805,7 @@ export function IntroSplit({ eyebrow, heading, paragraphs, image, tag }: { eyebr
         </div>
         <div className="relative lg:col-span-6" data-reveal>
           <div className="relative ml-auto aspect-[4/3] w-full max-w-[34rem] overflow-hidden rounded-lg bg-sand shadow-[var(--shadow-lift)]">
-            <Image src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
+            <Image {...ttrAttr(image)} src={image.src} alt={image.alt} fill loading="lazy" sizes="(min-width: 1024px) 540px, 100vw" className="object-cover" />
           </div>
           {tag ? (
             <div className="absolute -bottom-5 left-2 flex items-center gap-3 rounded-lg bg-white px-4 py-3 shadow-[var(--shadow-lift)] sm:left-0 lg:bottom-10 lg:-left-6">
@@ -893,7 +894,7 @@ export function OfficeGallery({ heading, text, main, mainTag, photos, link }: { 
         <div className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="relative lg:col-span-5" data-reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sand">
-              <Image src={main.src} alt={main.alt} fill loading="lazy" sizes="(min-width: 1024px) 500px, 100vw" className="object-cover object-center" />
+              <Image {...ttrAttr(main)} src={main.src} alt={main.alt} fill loading="lazy" sizes="(min-width: 1024px) 500px, 100vw" className="object-cover object-center" />
             </div>
             {mainTag ? (
               <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-lg bg-white/95 px-4 py-3 shadow-[var(--shadow-lift)]">
@@ -911,7 +912,7 @@ export function OfficeGallery({ heading, text, main, mainTag, photos, link }: { 
                 <li key={p.image.src}>
                   <figure>
                     <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-sand">
-                      <Image src={p.image.src} alt={p.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 240px, 50vw" className="object-cover transition-transform duration-700 hover:scale-[1.05]" />
+                      <Image {...ttrAttr(p.image)} src={p.image.src} alt={p.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 240px, 50vw" className="object-cover transition-transform duration-700 hover:scale-[1.05]" />
                     </div>
                     <figcaption className="mt-2 text-sm font-medium text-ink-900">{p.label}</figcaption>
                   </figure>

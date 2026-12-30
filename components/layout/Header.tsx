@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import type { Img, Link as LinkT, MenuItem } from "@/lib/types";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * Sticky ivory header (Valencia / Ideal style): logo, uppercase menu (Services opens a three-column mega menu on
@@ -95,7 +96,7 @@ export function Header({ menu, cta, phone, phoneHref, logo, siteName }: { menu: 
       <div ref={rowRef} className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 xl:px-12">
         <Link href="/" data-row-logo className="flex min-h-12 shrink-0 items-center gap-2.5">
           {/* Small logo: no preload, so it never competes with the hero photo. */}
-          <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} sizes="65px" className="h-10 w-auto object-contain md:h-11" />
+          <Image {...ttrAttr(logo)} src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} sizes="65px" className="h-10 w-auto object-contain md:h-11" />
           <span className="whitespace-nowrap text-[0.9375rem] font-semibold tracking-[0.01em] text-ink-900 min-[400px]:text-base sm:text-[1.0625rem] sm:tracking-[0.02em]">{siteName}</span>
         </Link>
 

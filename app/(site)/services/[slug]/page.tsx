@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CircleCheck } from "lucide-react";
-import { getHome, getPageAddition, getService, getServices, getServicesHub, getSiteSettings } from "@/lib/content";
+import { getHome, getPageAddition, getService, getServices, getServicesHub, getSiteSettings, swapped } from "@/lib/content";
 import { applyAdditionToService } from "@/lib/content-page";
 import { pageMetadata } from "@/lib/seo";
 import { faqPageSchema, seoSchemaNodes } from "@/lib/schema";
@@ -14,6 +14,7 @@ import { Inline } from "@/components/ui/RichText";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { FaqList, OfferPrice, PageHero, PhotoCta } from "@/components/sections/Blocks";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 export const dynamicParams = false;
 
@@ -34,7 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  */
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [own, hub, s, home, all, add] = await Promise.all([getService(slug), getServicesHub(), getSiteSettings(), getHome(), getServices(), getPageAddition(`/services/${slug}/`)]);
+  const path0 = `/services/${slug}/`;
+  const [own, hub, s, home, all, add] = await Promise.all([swapped(path0, getService(slug)), swapped(path0, getServicesHub()), getSiteSettings(), swapped(path0, getHome()), swapped(path0, getServices()), getPageAddition(path0)]);
   if (!own) notFound();
   // TTR OS's page addition for this page (TTR-6053; lib/content-page.ts): its H1, its opening words and new sections. None: the page as it is.
   const { service: sv, sections: added } = applyAdditionToService(own, add);
@@ -121,7 +123,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <h2 className="uppercase">{t.rightForYouHeading}</h2>
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="relative aspect-[4/5] overflow-hidden bg-night-800 lg:sticky lg:top-28">
-              <Image src={benefit.src} alt={benefit.alt} fill loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
+              <Image {...ttrAttr(benefit)} src={benefit.src} alt={benefit.alt} fill loading="lazy" sizes="(min-width: 1024px) 560px, 100vw" className="object-cover" />
             </div>
             <div>
               <ul className="divide-y divide-white/15 border-y border-white/15">
@@ -158,7 +160,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               return (
                 <li key={st.title} data-reveal>
                   <div className="relative aspect-[4/3] overflow-hidden bg-sand">
-                    <Image src={ph.src} alt={ph.alt} fill loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
+                    <Image {...ttrAttr(ph)} src={ph.src} alt={ph.alt} fill loading="lazy" sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover object-top" />
                   </div>
                   <p className="mt-5 text-sm font-semibold text-gold-700">Step {String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-1 uppercase">{st.title}</h3>

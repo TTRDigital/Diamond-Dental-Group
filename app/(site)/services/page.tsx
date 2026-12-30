@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getServices, getServicesHub, getSiteSettings } from "@/lib/content";
+import { getServices, getServicesHub, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * live mega menu; each card uses the service page's own intro line.
  */
 export default async function ServicesPage() {
-  const [hub, services, s] = await Promise.all([getServicesHub(), getServices(), getSiteSettings()]);
+  const [hub, services, s] = await Promise.all([swapped("/services/", getServicesHub()), swapped("/services/", getServices()), getSiteSettings()]);
   const groups = (s.menu.find((m) => m.groups?.length)?.groups ?? []).map((g) => ({
     heading: g.heading,
     items: g.links.map((l) => services.find((sv) => `/services/${sv.slug}/` === l.href)).filter((sv) => sv !== undefined),

@@ -17,6 +17,7 @@ import { PageSchema } from "@/components/ui/PageSchema";
 import { Inline } from "@/components/ui/RichText";
 import { ArticleBody, BODY_LINK, Blocks } from "@/components/blog/ArticleBody";
 import { PostCard } from "@/components/blog/PostCard";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 /*
  * No `dynamicParams = false`: on Vercel a post that was not prerendered (a new one, or a draft opened through the signed
@@ -140,7 +141,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="relative z-10 mx-auto max-w-[1280px] lg:px-12">
             <div className="grid items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,46%)] lg:gap-12 lg:py-16">
               <figure className={`relative ${hero.aspect} lg:order-2 lg:overflow-hidden lg:rounded-lg lg:shadow-2xl lg:ring-1 lg:ring-ivory/10`}>
-                <Image src={p.image.src} alt={p.image.alt} fill priority fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className={`object-cover ${hero.position}`} />
+                <Image {...ttrAttr(p.image)} src={p.image.src} alt={p.image.alt} fill priority fetchPriority="high" sizes="(min-width: 1024px) 520px, 100vw" className={`object-cover ${hero.position}`} />
                 <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-night-900 to-transparent lg:hidden" aria-hidden="true" />
               </figure>
               <div className="px-4 pb-12 pt-5 lg:order-1 lg:px-0 lg:py-0">
@@ -150,7 +151,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                 <h1 className="blog-rise blog-rise-2 mt-4 font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">{p.title}</h1>
                 {/* Byline card: the author (linked to her page), her role, the date and the reading time. Spans, so the first <p> on the page is the answer. */}
                 <div className="blog-rise blog-rise-3 mt-7 flex items-center gap-4 rounded-lg border border-white/10 bg-ivory/5 p-4 sm:inline-flex sm:pr-7">
-                  {author.image ? <Image src={author.image.src} alt={author.image.alt || author.label} width={56} height={56} sizes="56px" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-gold-400" /> : null}
+                  {author.image ? <Image {...ttrAttr(author.image)} src={author.image.src} alt={author.image.alt || author.label} width={56} height={56} sizes="56px" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-gold-400" /> : null}
                   <div className="text-sm leading-snug">
                     <span className="block font-semibold">
                       By{" "}
@@ -240,7 +241,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   <div className="overflow-hidden rounded-lg border border-line bg-ivory shadow-sm transition-shadow duration-300 hover:shadow-lg sm:flex" data-reveal>
                     {relatedImage ? (
                       <div className="relative aspect-[16/9] shrink-0 sm:aspect-auto sm:w-2/5">
-                        <Image src={relatedImage.src} alt={relatedImage.alt} fill loading="lazy" sizes="(min-width: 640px) 290px, 100vw" className={`object-cover ${photoFrame(relatedImage).position}`} />
+                        <Image {...ttrAttr(relatedImage)} src={relatedImage.src} alt={relatedImage.alt} fill loading="lazy" sizes="(min-width: 640px) 290px, 100vw" className={`object-cover ${photoFrame(relatedImage).position}`} />
                       </div>
                     ) : (
                       <div className="flex shrink-0 items-center justify-center bg-night-900 p-8 sm:w-2/5">
@@ -282,7 +283,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               {author.url ? (
                 <aside aria-label="About the author" className="mt-10 rounded-lg border border-line bg-ivory p-6 md:p-8" data-reveal>
                   <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                    {author.image ? <Image src={author.image.src} alt={author.image.alt} width={112} height={112} sizes="112px" className="h-28 w-28 shrink-0 rounded-lg object-cover shadow-md ring-4 ring-ivory" /> : null}
+                    {author.image ? <Image {...ttrAttr(author.image)} src={author.image.src} alt={author.image.alt} width={112} height={112} sizes="112px" className="h-28 w-28 shrink-0 rounded-lg object-cover shadow-md ring-4 ring-ivory" /> : null}
                     <div>
                       <p className={EYEBROW}>About the author</p>
                       <p className="mt-2 font-heading text-xl font-bold text-ink-900">{author.label}</p>

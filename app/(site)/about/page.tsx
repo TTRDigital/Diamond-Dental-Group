@@ -2,12 +2,13 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import { getAbout, getHome, getServicesHub, getSiteSettings } from "@/lib/content";
+import { getAbout, getHome, getServicesHub, getSiteSettings, swapped } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { seoSchemaNodes } from "@/lib/schema";
 import { OFFICE } from "@/lib/data/photos";
 import { CategoryCards, CtaPanel, IntroSplit, PageHero, ValuesGrid, VisitSection } from "@/components/sections/Blocks";
+import { ttrAttr } from "@/lib/photo-swaps";
 
 export async function generateMetadata(): Promise<Metadata> {
   const a = await getAbout();
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * the lead dentist, the service groups, the visit block and the closing panel. All words are the site's own.
  */
 export default async function AboutPage() {
-  const [a, s, home, hub] = await Promise.all([getAbout(), getSiteSettings(), getHome(), getServicesHub()]);
+  const [a, s, home, hub] = await Promise.all([swapped("/about/", getAbout()), getSiteSettings(), swapped("/about/", getHome()), swapped("/about/", getServicesHub())]);
   const groups = s.menu.find((m) => m.groups?.length)?.groups ?? [];
   return (
     <>
@@ -54,7 +55,7 @@ export default async function AboutPage() {
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="overflow-hidden rounded-lg bg-white lg:col-span-4" data-reveal>
               <div className="relative aspect-[4/5]">
-                <Image src={a.dentist.image.src} alt={a.dentist.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 380px, 100vw" className="object-cover object-top" />
+                <Image {...ttrAttr(a.dentist.image)} src={a.dentist.image.src} alt={a.dentist.image.alt} fill loading="lazy" sizes="(min-width: 1024px) 380px, 100vw" className="object-cover object-top" />
               </div>
               <div className="p-5">
                 <p className="font-semibold text-ink-900">{a.dentist.heading}</p>

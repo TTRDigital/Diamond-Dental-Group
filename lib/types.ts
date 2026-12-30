@@ -1,6 +1,7 @@
 /* Content types shared by the built-in content (lib/data), the Sanity queries (lib/content.ts) and the components. */
 
-export type Img = { src: string; alt: string; width: number; height: number };
+/** `ttrField`: set only on a photo the client swapped (lib/photo-swaps.ts): its place in the page's photoSwaps document, for the editing bar. */
+export type Img = { src: string; alt: string; width: number; height: number; ttrField?: string };
 
 export type Seo = {
   title: string;
