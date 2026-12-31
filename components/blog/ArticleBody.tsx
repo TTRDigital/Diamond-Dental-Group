@@ -112,7 +112,7 @@ function Band({ text, phone, phoneHref, button }: { text: string; phone: string;
           <Link
             href={button.href}
             data-track="book_appointment"
-            className={`btn btn-light`}
+            className="btn btn-gold rounded-[10px]"
           >
             {button.label}
           </Link>

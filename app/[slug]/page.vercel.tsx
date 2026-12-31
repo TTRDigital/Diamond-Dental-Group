@@ -17,6 +17,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageSchema } from "@/components/ui/PageSchema";
 import { btnBase, btnGold } from "@/components/ui/Buttons";
+import { GoogleReviews } from "@/components/sections/GoogleReviews";
 import { BODY_LINK, P } from "@/components/blog/ArticleBody";
 
 /*
@@ -381,6 +382,9 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
         </section>
+
+        {/* The practice's real Google reviews (TTR-6238). */}
+        <GoogleReviews tone="white" />
 
         {/* 3. The gold band. */}
         <section className="bg-secondary px-4 py-16 text-center">
