@@ -17,6 +17,7 @@ import { PageSchema } from "@/components/ui/PageSchema";
 import { Inline } from "@/components/ui/RichText";
 import { ArticleBody, BODY_LINK, Blocks } from "@/components/blog/ArticleBody";
 import { PostCard } from "@/components/blog/PostCard";
+import { GoogleReviews } from "@/components/sections/GoogleReviews";
 
 /*
  * No `dynamicParams = false`: on Vercel a post that was not prerendered (a new one, or a draft opened through the signed
@@ -223,7 +224,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   <Link
                     href={p.cta.buttonHref}
                     data-track="book_appointment"
-                    className={`btn btn-light`}
+                    className="btn btn-gold rounded-[10px]"
                   >
                     {p.cta.buttonLabel}
                   </Link>
@@ -332,6 +333,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </aside>
           </div>
         </div>
+
+        {/* The practice's real Google reviews (TTR-6238). */}
+        <GoogleReviews />
 
         {/* More from the blog: the same topic first. Hidden when there is nothing else to read. */}
         {more.length ? (
